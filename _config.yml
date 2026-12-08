@@ -4,7 +4,7 @@ description: "Three targets, 58 million bike trips, zero names. How anonymous is
 
 # If the site lives at https://<user>.github.io/<repo>/, put "/<repo>" here.
 # Leave it empty if the repository is named <user>.github.io.
-baseurl: "/mission-chic-ago"
+baseurl: "/mission-chicago"
 
 markdown: kramdown
 exclude:
