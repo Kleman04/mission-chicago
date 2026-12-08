@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 220" role="img" aria-label="Target A">
+  <g stroke="#1E1B18" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <!-- blazer -->
+    <path d="M26 222 C 28 176, 58 160, 100 158 C 142 160, 172 176, 174 222 Z" fill="#2F6F73"/>
+    <!-- shirt -->
+    <path d="M80 160 L100 198 L120 160 Z" fill="#F3EBDD"/>
+    <path d="M80 160 L92 186 M120 160 L108 186" fill="none"/>
+    <!-- neck -->
+    <path d="M88 132 L88 162 L112 162 L112 132 Z" fill="#E8C4A0"/>
+    <!-- bun -->
+    <circle cx="100" cy="50" r="17" fill="#6B5A4A"/>
+    <!-- head -->
+    <ellipse cx="100" cy="100" rx="36" ry="42" fill="#E8C4A0"/>
+    <!-- hair -->
+    <path d="M63 104 C 56 60, 144 60, 137 104 C 133 82, 114 72, 100 74 C 86 72, 67 82, 63 104 Z" fill="#6B5A4A"/>
+    <path d="M118 66 C 126 72, 132 82, 134 92" fill="none" stroke="#B9AE9C" stroke-width="3"/>
+    <!-- glasses -->
+    <circle cx="86" cy="103" r="11" fill="#F3EBDD" fill-opacity="0.35"/>
+    <circle cx="114" cy="103" r="11" fill="#F3EBDD" fill-opacity="0.35"/>
+    <path d="M97 103 L103 103" fill="none"/>
+    <!-- mouth -->
+    <path d="M90 123 Q100 129 110 123" fill="none"/>
+    <!-- earrings -->
+    <circle cx="64" cy="114" r="4" fill="#D9A21B"/>
+    <circle cx="136" cy="114" r="4" fill="#D9A21B"/>
+  </g>
+  <!-- eyes -->
+  <circle cx="86" cy="104" r="2.6" fill="#1E1B18"/>
+  <circle cx="114" cy="104" r="2.6" fill="#1E1B18"/>
+</svg>

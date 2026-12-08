@@ -1,0 +1,73 @@
+<!--
+  OPENING SEQUENCE
+  1. A sealed envelope.                 (state: closed)
+  2. Click → the flap opens, the letter rises.   (state: opening)
+  3. The full letter is shown.          (state: reading)
+  4. "Accept mission" → BOOM.            (state: exploding)
+  5. The title of the story remains.    (state: done)
+  The states are CSS classes set on #intro by assets/js/intro.js.
+-->
+<section class="intro" id="intro" data-state="closed" aria-label="Mission briefing">
+
+  <a class="skip-intro" href="#targets" id="skip-intro">Skip intro</a>
+
+  <!-- Step 1–2: the envelope -->
+  <div class="env-stage" id="env-stage">
+    <button class="envelope" id="envelope" type="button" aria-label="Open the envelope">
+      <span class="env-back"></span>
+      <span class="mini-letter" aria-hidden="true">
+        <span class="mini-title">MISSION: CHICAGO</span>
+        <span class="mini-line"></span><span class="mini-line"></span>
+        <span class="mini-line short"></span>
+      </span>
+      <span class="env-pocket"></span>
+      <span class="env-flap"></span>
+      <span class="env-seal">TS</span>
+      <span class="env-address">
+        <span class="env-label">To: Agent on duty</span>
+        <span class="env-label">Chicago field office</span>
+        <span class="env-stamp">Confidential</span>
+      </span>
+    </button>
+    <p class="env-hint">Click the envelope to open it</p>
+  </div>
+
+  <!-- Step 3–4: the letter. EDIT THE TEXT HERE. -->
+  <article class="letter" id="letter" aria-live="polite">
+    <span class="stamp stamp-red letter-stamp">Top secret</span>
+    <header class="letter-head">
+      <p class="letter-from">Headquarters · Chicago field office</p>
+      <p class="letter-ref">Ref. DVY-58M · Eyes only</p>
+    </header>
+
+    <p>Good morning, Agent.</p>
+    <p>Since 2013, Chicago's bike-share system, Divvy, has published every trip its riders have taken: <strong>58 million of them</strong>. Start station, end station, time to the second. No names. Officially, the data is anonymous.</p>
+    <p>Headquarters doesn't believe it.</p>
+    <p>Three targets are hiding in these trips. You won't get their names, only what a neighbour, a colleague or a friend might know about them. Your mission, should you choose to accept it, is to find them.</p>
+    <p class="letter-warning">This message will self-destruct once you accept.</p>
+
+    <footer class="letter-foot">
+      <span class="letter-sign">— H.</span>
+      <button class="btn-accept" id="accept" type="button">Accept mission</button>
+    </footer>
+  </article>
+
+  <!-- Step 4: the explosion (drawn in code, no image needed) -->
+  <div class="boom" id="boom" aria-hidden="true">
+    <svg viewBox="0 0 400 400" class="boom-burst">
+      <polygon class="burst-outer" points="200,10 232,120 330,50 280,155 390,170 290,220 370,320 260,275 245,390 200,290 150,385 140,270 30,320 110,225 10,170 120,150 70,50 165,115"/>
+      <polygon class="burst-inner" points="200,70 222,145 290,105 258,175 330,190 262,220 315,285 240,255 228,330 200,265 170,325 160,252 90,285 140,220 70,190 145,172 112,105 178,145"/>
+      <text x="200" y="222" text-anchor="middle" class="burst-text">BOOM!</text>
+    </svg>
+    <div class="debris" id="debris"></div>
+  </div>
+
+  <!-- Step 5: what remains once the letter is gone -->
+  <header class="hero" id="hero">
+    <p class="hero-kicker">An EPFL Applied Data Analysis data story</p>
+    <h1 class="hero-title">Mission:<br>Chicago</h1>
+    <p class="hero-sub">Three targets. 58 million bike trips. Zero names.</p>
+    <a class="hero-cue" href="#targets">Meet your targets <span aria-hidden="true">↓</span></a>
+  </header>
+
+</section>

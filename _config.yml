@@ -1,0 +1,11 @@
+# Site settings — GitHub Pages reads this file when it builds the site with Jekyll.
+title: "Mission: Chicago"
+description: "Three targets, 58 million bike trips, zero names. How anonymous is Divvy's open data?"
+
+# If the site lives at https://<user>.github.io/<repo>/, put "/<repo>" here.
+# Leave it empty if the repository is named <user>.github.io.
+baseurl: ""
+
+markdown: kramdown
+exclude:
+  - README.md
