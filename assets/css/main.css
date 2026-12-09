@@ -438,3 +438,14 @@ a { color: var(--teal); }
 @media (max-width: 420px) {
   .clue-types { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* =========================================================
+   CURSOR — a detective's magnifier
+   "12 12" is the exact point that clicks: the centre of the lens.
+   ========================================================= */
+
+html { cursor: url("../img/cursor-magnifier.svg") 12 12, auto; }
+
+a, button, .envelope, .btn-accept {
+  cursor: url("../img/cursor-magnifier-red.svg") 12 12, pointer;
+}
