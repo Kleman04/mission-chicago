@@ -1,0 +1,77 @@
+<!--
+  AGENT BRIEFING (in two blocks)
+  Block 1: what the data contains (an illustrative trip record + key figures)
+  Block 2: how a spy narrows 58 million trips down to one person (the funnel + two kinds of clues)
+-->
+<section class="briefing" id="briefing">
+  <div class="section-head">
+    <p class="section-kicker">Dossier 02</p>
+    <h2>Agent briefing</h2>
+    <p class="section-lede">Before you go after anyone, know what you're holding, and how a crowd of trips turns into a single person.</p>
+  </div>
+
+  <!-- BLOCK 1: what you've intercepted -->
+  <div class="brief-block">
+    <div class="brief-text">
+      <h3>What you've intercepted</h3>
+      <p>Every Divvy trip leaves a record like this one. It says where a bike was taken, where it was returned, and when, to the second. It never says who was riding.</p>
+      <div class="stat-grid">
+        <div class="stat"><span class="stat-num">58,209,830</span><span class="stat-label">trips</span></div>
+        <div class="stat"><span class="stat-num">2013–2026</span><span class="stat-label">years of open data</span></div>
+        <div class="stat"><span class="stat-num">≈ 2,700</span><span class="stat-label">stations today</span></div>
+        <div class="stat stat-red"><span class="stat-num">0</span><span class="stat-label">names</span></div>
+      </div>
+      <p class="brief-note">Until 2019, the records of annual members also listed their <strong>gender</strong> and <strong>year of birth</strong>. Since 2020, half of all trips are on e-bikes, and one in six has no station at all.</p>
+    </div>
+
+    <figure class="record">
+      <div class="record-head">
+        <span>Intercepted record</span>
+        <span class="stamp stamp-small">Sample</span>
+      </div>
+      <dl class="record-rows">
+        <div><dt>Ride ID</dt><dd>7F3A9C0D41E2B8E21</dd></div>
+        <div><dt>Started</dt><dd>2025-06-03 08:12:41</dd></div>
+        <div><dt>Ended</dt><dd>2025-06-03 08:24:05</dd></div>
+        <div><dt>From</dt><dd>Clark St &amp; Lake St</dd></div>
+        <div><dt>To</dt><dd>Canal St &amp; Adams St</dd></div>
+        <div><dt>Rider</dt><dd>member</dd></div>
+        <div><dt>Bike</dt><dd>classic_bike</dd></div>
+        <div class="redacted-row"><dt>Name</dt><dd><span class="redacted">Jane Example</span></dd></div>
+        <div class="redacted-row"><dt>Address</dt><dd><span class="redacted">1200 W Example Ave</span></dd></div>
+      </dl>
+      <figcaption>Illustrative record, not a real trip. Divvy publishes every line above, but never the ones in black.</figcaption>
+    </figure>
+  </div>
+
+  <!-- BLOCK 2: how a spy finds someone -->
+  <div class="brief-block brief-block-reverse">
+    <div class="brief-text">
+      <h3>How a spy finds someone</h3>
+      <p>You never search for a person. You search for <strong>trips that match what you know</strong>, and you let each clue shrink the crowd. When fewer than 10 trips are left, the target is located.</p>
+      <div class="clue-types">
+        <div class="clue-type">
+          <span class="clue-tag">Filter</span>
+          <p><strong>Cuts the crowd.</strong> Something written in the record: a station, a day, an hour, a rider type, a birth year.</p>
+        </div>
+        <div class="clue-type clue-lead">
+          <span class="clue-tag">Lead</span>
+          <p><strong>Tells you where to look.</strong> A habit that no single record shows: "she never rides in the rain".</p>
+        </div>
+      </div>
+    </div>
+
+    <figure class="funnel-demo">
+      <p class="funnel-title">One target, four clues</p>
+      <!-- Bar widths use a log scale: every ×10 fewer trips removes the same length -->
+      <ol class="funnel-steps">
+        <li><span class="f-label">All trips</span><span class="f-bar" style="width:100%"></span><span class="f-num">58,209,830</span></li>
+        <li><span class="f-label">+ her station</span><span class="f-bar" style="width:59%"></span><span class="f-num">41,230</span></li>
+        <li><span class="f-label">+ Tue and Thu, 8–9 am</span><span class="f-bar" style="width:42%"></span><span class="f-num">1,874</span></li>
+        <li><span class="f-label">+ woman, born 1970</span><span class="f-bar" style="width:18%"></span><span class="f-num">23</span></li>
+        <li class="f-found"><span class="f-label">+ same trip, every week</span><span class="f-bar" style="width:5%"></span><span class="f-num">&lt; 10</span></li>
+      </ol>
+      <figcaption>Illustrative numbers. Each mission shows the real ones.</figcaption>
+    </figure>
+  </div>
+</section>
