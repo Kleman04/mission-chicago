@@ -357,3 +357,84 @@ a { color: var(--teal); }
 .no-js .env-stage, .no-js .btn-accept, .no-js .boom, .no-js .skip-intro { display: none; }
 .no-js .letter { margin: 0 auto 4rem; }
 .no-js .hero { opacity: 1; visibility: visible; transform: none; }
+
+
+
+/* =========================================================
+   BRIEFING
+   ========================================================= */
+
+.briefing { max-width: 1180px; margin: 0 auto; padding: 5rem 1.5rem 4rem; }
+
+/* Each block: text on one side, a figure on the other */
+.brief-block {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 4.5rem); align-items: center;
+  margin-bottom: 5rem;
+}
+.brief-block-reverse .brief-text { order: 2; }
+.brief-text h3 { font-size: clamp(28px, 3.6vw, 38px); margin: 0 0 1rem; }
+.brief-text p { margin: 0 0 1.2rem; }
+.brief-note { font-size: 17px; color: var(--ink-soft); }
+
+/* Key figures */
+.stat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; margin: 1.6rem 0; }
+.stat { border: 3px solid var(--ink); background: var(--paper-light); padding: .7rem .9rem; }
+.stat-num { display: block; font-family: var(--font-title); font-weight: 700; font-size: clamp(24px, 3vw, 32px); line-height: 1.1; }
+.stat-label { font-family: var(--font-stamp); font-size: 14px; color: var(--ink-soft); text-transform: uppercase; letter-spacing: .06em; }
+.stat-red { background: var(--red); color: var(--paper-light); }
+.stat-red .stat-label { color: var(--paper-light); }
+
+/* The intercepted trip record */
+.record {
+  margin: 0; background: var(--paper-light); border: 3px solid var(--ink); box-shadow: var(--shadow);
+  transform: rotate(1.2deg);
+}
+.record-head {
+  display: flex; justify-content: space-between; align-items: center;
+  background: var(--teal); color: var(--paper-light); border-bottom: 3px solid var(--ink);
+  padding: .6rem 1rem; font-family: var(--font-title); font-weight: 500; letter-spacing: .1em; text-transform: uppercase; font-size: 15px;
+}
+.record-head .stamp { background: var(--paper-light); }
+.record-rows { margin: 0; padding: .6rem 1.2rem; font-family: var(--font-type); font-size: 16px; }
+.record-rows div { display: grid; grid-template-columns: 96px 1fr; gap: .8rem; padding: .4rem 0; border-bottom: 1px dashed var(--grey); }
+.record-rows div:last-child { border-bottom: 0; }
+.record-rows dt { font-family: var(--font-stamp); text-transform: uppercase; font-size: 13px; color: var(--ink-soft); padding-top: 2px; }
+.record-rows dd { margin: 0; overflow-wrap: anywhere; }
+.redacted-row dt { color: var(--red); }
+.redacted { background: var(--ink); color: var(--ink); user-select: none; padding: 0 .2em; }
+.record figcaption { font-family: var(--font-type); font-size: 13px; color: var(--ink-soft); border-top: 3px solid var(--ink); padding: .6rem 1.2rem; }
+
+/* Two kinds of clues */
+.clue-types { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+.clue-type { border: 3px solid var(--ink); background: var(--paper-light); padding: .9rem 1rem; }
+.clue-type p { margin: .5rem 0 0; font-size: 16px; line-height: 1.5; }
+.clue-tag {
+  display: inline-block; font-family: var(--font-title); font-weight: 500; letter-spacing: .1em; text-transform: uppercase; font-size: 14px;
+  background: var(--ink); color: var(--paper-light); padding: .1em .6em;
+}
+.clue-lead .clue-tag { background: var(--mustard); color: var(--ink); }
+
+/* Static example of the funnel */
+.funnel-demo { margin: 0; background: var(--paper-light); border: 3px solid var(--ink); box-shadow: var(--shadow); padding: 1.3rem 1.4rem 1rem; }
+.funnel-title { font-family: var(--font-title); font-weight: 500; text-transform: uppercase; letter-spacing: .08em; margin: 0 0 1rem; }
+.funnel-steps { list-style: none; margin: 0; padding: 0; }
+.funnel-steps li {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "label num" "bar bar";
+  column-gap: .8rem; margin-bottom: .9rem;
+}
+.f-label { grid-area: label; font-family: var(--font-type); font-size: 15px; }
+.f-num { grid-area: num; font-family: var(--font-title); font-weight: 500; font-size: 17px; white-space: nowrap; }
+.f-bar { grid-area: bar; height: 14px; margin-top: 4px; background: var(--teal); border: 2px solid var(--ink); min-width: 14px; }
+.f-found .f-bar { background: var(--red); }
+.f-found .f-num { color: var(--red); }
+.funnel-demo figcaption { font-family: var(--font-type); font-size: 13px; color: var(--ink-soft); margin-top: .4rem; }
+
+@media (max-width: 800px) {
+  .brief-block { grid-template-columns: minmax(0, 1fr); margin-bottom: 3.5rem; }
+  .brief-block-reverse .brief-text { order: 0; }
+  .record { transform: none; }
+}
+@media (max-width: 420px) {
+  .clue-types { grid-template-columns: minmax(0, 1fr); }
+}
