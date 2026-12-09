@@ -444,8 +444,8 @@ a { color: var(--teal); }
    "12 12" is the exact point that clicks: the centre of the lens.
    ========================================================= */
 
-html { cursor: url("../img/cursor.svg") 12 12, auto; }
+html { cursor: url("../img/targets/cursor.svg") 12 12, auto; }
 
 a, button, .envelope, .btn-accept {
-  cursor: url("../img/cursor_red.svg") 12 12, pointer;
+  cursor: url("../img/targets/cursor_red.svg") 12 12, pointer;
 }
