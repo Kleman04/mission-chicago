@@ -1,0 +1,39 @@
+<!--
+  WHEN CHICAGO RIDES — average trips started per hour, by weekday (like Google's "Popular times").
+  The data comes from assets/data/traffic_2025.json, written by the notebook (src/data/story_export.py).
+  The chart itself is drawn by assets/js/traffic.js.
+-->
+<div class="traffic" id="traffic" data-src="{{ '/assets/data/traffic_2025.json' | relative_url }}">
+  <div class="traffic-intro">
+    <h3>When Chicago rides</h3>
+    <p>Bikes follow the city's clock. On weekdays, members ride to work around 8 am and home around 5 pm: <strong>the busiest hour of the week is Thursday, 5 to 6 pm</strong>. At weekends there is no rush hour, just a long afternoon plateau. Saturday is even the busiest day of all, and after midnight casual riders outnumber members.</p>
+    <p class="traffic-hint">Switch between riders and days to see it.</p>
+  </div>
+
+  <figure class="traffic-card">
+    <div class="traffic-top">
+      <p class="traffic-title">Popular times, 2025</p>
+    </div>
+
+    <!-- Who: all riders, members or casual riders -->
+    <div class="traffic-riders" role="group" aria-label="Riders">
+      <button type="button" data-rider="all" aria-pressed="true">All riders</button>
+      <button type="button" data-rider="member" aria-pressed="false">Members</button>
+      <button type="button" data-rider="casual" aria-pressed="false">Casual</button>
+    </div>
+
+    <!-- Which day: filled in by the script -->
+    <div class="traffic-days" role="group" aria-label="Day of the week"></div>
+
+    <!-- The 24 bars, filled in by the script -->
+    <div class="traffic-chart">
+      <div class="traffic-bars"></div>
+      <div class="traffic-axis" aria-hidden="true">
+        <span>0h</span><span>3h</span><span>6h</span><span>9h</span><span>12h</span><span>15h</span><span>18h</span><span>21h</span>
+      </div>
+    </div>
+
+    <p class="traffic-readout" aria-live="polite">Point at a bar to see the numbers.</p>
+    <figcaption>Average number of trips started in each hour, over every Monday, Tuesday… of 2025. Chicago time.</figcaption>
+  </figure>
+</div>
