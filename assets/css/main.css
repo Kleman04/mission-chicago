@@ -504,6 +504,48 @@ a { color: var(--teal); }
 }
 
 /* =========================================================
+   STATIONS MAP — "Where Chicago rides"
+   ========================================================= */
+
+.smap { margin: 0 0 5rem; }
+.smap-intro { max-width: 720px; margin-bottom: 1.6rem; }
+.smap-intro h3 { font-size: clamp(28px, 3.6vw, 38px); margin: 0 0 1rem; }
+.smap-intro p { margin: 0; }
+
+.smap-card { margin: 0; background: var(--paper-light); border: 3px solid var(--ink); box-shadow: var(--shadow); padding: 1.2rem 1.3rem 1rem; }
+
+/* Filters: same look as the riders switch of the traffic chart */
+.smap-filters { display: inline-flex; flex-wrap: wrap; border: 2px solid var(--ink); margin-bottom: .8rem; }
+.smap-filters button {
+  font-family: var(--font-title); font-weight: 500; font-size: 14px; letter-spacing: .06em; text-transform: uppercase;
+  background: var(--paper-light); color: var(--ink); border: 0; padding: .4em .9em;
+}
+.smap-filters button + button { border-left: 2px solid var(--ink); }
+.smap-filters button[aria-pressed="true"] { background: var(--ink); color: var(--paper-light); }
+
+.smap-summary { min-height: 1.6em; margin: 0 0 .8rem; font-family: var(--font-type); font-size: 15px; }
+
+.smap-map { height: 560px; border: 2px solid var(--ink); background: var(--paper-dark); }
+/* Old printed map look: only the background tiles are tinted, not the stations */
+.smap-map .leaflet-tile-pane { filter: sepia(.55) saturate(.7) contrast(.95) brightness(1.02); }
+.smap-map .leaflet-control-attribution { font-family: var(--font-type); font-size: 10px; background: rgba(251, 246, 236, .85); }
+.smap-map .leaflet-tooltip { font-family: var(--font-type); font-size: 13px; border: 2px solid var(--ink); border-radius: 0; box-shadow: 3px 3px 0 var(--ink); }
+.smap-map .leaflet-bar a { color: var(--ink); }
+
+.smap-legend { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1.1rem; margin: .8rem 0 .6rem; font-family: var(--font-type); font-size: 13px; }
+.smap-legend-title { font-family: var(--font-stamp); text-transform: uppercase; color: var(--ink-soft); }
+.smap-key { display: inline-flex; align-items: center; gap: .4em; white-space: nowrap; }
+.smap-swatch { width: 12px; height: 12px; border-radius: 50%; border: 1px solid var(--ink); }
+
+.smap-card figcaption { font-family: var(--font-type); font-size: 12px; color: var(--ink-soft); border-top: 1px dashed var(--grey); padding-top: .5rem; }
+
+@media (max-width: 600px) {
+  .smap-card { padding: 1rem .8rem .8rem; }
+  .smap-map { height: 440px; }
+  .smap-filters button { font-size: 12px; padding: .4em .6em; }
+}
+
+/* =========================================================
    CURSOR — a detective's magnifier
    PNG images: every browser handles them smoothly (SVG cursors can flicker).
    "12 12" is the exact point that clicks: the centre of the lens.
