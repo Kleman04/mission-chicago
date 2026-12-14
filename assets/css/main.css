@@ -527,7 +527,7 @@ a { color: var(--teal); }
 
 .smap-map { height: 560px; border: 2px solid var(--ink); background: var(--paper-dark); }
 /* Old printed map look: only the background tiles are tinted, not the stations */
-.smap-map .leaflet-tile-pane { filter: sepia(.55) saturate(.7) contrast(.95) brightness(1.02); }
+.smap-map .leaflet-tile-pane { filter: grayscale(1) sepia(.6) contrast(.9) brightness(1.05); }
 .smap-map .leaflet-control-attribution { font-family: var(--font-type); font-size: 10px; background: rgba(251, 246, 236, .85); }
 .smap-map .leaflet-tooltip { font-family: var(--font-type); font-size: 13px; border: 2px solid var(--ink); border-radius: 0; box-shadow: 3px 3px 0 var(--ink); }
 .smap-map .leaflet-bar a { color: var(--ink); }
