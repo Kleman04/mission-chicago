@@ -20,9 +20,9 @@
 
   // The map: Chicago, no scroll-zoom until the reader clicks it (so the page still scrolls)
   const map = L.map(mapBox, { preferCanvas: true, scrollWheelZoom: false, zoomSnap: 0.5 });
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
-    subdomains: 'abcd', maxZoom: 18,
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+    maxZoom: 19,
   }).addTo(map);
   map.setView([41.88, -87.66], 11);
   map.on('click', () => map.scrollWheelZoom.enable());
