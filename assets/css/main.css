@@ -439,16 +439,6 @@ a { color: var(--teal); }
   .clue-types { grid-template-columns: minmax(0, 1fr); }
 }
 
-/* =========================================================
-   CURSOR — a detective's magnifier
-   "12 12" is the exact point that clicks: the centre of the lens.
-   ========================================================= */
-
-html { cursor: url("../img/targets/cursor.svg") 12 12, auto; }
-
-a, button, .envelope, .btn-accept {
-  cursor: url("../img/targets/cursor_red.svg") 12 12, pointer;
-}
 
 
 /* =========================================================
@@ -511,4 +501,22 @@ a, button, .envelope, .btn-accept {
   .traffic-bars { gap: 2px; }
   .traffic-days button { font-size: 13px; }
   .traffic-riders button { font-size: 12px; padding: .4em .6em; }
+}
+
+/* =========================================================
+   CURSOR — a detective's magnifier
+   PNG images: every browser handles them smoothly (SVG cursors can flicker).
+   "12 12" is the exact point that clicks: the centre of the lens.
+   This block must stay at the END of the file.
+   ========================================================= */
+
+html {
+  cursor: url("../img/targets/cursor.png") 12 12, auto;
+  cursor: -webkit-image-set(url("../img/targets/cursor.png") 1x, url("../img/targets/cursor_2x.png") 2x) 12 12, auto;
+}
+
+a, button, .envelope, .btn-accept,
+.traffic-riders button, .traffic-days button, .tbar {
+  cursor: url("../img/targets/cursor_red.png") 12 12, pointer;
+  cursor: -webkit-image-set(url("../img/targets/cursor_red.png") 1x, url("../img/targets/cursor_red_2x.png") 2x) 12 12, pointer;
 }
