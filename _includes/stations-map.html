@@ -1,0 +1,32 @@
+<!--
+  WHERE CHICAGO RIDES — one dot per station, darker where more trips start.
+  The data comes from assets/data/stations.json, written by the notebook (export_stations in src/data/story_export.py).
+  The map itself is drawn by assets/js/stations-map.js, with the Leaflet library.
+-->
+<div class="smap" id="smap" data-src="{{ '/assets/data/stations.json' | relative_url }}">
+  <div class="smap-intro">
+    <h3>Where Chicago rides</h3>
+    <p>About 2,700 stations cover the city, from the far North Side to the South Side. But traffic is far from even: <strong>one station in ten handles 60% of all trips</strong>, mostly downtown and along Lake Michigan. The 283 lakefront stations alone carry a quarter of the city's trips.</p>
+  </div>
+
+  <figure class="smap-card">
+    <!-- Filters: which stations to highlight -->
+    <div class="smap-filters" role="group" aria-label="Highlight stations">
+      <button type="button" data-filter="all" aria-pressed="true">All stations</button>
+      <button type="button" data-filter="lakefront" aria-pressed="false">Lakefront</button>
+      <button type="button" data-filter="park" aria-pressed="false">Near a park</button>
+      <button type="button" data-filter="cta" aria-pressed="false">Near the 'L'</button>
+    </div>
+
+    <!-- What the current filter covers, filled in by the script -->
+    <p class="smap-summary" aria-live="polite"></p>
+
+    <!-- The map, drawn by the script -->
+    <div class="smap-map" role="region" aria-label="Map of Divvy stations in Chicago"></div>
+
+    <!-- Legend: filled in by the script with the real thresholds -->
+    <div class="smap-legend" aria-label="Trips since 2020"></div>
+
+    <figcaption>Each dot is a Divvy station. Trips started at the station since 2020; stations with fewer than 10 trips are not shown. "Near" means within 300 m (750 m of the shore for the lakefront). Click the map, then scroll to zoom.</figcaption>
+  </figure>
+</div>
