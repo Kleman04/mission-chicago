@@ -8,8 +8,8 @@ layout: default
 
 {% include briefing.html %}
 
-<main class="story" markdown="1">
+{% include mission-a.html %}
 
-*Coming next: Mission A.*
+<main class="story" markdown="1">
 
 </main>
