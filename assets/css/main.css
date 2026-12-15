@@ -544,7 +544,107 @@ a { color: var(--teal); }
   .smap-map { height: 440px; }
   .smap-filters button { font-size: 12px; padding: .4em .6em; }
 }
+/* =========================================================
+   MISSIONS — scrollytelling funnel (Mission A, and later B and C)
+   ========================================================= */
 
+.mission { max-width: 1180px; margin: 0 auto; padding: 5rem 1.5rem 3rem; }
+
+.scrolly { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+.scrolly-graphic { position: sticky; top: 7vh; margin: 0; }
+
+/* The funnel card */
+.funnel-card { background: var(--paper-light); border: 3px solid var(--ink); box-shadow: var(--shadow); padding: 1.1rem 1.3rem .9rem; }
+.funnel-card-top { display: flex; justify-content: space-between; align-items: center; min-height: 2.4rem; margin-bottom: .6rem; }
+.funnel-year { font-family: var(--font-title); font-weight: 500; text-transform: uppercase; letter-spacing: .08em; }
+
+.funnel-stamp:empty { display: none; }
+.funnel-stamp {
+  font-family: var(--font-stamp); text-transform: uppercase; letter-spacing: .1em; font-size: 20px;
+  border: 3px solid currentColor; padding: .05em .5em; transform: rotate(-7deg);
+  animation: stamp-in .35s cubic-bezier(.2,.9,.3,1.4);
+}
+.funnel-stamp.is-located { color: var(--red); }
+.funnel-stamp.is-lost { color: var(--ink-soft); }
+
+.funnel-live { list-style: none; margin: 0; padding: 0; }
+.fl-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "label num" "bar bar"; column-gap: .8rem; padding: .35rem 0; transition: opacity .4s ease; }
+.fl-label { grid-area: label; font-family: var(--font-type); font-size: 14px; line-height: 1.35; }
+.fl-num { grid-area: num; font-family: var(--font-title); font-weight: 500; font-size: 16px; white-space: nowrap; }
+.fl-bar { grid-area: bar; height: 11px; margin-top: 4px; background: var(--paper-dark); }
+.fl-bar span { display: block; height: 100%; background: var(--teal); transition: width .7s cubic-bezier(.2,.8,.3,1); }
+
+/* Clues not revealed yet: blurred, like a document still being decoded */
+.fl-row.is-hidden { opacity: .3; }
+.fl-row.is-hidden .fl-label, .fl-row.is-hidden .fl-num { filter: blur(4px); user-select: none; }
+.fl-row.is-current .fl-label { font-weight: 700; }
+
+.fl-tag { display: inline-block; font-family: var(--font-title); font-weight: 500; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; background: var(--mustard); color: var(--ink); padding: 0 .4em; margin-right: .5em; }
+.fl-lead .fl-bar span { background: var(--mustard); }
+
+/* Clues that no longer exist in the data (gender and birth year after 2020) */
+.fl-unavailable .fl-label { text-decoration: line-through; color: var(--ink-soft); }
+.fl-unavailable .fl-num { color: var(--ink-soft); }
+.fl-unavailable .fl-bar span { background: repeating-linear-gradient(-45deg, var(--grey) 0 4px, transparent 4px 8px); }
+
+/* Clues the spy did not need */
+.fl-not_needed .fl-label { color: var(--grey); font-style: italic; }
+.fl-not_needed .fl-num { color: var(--grey); font-family: var(--font-stamp); font-size: 13px; }
+.fl-not_needed .fl-bar { background: transparent; border: 1px dashed var(--grey); }
+.fl-not_needed .fl-bar span { background: transparent; }
+
+.fl-row.is-found .fl-bar span { background: var(--red); }
+.fl-row.is-found .fl-num { color: var(--red); }
+.funnel-error { font-family: var(--font-type); color: var(--red); }
+
+/* The mornings grid (end of Mission A) */
+.mornings { border-top: 1px dashed var(--grey); margin-top: .6rem; padding-top: .7rem; }
+/* The space is always kept, so the page does not jump when the grid appears */
+.mornings:not(.is-visible) { visibility: hidden; }
+.mission:not(:has(.step[data-extra])) .mornings { display: none; }
+.mornings-title { font-family: var(--font-type); font-size: 14px; margin: 0 0 .5rem; }
+.mornings-grid { display: grid; grid-template-columns: repeat(32, minmax(0, 1fr)); gap: 3px; }
+.mornings-grid span { aspect-ratio: 1; border: 1px solid var(--ink); }
+.mk-one { background: var(--red); }
+.mk-many { background: var(--teal); }
+.mornings-key { font-family: var(--font-type); font-size: 12px; color: var(--ink-soft); margin: .5rem 0 0; display: flex; align-items: center; gap: .4em; flex-wrap: wrap; }
+.mornings-key .mk { display: inline-block; width: 11px; height: 11px; border: 1px solid var(--ink); }
+.mornings-key .mk-many { margin-left: .8em; }
+
+.funnel-card figcaption { font-family: var(--font-type); font-size: 12px; color: var(--ink-soft); border-top: 1px dashed var(--grey); margin-top: .6rem; padding-top: .5rem; }
+
+/* The text blocks */
+.step { min-height: 72vh; display: flex; align-items: center; }
+.step:last-child { min-height: 60vh; }
+/* Room after the last block, so it can reach the middle of the screen even at the end of the page */
+.scrolly-steps::after { content: ""; display: block; height: 35vh; }
+.step > div, .step p { transition: opacity .3s ease; }
+.step p { margin: 0 0 .8rem; font-size: 20px; line-height: 1.6; }
+.step:not(.is-active) p { opacity: .35; }
+.step { flex-direction: column; justify-content: center; align-items: flex-start; }
+.step-kicker { font-family: var(--font-stamp); text-transform: uppercase; letter-spacing: .1em; color: var(--red); font-size: 15px !important; margin-bottom: .3rem !important; }
+
+@keyframes stamp-in { from { transform: rotate(-7deg) scale(2.2); opacity: 0; } }
+
+/* Phones: the funnel stays at the top of the screen, the text scrolls under it in cards */
+@media (max-width: 860px) {
+  .scrolly { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .scrolly-graphic { top: 0; z-index: 5; padding: .5rem 0; background: var(--paper); }
+  .funnel-card { padding: .7rem .8rem .5rem; box-shadow: 4px 4px 0 var(--ink); }
+  .funnel-card figcaption { display: none; }
+  .fl-row { padding: .2rem 0; }
+  .fl-label { font-size: 12px; }
+  .fl-num { font-size: 13px; }
+  .fl-bar { height: 7px; margin-top: 2px; }
+  .funnel-stamp { font-size: 15px; }
+  .mornings-grid { gap: 2px; }
+  .mornings-title { font-size: 12px; }
+  .mornings-key { display: none; }
+  .step { min-height: 75vh; justify-content: flex-start; padding: 0; }
+  .step p { font-size: 17px; background: var(--paper-light); border: 2px solid var(--ink); padding: .8rem 1rem; }
+  .step:not(.is-active) p { opacity: 1; }
+  .step-kicker { border: 0 !important; background: none !important; padding: 0 !important; }
+}
 /* =========================================================
    CURSOR — a detective's magnifier
    PNG images: every browser handles them smoothly (SVG cursors can flicker).
