@@ -1,0 +1,84 @@
+<!--
+  MISSION A — THE COMMUTER
+  Scrollytelling: the funnel on the left stays on screen, the text on the right scrolls.
+  Each text block (.step) says which view of the data to show (data-view) and up to which
+  clue (data-step, counting from 0). The numbers come from assets/data/target_a.json.
+  Optional: data-stamp="located" or "lost" shows a stamp; data-extra="per-morning" shows the mornings grid.
+  EDIT THE TEXT BELOW FREELY; keep the data-* attributes.
+-->
+<section class="mission" id="mission-a" data-src="{{ '/assets/data/target_a.json' | relative_url }}">
+  <div class="section-head">
+    <p class="section-kicker">Dossier 03 · Mission A</p>
+    <h2>The Commuter</h2>
+    <p class="section-lede">Woman, 49, annual member. Comes in by train and bikes the last stretch, Tuesdays and Thursdays around 8 am. Hates the rain. Headquarters wants her found.</p>
+  </div>
+
+  <div class="scrolly">
+    <!-- The funnel, drawn by assets/js/mission.js -->
+    <figure class="scrolly-graphic">
+      <div class="funnel-card">
+        <div class="funnel-card-top">
+          <span class="funnel-year">Trip records</span>
+          <span class="funnel-stamp" aria-live="polite"></span>
+        </div>
+        <ol class="funnel-live"></ol>
+        <div class="mornings">
+          <p class="mornings-title"></p>
+          <div class="mornings-grid" aria-hidden="true"></div>
+          <p class="mornings-key"><span class="mk mk-one"></span> one matching trip <span class="mk mk-many"></span> two or more</p>
+        </div>
+        <figcaption>Each bar is the number of trips still matching. Log scale: every ×10 fewer trips removes the same length. Below 10, the exact count is never shown.</figcaption>
+      </div>
+    </figure>
+
+    <!-- The story, one block per clue -->
+    <div class="scrolly-steps">
+
+      <div class="step" data-view="2019" data-step="0">
+        <p>You open the 2019 file: <strong>3.8 million trips</strong>, and not a single name. Somewhere in there, she rides.</p>
+      </div>
+      <div class="step" data-view="2019" data-step="1">
+        <p>First clue: she takes her bike at <strong>Clinton St &amp; Madison St</strong>, next to the train station where she arrives every morning. The crowd shrinks to about 50,000 trips.</p>
+      </div>
+      <div class="step" data-view="2019" data-step="2">
+        <p><strong>Tuesday and Thursday, between 8 and 9 am.</strong> Fewer than 4,000 trips are left.</p>
+      </div>
+      <div class="step" data-view="2019" data-step="3">
+        <p>She never rides in the rain, so you can drop every rainy morning without losing her. A lead helps less than you'd think: rain cuts the city's trips by 31%, and here it removes only a quarter of the crowd.</p>
+      </div>
+      <div class="step" data-view="2019" data-step="4">
+        <p>She is an <strong>annual member</strong>, like almost everyone at that station at that hour. The crowd barely moves.</p>
+      </div>
+      <div class="step" data-view="2019" data-step="5">
+        <p>Until 2019, Divvy published the <strong>gender</strong> of its members. She is a woman: about 300 trips left.</p>
+      </div>
+      <div class="step" data-view="2019" data-step="6" data-stamp="located">
+        <p>It also published their <strong>year of birth</strong>. Born in 1970: fewer than 10 trips are left. A gender and a birth year were enough. <strong>Target located.</strong></p>
+      </div>
+      <div class="step" data-view="2019" data-step="8" data-stamp="located">
+        <p>You never even needed your last two clues. Her daily routine and the tip about her office stayed in your pocket.</p>
+      </div>
+
+      <div class="step step-twist" data-view="2025" data-step="0">
+        <p class="step-kicker">Fast-forward</p>
+        <p>But that was 2019. Since 2020, Divvy no longer publishes gender or year of birth. Headquarters sends you back in with today's data: <strong>5.4 million trips</strong> in 2025.</p>
+      </div>
+      <div class="step" data-view="2025" data-step="4">
+        <p>Same station, same mornings, still no rain, still a member: <strong>967 trips</strong>.</p>
+      </div>
+      <div class="step" data-view="2025" data-step="6">
+        <p>Gender? Not in the file anymore. Year of birth? Gone too. The two clues that found her in 2019 are now worthless, and the crowd doesn't move.</p>
+      </div>
+      <div class="step" data-view="2025" data-step="7">
+        <p>You fall back on her habits: the same trip, at the same time, at least five days in a month. <strong>309 trips.</strong></p>
+      </div>
+      <div class="step" data-view="2025" data-step="8" data-stamp="lost">
+        <p>Then a source tells Headquarters she works at the University of Illinois Chicago: her trips end at <strong>Racine Ave &amp; Congress Pkwy</strong>. <strong>89 trips</strong> are left, and you can't tell which ones are hers. <strong>Target lost.</strong></p>
+      </div>
+      <div class="step" data-view="2025" data-step="8" data-stamp="lost" data-extra="per-morning">
+        <p>Or almost. Those 89 trips are spread over 64 mornings, and on <strong>39 of them, only one trip matches</strong>. Learn a single date she rode (a colleague saw her arrive on a Thursday) and she is found. Removing two columns protected her, but only just.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
