@@ -641,10 +641,9 @@ a { color: var(--teal); }
   .mornings-title { font-size: 12px; }
   .mornings-key { display: none; }
   .step { min-height: 75vh; justify-content: flex-start; padding: 0; }
-  .step p { font-size: 17px; background: var(--paper-light); border: 2px solid var(--ink); padding: .8rem 1rem; }
+  .step-body { background: var(--paper-light); border: 2px solid var(--ink); padding: .9rem 1rem .2rem; }
+  .step p { font-size: 17px; }
   .step:not(.is-active) p { opacity: 1; }
-  .step-kicker { border: 0 !important; background: none !important; padding: 0 !important; }
-}
 /* =========================================================
    CURSOR — a detective's magnifier
    PNG images: every browser handles them smoothly (SVG cursors can flicker).
