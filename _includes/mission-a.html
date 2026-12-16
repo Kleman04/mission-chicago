@@ -5,12 +5,13 @@
   clue (data-step, counting from 0). The numbers come from assets/data/target_a.json.
   Optional: data-stamp="located" or "lost" shows a stamp; data-extra="per-morning" shows the mornings grid.
   EDIT THE TEXT BELOW FREELY; keep the data-* attributes.
+  Every number quoted in the text must match target_a.json.
 -->
 <section class="mission" id="mission-a" data-src="{{ '/assets/data/target_a.json' | relative_url }}">
   <div class="section-head">
     <p class="section-kicker">Dossier 03 · Mission A</p>
     <h2>The Commuter</h2>
-    <p class="section-lede">Woman, 49, annual member. Comes in by train and bikes the last stretch, Tuesdays and Thursdays around 8 am. Hates the rain. Headquarters wants her found.</p>
+    <p class="section-lede">Woman, 49, annual member. Comes into the city by train and rides the last stretch to work on Tuesday and Thursday mornings. Never in the rain. Your orders: find her trips in Divvy's open data, using nothing but what a colleague might know.</p>
   </div>
 
   <div class="scrolly">
@@ -34,49 +35,113 @@
     <!-- The story, one block per clue -->
     <div class="scrolly-steps">
 
+      <!-- ===== 2019 ===== -->
       <div class="step" data-view="2019" data-step="0">
-        <p>You open the 2019 file: <strong>3.8 million trips</strong>, and not a single name. Somewhere in there, she rides.</p>
-      </div>
-      <div class="step" data-view="2019" data-step="1">
-        <p>First clue: she takes her bike at <strong>Clinton St &amp; Madison St</strong>, next to the train station where she arrives every morning. The crowd shrinks to about 50,000 trips.</p>
-      </div>
-      <div class="step" data-view="2019" data-step="2">
-        <p><strong>Tuesday and Thursday, between 8 and 9 am.</strong> Fewer than 4,000 trips are left.</p>
-      </div>
-      <div class="step" data-view="2019" data-step="3">
-        <p>She never rides in the rain, so you can drop every rainy morning without losing her. A lead helps less than you'd think: rain cuts the city's trips by 31%, and here it removes only a quarter of the crowd.</p>
-      </div>
-      <div class="step" data-view="2019" data-step="4">
-        <p>She is an <strong>annual member</strong>, like almost everyone at that station at that hour. The crowd barely moves.</p>
-      </div>
-      <div class="step" data-view="2019" data-step="5">
-        <p>Until 2019, Divvy published the <strong>gender</strong> of its members. She is a woman: about 300 trips left.</p>
-      </div>
-      <div class="step" data-view="2019" data-step="6" data-stamp="located">
-        <p>It also published their <strong>year of birth</strong>. Born in 1970: fewer than 10 trips are left. A gender and a birth year were enough. <strong>Target located.</strong></p>
-      </div>
-      <div class="step" data-view="2019" data-step="8" data-stamp="located">
-        <p>You never even needed your last two clues. Her daily routine and the tip about her office stayed in your pocket.</p>
+        <div class="step-body">
+          <p class="step-kicker">Chicago, 2019</p>
+          <p>Headquarters has pulled the 2019 file for you: <strong>3,815,981 trips</strong>, every ride Divvy recorded that year once the obvious errors are cleaned out. Each line says where a bike was taken, where it was returned and when, to the second. Not one of them says who was riding.</p>
+          <p>Somewhere in this pile, she rides twice a week. Your job is to make the pile smaller.</p>
+        </div>
       </div>
 
+      <div class="step" data-view="2019" data-step="1">
+        <div class="step-body">
+          <p>Start with what everyone at her office knows: she comes in by train. Every morning she steps off at Ogilvie Transportation Center and takes a bike from the dock outside, <strong>Clinton St &amp; Madison St</strong>.</p>
+          <p>That single detail throws away 98.7% of the file. <strong>49,894 trips</strong> are left: still a crowd the size of a small town.</p>
+        </div>
+      </div>
+
+      <div class="step" data-view="2019" data-step="2">
+        <div class="step-body">
+          <p>Her schedule is no secret either. She is in the office on <strong>Tuesdays and Thursdays</strong>, on the 8 o'clock train. You keep only the trips that start at her station on those days, between 8 and 9 am.</p>
+          <p><strong>3,931 trips.</strong> You are down to a few thousand commuters doing exactly what she does.</p>
+        </div>
+      </div>
+
+      <div class="step" data-view="2019" data-step="3">
+        <div class="step-body">
+          <p>Now a habit. She hates the rain: on a wet morning, she takes the bus. No single record says that, but it still helps. You can drop every trip made on a rainy morning without any risk of losing her.</p>
+          <p>Across Chicago, rain cuts bike trips by 31%. Here it shaves off about a quarter of the crowd: <strong>3,001 trips</strong>. A habit helps a spy, but less than you would hope.</p>
+        </div>
+      </div>
+
+      <div class="step" data-view="2019" data-step="4">
+        <div class="step-body">
+          <p>She has an <strong>annual membership</strong>. So does almost everyone who picks up a bike at a train station at 8 am on a weekday.</p>
+          <p><strong>2,953 trips</strong> remain. Some clues barely move the needle, because the whole crowd already shares them.</p>
+        </div>
+      </div>
+
+      <div class="step" data-view="2019" data-step="5">
+        <div class="step-body">
+          <p>This is where 2019 is different. Back then, Divvy's public files listed the <strong>gender</strong> of every annual member.</p>
+          <p>Only about one in ten of those morning trips was made by a woman. <strong>302 trips</strong> are left. The crowd that hid her now fits in a lecture hall.</p>
+        </div>
+      </div>
+
+      <div class="step" data-view="2019" data-step="6" data-stamp="located">
+        <div class="step-body">
+          <p>The files also listed each member's <strong>year of birth</strong>. She was born in 1970.</p>
+          <p>One more filter, and the counter drops below ten: a handful of trips, on a handful of mornings, from one station. Two columns, gender and year of birth, did what thousands of other riders could not. They made her stand out. <strong>Target located.</strong></p>
+        </div>
+      </div>
+
+      <div class="step" data-view="2019" data-step="8" data-stamp="located">
+        <div class="step-body">
+          <p>You did not even need the rest of your dossier. Her weekly routine and the tip about her office stayed in your pocket.</p>
+          <p>In 2019, six clues were enough.</p>
+        </div>
+      </div>
+
+      <!-- ===== 2025 ===== -->
       <div class="step step-twist" data-view="2025" data-step="0">
-        <p class="step-kicker">Fast-forward</p>
-        <p>But that was 2019. Since 2020, Divvy no longer publishes gender or year of birth. Headquarters sends you back in with today's data: <strong>5.4 million trips</strong> in 2025.</p>
+        <div class="step-body">
+          <p class="step-kicker">Fast-forward to 2025</p>
+          <p>Then the rules changed. In 2020, Divvy stopped publishing the gender and year of birth of its members.</p>
+          <p>Was that enough to protect people like her? Headquarters sends you back in with the 2025 file: <strong>5,399,975 trips</strong>, and the same dossier.</p>
+        </div>
       </div>
+
       <div class="step" data-view="2025" data-step="4">
-        <p>Same station, same mornings, still no rain, still a member: <strong>967 trips</strong>.</p>
+        <div class="step-body">
+          <p>You replay the same moves. Her station, her Tuesday and Thursday mornings, no rain, annual member.</p>
+          <p><strong>967 trips.</strong> Her morning ritual still narrows the field fast. So far, nothing has changed.</p>
+        </div>
       </div>
+
       <div class="step" data-view="2025" data-step="6">
-        <p>Gender? Not in the file anymore. Year of birth? Gone too. The two clues that found her in 2019 are now worthless, and the crowd doesn't move.</p>
+        <div class="step-body">
+          <p>Then you reach for the two clues that cracked the case in 2019, and they are gone. There is no gender column anymore, no year of birth.</p>
+          <p>The counter does not move. Without those two columns, she is one commuter among nearly a thousand.</p>
+        </div>
       </div>
+
       <div class="step" data-view="2025" data-step="7">
-        <p>You fall back on her habits: the same trip, at the same time, at least five days in a month. <strong>309 trips.</strong></p>
+        <div class="step-body">
+          <p>So you change tactics. Instead of reading single trips, you look for patterns: the same start, the same end, the same time to within ten minutes, <strong>at least five days in a month</strong>. Commuters leave tracks like that; tourists do not.</p>
+          <p><strong>309 trips</strong> fit the pattern.</p>
+        </div>
       </div>
+
       <div class="step" data-view="2025" data-step="8" data-stamp="lost">
-        <p>Then a source tells Headquarters she works at the University of Illinois Chicago: her trips end at <strong>Racine Ave &amp; Congress Pkwy</strong>. <strong>89 trips</strong> are left, and you can't tell which ones are hers. <strong>Target lost.</strong></p>
+        <div class="step-body">
+          <p>Then Headquarters gets a break. A source says she works at the <strong>University of Illinois Chicago</strong>, a short ride from the station. Her trips must end at Racine Ave &amp; Congress Pkwy, on the edge of the campus.</p>
+          <p>You apply the last filter you have: <strong>89 trips</strong>. Every clue in the dossier has been used, and she still hides among dozens of others. <strong>Target lost.</strong></p>
+        </div>
       </div>
+
       <div class="step" data-view="2025" data-step="8" data-stamp="lost" data-extra="per-morning">
-        <p>Or almost. Those 89 trips are spread over 64 mornings, and on <strong>39 of them, only one trip matches</strong>. Learn a single date she rode (a colleague saw her arrive on a Thursday) and she is found. Removing two columns protected her, but only just.</p>
+        <div class="step-body">
+          <p>Or is she? Look closer at those 89 trips. They are spread over 64 mornings, and on <strong>39 of those mornings, only one trip matches</strong> everything you know.</p>
+          <p>Learn a single date she rode (a colleague who saw her arrive one Thursday in March, a photo with a timestamp) and the crowd collapses to one. Removing two columns protected her. But only just.</p>
+        </div>
+      </div>
+
+      <div class="step" data-view="2025" data-step="8" data-stamp="lost" data-extra="per-morning">
+        <div class="step-body">
+          <p class="step-kicker">End of file A</p>
+          <p>Headquarters files the report and turns the page. Your next targets are harder to miss: they never ride alone.</p>
+        </div>
       </div>
 
     </div>
