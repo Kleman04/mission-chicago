@@ -1,0 +1,173 @@
+<!-- Training uses public aggregates only. No form submission or saved profile. -->
+<section id="game" class="play" aria-labelledby="play-title"
+         data-profile="{{ '/assets/data/play.json' | relative_url }}"
+         data-stations="{{ '/assets/data/target_b_charts.json' | relative_url }}">
+  <header class="section-head">
+    <p class="section-kicker">Field agent training</p>
+    <h2 id="play-title">How anonymous are you?</h2>
+    <p class="section-lede">Your turn, Agent. Invent a ride, see how many trips fit your clues, then look for signs of Chicago riding together.</p>
+  </header>
+
+  <noscript>
+    <p class="lab-check">The simulator needs JavaScript. In 2025, station, date and hour singled out 20.3% of trips with a recorded departure station. A unique record still cannot confirm a rider’s identity. <a href="{{ '/methods/' | relative_url }}#traces">Read the evidence in The Lab.</a></p>
+  </noscript>
+  <div class="play-load" hidden>
+    <p role="status">Opening the training files…</p>
+    <button type="button" class="play-retry" hidden>Try again</button>
+  </div>
+
+  <div class="play-desk" hidden>
+    <nav class="play-tabs" aria-label="Training stages">
+      <button type="button" data-stage="0" aria-controls="play-profile"><b>01</b> Am I unique?</button>
+      <button type="button" data-stage="1" aria-controls="play-group"><b>02</b> Find your group ride</button>
+      <button type="button" data-stage="2" aria-controls="play-report" disabled><b>03</b> Your agent report</button>
+    </nav>
+
+    <div class="play-panel" id="play-profile">
+      <h3 tabindex="-1">Am I unique?</h3>
+      <p class="play-task" id="play-hunt"></p>
+      <div class="play-split">
+        <div>
+          <div class="play-clues">
+            <label>Archive
+              <select id="play-year"><option>2025</option><option>2019</option></select>
+            </label>
+            <div class="play-picker">
+              <label for="play-origin">Departure station</label>
+              <input id="play-origin" type="search" role="combobox" aria-expanded="false" aria-autocomplete="list"
+                     aria-controls="play-origins" autocomplete="off" spellcheck="false">
+              <ul id="play-origins" role="listbox" aria-label="Departure stations" hidden></ul>
+            </div>
+          </div>
+          <p class="play-note" id="play-coverage"></p>
+          <div class="play-fields">
+            <label>1 · Season
+              <select id="play-season">
+                <option>All year</option><option>Spring · Mar–May</option><option>Summer · Jun–Aug</option>
+                <option>Autumn · Sep–Nov</option><option>Winter · Jan, Feb, Dec</option>
+              </select>
+            </label>
+            <label>2 · Day
+              <select id="play-day"><option>Any day</option><option>Mon–Fri</option><option>Sat–Sun</option></select>
+            </label>
+            <label>3 · Departure
+              <select id="play-time">
+                <option>Any time</option><option>00:00–05:59</option><option>06:00–11:59</option>
+                <option>12:00–17:59</option><option>18:00–23:59</option>
+              </select>
+            </label>
+            <label>4 · Rider
+              <select id="play-rider"><option>All riders</option><option>Member</option><option>Casual</option></select>
+            </label>
+          </div>
+          <p class="play-note">Add clues in order. Times are local to Chicago. Winter uses January, February and December of the selected year.</p>
+          <p class="play-quick" id="play-short" aria-hidden="true"></p>
+          <button type="button" id="play-clear">Clear clues</button>
+        </div>
+        <div class="play-evidence">
+          <p class="play-tag">Matching trip records</p>
+          <p class="play-number" id="play-count"></p>
+          <div class="play-crowd" aria-hidden="true"></div>
+          <p class="play-note" id="play-scale"></p>
+          <p id="play-feedback" role="status" aria-atomic="true"></p>
+        </div>
+      </div>
+      <div class="play-strip">
+        <label>Citywide test · What does the observer know?
+          <select id="play-knowledge">
+            <option>Station + date</option><option>Station + date + hour</option>
+            <option>Also gender + birth year</option>
+          </select>
+        </label>
+        <div>
+          <p id="play-unique" role="status" aria-atomic="true"></p>
+          <p class="play-note" id="play-sample"></p>
+        </div>
+      </div>
+      <details>
+        <summary>What do these counts tell me?</summary>
+        <p>Your crowd counts cleaned departures with a station name and ID, even if the trip ended off station. The same person may ride many times. Small counts and companion categories are withheld together to prevent subtraction.</p>
+        <p>The citywide test counts trips sharing an exact departure station ID, calendar date and any further clues selected (k), the idea behind k-anonymity. A unique record has k = 1. Knowing a season or a six-hour window gives a broader match. Neither test identifies anyone.</p>
+        <p>Of these two years, only 2019 offers demographics. Restricting the comparison to members with both fields gives 21.7% unique with station, date and hour, versus 21.6% for the notebook’s broader member sample. Rider populations, traffic, station coverage, names and habits also change. Both years use hours here, even where timestamps are more precise.</p>
+      </details>
+      <div class="play-actions">
+        <span>Next · Compare stations to unlock your report</span>
+        <button type="button" class="play-next" data-stage="1">Find your group ride →</button>
+      </div>
+    </div>
+
+    <div class="play-panel" id="play-group" hidden>
+      <h3 tabindex="-1">Find your group ride</h3>
+      <p class="play-task" id="play-scout"></p>
+      <div class="play-split">
+        <div>
+          <div class="play-picker">
+            <label for="play-station">Scout a station · Ranked by 2025 station-to-station departures</label>
+            <input type="search" id="play-station" role="combobox" aria-expanded="false" aria-autocomplete="list"
+                   aria-controls="play-sites" autocomplete="off" spellcheck="false">
+            <ul id="play-sites" role="listbox" aria-label="Map stations" hidden></ul>
+          </div>
+          <div class="play-presets">
+            <button type="button" data-site="Clinton St &amp; Madison St">Commuter hub</button>
+            <button type="button" data-site="Navy Pier">Navy Pier</button>
+            <button type="button" data-site="Shedd Aquarium">Shedd Aquarium</button>
+          </div>
+          <p class="play-quick" id="play-pin" aria-hidden="true"></p>
+          <div id="play-map" class="mc-map" role="region" aria-label="Chicago stations by excess synchrony. Use the station search as a keyboard alternative."></div>
+          <div class="play-legend">Excess (percentage points)
+            <span>&lt;5</span><span>5–&lt;10</span><span>10–&lt;20</span><span>20+</span>
+          </div>
+          <p class="play-note" id="play-map-note"></p>
+        </div>
+        <div class="play-evidence">
+          <p class="play-tag">Station file · Full year 2025</p>
+          <h4 id="play-site"></h4>
+          <p class="play-note" id="play-base"></p>
+          <div class="play-bar">Observed <b id="play-observed"></b><div><i></i></div></div>
+          <div class="play-bar play-null">Expected by chance <b id="play-expected"></b><div><i></i></div></div>
+          <p class="play-excess"><strong id="play-excess"></strong> percentage points above chance</p>
+          <p id="play-contrast" role="status" aria-atomic="true"></p>
+          <p class="play-note">A partner trip shares both stations and leaves and arrives within 60 seconds on the same day. A sudden rush of independent riders can also create matches.</p>
+        </div>
+      </div>
+      <div class="play-strip">
+        <label>Citywide · Weekend vs weekday
+          <select id="play-hour"></select>
+        </label>
+        <div>
+          <p id="play-odds" role="status" aria-atomic="true"></p>
+          <p class="play-note">Adjusted odds of having a partner at this hour, across Chicago. Based on 360 sampled days in 2020–2025. The simulation moves departures within each half hour.</p>
+        </div>
+      </div>
+      <details>
+        <summary>How do we measure chance?</summary>
+        <p>Each bar is the share of this station’s eligible trips with at least one match, counting each trip once. For chance we average matches on the same route and weekday one and two weeks earlier and later. The denominator stays fixed. Both bars run from 0 to 40%. Values round independently, so a displayed 0.0% can include rare matches.</p>
+        <p>The map groups station IDs by name. The profile uses the name on the trip record. Renames can change which trips appear in each. A weekly shift can miss one-off demand spikes and preserve recurring schedules. Neither a busy location nor a high excess establishes why people rode together.</p>
+        <p>The hourly comparison uses two citywide models on the same 3,984,897 trips. The simulation preserves routes and durations. These are adjusted associations. The gap between models has no formal significance test and cannot tell us the chance rate at a particular station and hour.</p>
+      </details>
+      <div class="play-actions">
+        <button type="button" data-stage="0">← Edit profile</button>
+        <button type="button" class="play-next" data-stage="2">Open agent report →</button>
+      </div>
+    </div>
+
+    <div class="play-panel" id="play-report" hidden>
+      <h3 tabindex="-1">Your agent report</h3>
+      <div class="play-report">
+        <header class="record-head">Headquarters · Chicago <span class="stamp stamp-small">Filed</span></header>
+        <div class="play-findings">
+          <div><h4>01 · Your hypothetical trip</h4><p id="play-summary"></p><p id="play-reading"></p><p id="play-report-test" class="play-note"></p></div>
+          <div><h4>02 · Your station comparison</h4><p id="play-comparison"></p><p id="play-temporal"></p></div>
+        </div>
+        <p>The Commuter’s repeated route left a trace. The Duo’s timing narrowed the field. Many riders shared the Fan’s schedule. A station’s synchrony cannot tell us how anonymous you are, who rode a bike or whether two riders knew each other.</p>
+        <p><strong>File closed, Agent. Your next ordinary journey could leave a pattern of its own.</strong></p>
+      </div>
+      <div class="play-actions">
+        <a href="{{ '/methods/' | relative_url }}#riding-together">The Lab</a>
+        <a href="#debrief">The Debrief</a>
+        <button type="button" class="play-next" id="play-restart">Restart training ↻</button>
+      </div>
+    </div>
+  </div>
+</section>
+<script defer src="{{ '/assets/js/play.js' | relative_url }}"></script>
