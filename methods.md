@@ -2,7 +2,7 @@
 layout: default
 title: The lab
 nav: methods
-nav_line: 0.2      # a section becomes current when its top passes 20 % of the screen (short cards)
+nav_line: 0.2      # section = current at 20 % of the screen 
 permalink: /methods/
 ---
 <!--
@@ -13,21 +13,23 @@ permalink: /methods/
   robustness (.lab-check), and a link to the notebook section (.lab-link). XXX = text still to write.
 -->
 <main class="lab" id="lab">
-  <p class="lab-kicker">XXX kicker (e.g. The lab · how we know)</p>
+  <p class="lab-kicker">The lab · how we know</p>
   <h1>The lab</h1>
-  <p class="lab-lede">XXX One or two sentences: what this page is (how we know what the story shows) and that every section links to the notebook.</p>
+  <p class="lab-lede">The story shows what anonymous trips can reveal. This page shows how we know it: for each result, what we measured, how we checked it against chance, and where to find the details in our notebook.</p>
 
   <!-- 01 · The data -->
   <section class="lab-card" id="data">
     <p class="lab-num">01</p>
     <h2>The data</h2>
-    <p>XXX Every Divvy trip since 2013, two eras merged into one schema; how we cleaned it (named rules, what each removes); the context data (weather, games, holidays, OpenStreetMap).</p>
+    <p>Divvy publishes every trip since June 2013 in 97 public archives, about 10&nbsp;GB of tables, in two formats. The <em>legacy</em> one (2013–2019) has bike ids and, for annual members, gender and year of birth. The <em>modern</em> one (since 2020) has the type of bike and GPS positions. We merged both into a single table, which we query without ever loading it into memory.</p>
     <ul class="lab-figures">
-      <li><b>XXX</b>trips published</li>
-      <li><b>XXX</b>trips after cleaning</li>
-      <li><b>XXX</b>years of data</li>
+      <li><b>58,209,830</b>trips published</li>
+      <li><b>57,202,423</b>trips after cleaning</li>
+      <li><b>2013–2026</b>June 2013 to September 2026</li>
     </ul>
-    <a class="lab-link" href="XXX">→ Notebook §1–2</a>
+    <p>Each cleaning rule has a name, and we report how many trips it removes each year rather than dropping rows silently: 516 trips listed twice, trips shorter than a minute or longer than a day (false starts and lost bikes, about 2–3&nbsp;% a year since 2020), scooters and test stations. Trips without a station, about 16&nbsp;% of modern trips and mostly e-bikes left on the street, are kept and documented. From 2013 to 2015, and for part of 2016–2017, departure times are only precise to the minute, which matters when we look for people leaving together (section 02).</p>
+    <p>To explain <em>when</em> people ride together, each trip is joined with the weather of its departure hour (Open-Meteo), the Cubs and White Sox home games (MLB), US public holidays, and what lies around its station: parks, the lakefront, bars, universities and 'L' stations (OpenStreetMap).</p>
+    <a class="lab-link" href="https://github.com/epfl-ada/ada2026-ada-2026-project-group-72/blob/main/results.ipynb">→ Notebook §1–2: the data and its cleaning</a>
   </section>
 
   <!-- 02 · Riding together (RQ1) -->
