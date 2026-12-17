@@ -13,7 +13,16 @@
   const fields = ['season', 'day', 'time', 'rider'].map(id);
   const tabs = [...root.querySelectorAll('.play-tabs button')];
   let data, stations, median, originPicker, sitePicker, map;
-  let resetMap, origin, site, profile, finding, interpretation, cityResult;
+  let resetMap, origin, site, profile, cityResult, distribution, chartOffset;
+  // Shortcuts use the same public bins as manual edits. Neither games nor companions are filters.
+  const covers = [
+    [home, 2, 1, 2, 1],
+    ['Streeter Dr & Grand Ave', 2, 2, 3, 2],
+    ['Sheffield Ave & Waveland Ave', 2, 2, 4, 2]
+  ];
+  // An unanswered prediction conceals the evidence. Once revealed, edits update live.
+  const revealed = {a: false, b: false};
+  const coverButtons = [...root.querySelectorAll('[data-cover]')];
 
   async function read(path) {
     const res = await fetch(path);
@@ -27,19 +36,23 @@
     loading.querySelector('p').textContent = 'Opening the training files…';
     try {
       const [lookup, charts] = await Promise.all([read(root.dataset.profile), read(root.dataset.stations)]);
-      if (!lookup.profiles?.[2025]?.[home] || !lookup.profiles[2019]?.[home] ||
-          !lookup.city?.[2019]?.unique?.length || !lookup.city[2025]?.unique?.length ||
+      if ([2019, 2025].some(year => {
+            const city = lookup.city?.[year];
+            return !(lookup.profiles?.[year]?.[home]?.[0] >= 500) || !city?.trips ||
+              city.unique?.length !== (year === 2019 ? 3 : 2) || !city.unique.every(Number.isFinite);
+          }) ||
           lookup.weekendOdds?.length !== 24 || !charts.stations?.length ||
-          lookup.weekendOdds.some(pair => pair?.length !== 2 || !pair.every(Number.isFinite)) ||
-          charts.stations.some(s => !s.station_name || ![s.lat, s.lng, s.trips, s.observed_share,
-            s.null_share, s.genuine_share].every(Number.isFinite))) {
+          lookup.weekendOdds.some(pair => pair?.length !== 2 || !pair.every(Number.isFinite))) {
         throw new Error('Empty');
       }
       data = lookup;
-      stations = new Map(charts.stations.map(row => [row.station_name, row]));
-      const values = charts.stations.map(row => row.genuine_share).sort((a,b) => a-b);
-      median = values[Math.floor(values.length / 2)];
-      if (!stations.has(home) || !Number.isFinite(median)) throw new Error('Empty');
+      const valid = charts.stations.filter(s => s?.station_name && s.trips >= 500 &&
+        [s.lat, s.lng, s.trips, s.observed_share, s.null_share, s.genuine_share].every(Number.isFinite));
+      stations = new Map(valid.map(row => [row.station_name, row]));
+      if (!stations.size) throw new Error('Empty');
+      distribution = [...stations.values()].map(row => row.genuine_share).sort((a,b) => a-b);
+      const mid = Math.floor(distribution.length / 2);
+      median = distribution.length % 2 ? distribution[mid] : (distribution[mid - 1] + distribution[mid]) / 2;
     } catch (error) {
       loading.querySelector('p').textContent = error.message === 'Empty'
         ? 'The archive has no usable comparison data.' : 'Training files unavailable. Check your connection and retry.';
@@ -132,64 +145,95 @@
     };
   }
 
+  function announce(message) {
+    put('update', message);
+  }
+
+  function verdict(guess, low) {
+    if (!guess || guess === 'skip') return '';
+    return (guess === 'low') === low ? 'Good instincts, Agent. ' : 'A surprise, Agent. ';
+  }
+
   function selectOrigin(name) {
     origin = name;
     originPicker(name);
-    site = stations.get(name) || stations.get(home);
-    tabs[2].disabled = true;
+    site = stations.get(name);
     updateProfile();
   }
 
   function changeYear() {
     const year = id('year').value;
-    const options = Object.keys(data.profiles[year]);
-    const unavailable = origin && !options.includes(origin);
-    const name = unavailable ? home : origin || home;
+    const options = Object.keys(data.profiles[year]).filter(name => data.profiles[year][name]?.[0] >= 500);
+    const unavailable = !options.includes(origin);
+    const name = unavailable ? home : origin;
     originPicker(name, options);
-    put('coverage', (unavailable ? 'Previous name unavailable. Switched to Clinton St & Madison St. ' : '') +
-      options.length + ' stations with 500+ departures. Scroll by departure count or type to search.');
+    put('coverage', (unavailable ? 'Previous station unavailable. Switched to ' + home + '. ' : '') +
+      options.length + ' stations · Search or scroll by departures (500+).');
     id('knowledge').options[2].disabled = year !== '2019';
     if (year !== '2019' && id('knowledge').selectedIndex === 2) id('knowledge').selectedIndex = 1;
+    coverButtons.forEach((button, i) => { button.disabled = !options.includes(covers[i][0]); });
     selectOrigin(name);
     uniqueness();
   }
 
-  function updateProfile() {
+  function applyCover(index) {
+    const [name, ...clues] = covers[index];
+    fields.forEach((field, i) => { field.selectedIndex = clues[i]; });
+    selectOrigin(name);
+  }
+
+  function drawCrowd(box, count, total) {
+    box.hidden = count == null;
+    const visible = count == null ? 0 : Math.ceil(72 * Math.sqrt(count / total));
+    [...box.children].forEach((bike, i) => bike.classList.toggle('remaining', i < visible));
+  }
+
+  function updateProfile(guess) {
     const year = id('year').value;
     let node = data.profiles[year][origin];
     const total = node[0];
-    const clues = [origin, year];
+    const clues = [];
     let canAdd = true;
     fields.forEach(field => {
       field.disabled = !canAdd;
       if (!canAdd) field.selectedIndex = 0;
       if (!field.selectedIndex) { canAdd = false; return; }
-      node = node[field.selectedIndex];
+      node = node?.[field.selectedIndex];
       clues.push(field.selectedOptions[0].textContent);
-      if (node === null) canAdd = false;
+      if (node == null) canAdd = false;
     });
-    const count = Array.isArray(node) ? node[0] : node;
-    profile = clues.join(' · ');
-    finding = count === null ? 'Count withheld' : format(count) + ' matching trips';
-    put('short', finding);
-    put('count', count === null ? 'Withheld' : format(count));
-    put('hunt', 'Assignment 01 · Start with ' + format(total) + ' departures. Can you narrow the crowd to a tenth of its size?');
-    const crowd = $('.play-crowd');
-    crowd.hidden = count === null;
-    if (count === null) {
-      interpretation = 'A category in this breakdown has fewer than 10 trips. Related counts are hidden too. Try a broader clue.';
-      put('scale', 'No crowd drawn for a withheld result.');
-    } else {
-      const icons = Math.ceil(72 * Math.sqrt(count / total));
-      [...crowd.children].forEach((icon, i) => icon.classList.toggle('remaining', i < icons));
-      put('scale', '72 symbols = all departures here. Square-root scale. Symbols represent trips, not people.');
-      const fraction = 100 * count / total;
-      const share = fraction < 0.1 ? 'Under 0.1%' : fraction.toFixed(1) + '%';
-      interpretation = count === total ? 'This is the starting crowd. Add a season to narrow it.'
-        : (count * 10 <= total ? 'Assignment met. ' : '') + share +
-          ' of this station’s departures fit. Several trips can belong to the same rider.';
-    }
-    put('feedback', finding + '. ' + interpretation);
+    const value = Array.isArray(node) ? node[0] : node;
+    const count = Number.isInteger(value) && value >= 10 ? value : null;
+    const fraction = count / total;
+    let share = fraction < .001 ? 'Under 0.1%' : percent(fraction) + '%';
+    if (share === '10.0%' && fraction !== .1) share = fraction > .1 ? 'Just over 10%' : 'Just under 10%';
+    const reading = count == null ? 'Small counts and related categories are hidden together. We can’t infer how many trips matched.'
+      : !clues.length ? 'These are all recorded departures here that year. One regular rider could account for many of them.'
+      : share + ' of the year’s departures here fit your clues. One rider can make several trips.';
+    profile = {year, total, count, clues, reading};
+    coverButtons.forEach((button, i) => {
+      const [name, ...indices] = covers[i];
+      button.setAttribute('aria-pressed', name === origin && indices.every((v,j) => fields[j].selectedIndex === v));
+    });
+
+    const open = revealed.a || !clues.length || count == null;
+    const shown = open ? count : total;
+    const months = ['All year', 'Mar–May', 'Jun–Aug', 'Sep–Nov', 'Jan, Feb, Dec'];
+    put('months', months[fields[0].selectedIndex] + ' · Chicago time');
+    put('archive', year + ' · ' + origin);
+    put('count', shown == null ? 'Withheld' : format(shown));
+    put('unit', !open || !clues.length ? 'Annual departures' : 'Matching trips');
+    drawCrowd($('#play-profile .play-crowd'), shown, total);
+    put('scale', shown == null ? 'No estimate shown for withheld counts.'
+      : '72 bikes = ' + format(total) + ' trips. Square-root scale. Each rider may appear many times.');
+    id('guess-a').hidden = open;
+    id('answer-a').hidden = !open;
+    $('[data-again="a"]').hidden = !clues.length || count == null;
+    const message = !clues.length ? 'Add a season, then try narrowing the crowd to a tenth of its size.'
+      : count == null ? reading : verdict(guess, count * 10 <= total) + reading;
+    put('feedback', open ? message : '');
+    announce(origin + '. ' + id('count').textContent + ' ' + id('unit').textContent + '. ' +
+      (open ? message : id('hunt').textContent));
   }
 
   function uniqueness() {
@@ -200,7 +244,7 @@
       ? ' member trips with station and both demographic fields' : ' trips with a start station, all rider types');
     const clues = i === 2 ? 'Station + date + hour + gender + birth year' : id('knowledge').value;
     const unique = percent(sample.unique[i]) + '%';
-    cityResult = 'Separate citywide test · ' + year + ' · ' + clues + '. ' + unique +
+    cityResult = 'Chicago · ' + year + ' · ' + clues + '. ' + unique +
       ' unique among ' + population + '.';
     put('unique', unique + ' of eligible trips were unique with these clues (k = 1).');
     put('sample', year + ' · ' + population + '. ' + (year !== '2019'
@@ -215,34 +259,99 @@
     const text = 'At ' + id('hour').value + ', weekend vs weekday odds ratios were ' +
       observed.toFixed(2) + ' in Chicago and ' + simulated.toFixed(2) + ' in the simulated city.';
     put('odds', text + ' Above 1 means higher odds on weekends.');
-    put('temporal', 'Citywide model, 2020–2025. ' + text);
+    put('temporal', 'Chicago · 360 sampled days in 2020–2025, 3,984,897 station-to-station trips. ' + text + ' These adjusted odds of a match apply across the city.');
+  }
+
+  const signed = value => (value > 0 ? '+' : value < 0 ? '−' : '') + percent(Math.abs(value));
+
+  function paintBars(box) {
+    box.hidden = !site;
+    if (!site) return;
+    const {observed_share: obs, null_share: chance, genuine_share: excess} = site;
+    const scale = Math.max(.4, obs, chance);
+    box.querySelectorAll('.play-bar').forEach((bar, i) => {
+      const value = i ? chance : obs;
+      bar.querySelector('b').textContent = percent(value) + '%';
+      bar.querySelector('i').style.width = value / scale * 100 + '%';
+    });
+    box.querySelector('strong').textContent = signed(excess);
+    box.querySelector('.play-bar').title = 'Both bars run from 0 to ' + percent(scale) + '%.';
+  }
+
+  // Equal-width bins of two percentage points. The two rules mark exact exported values.
+  function histogram() {
+    const bin = value => Math.floor(Math.round(value * 1000) / 20);
+    const low = Math.min(0, bin(distribution[0]));
+    const high = Math.max(20, bin(distribution.at(-1)) + 1);
+    const counts = Array(high - low).fill(0);
+    distribution.forEach(value => counts[bin(value) - low]++);
+    const chart = $('.play-histogram');
+    const peak = Math.max(...counts);
+    for (const n of counts) {
+      const bar = document.createElement('i');
+      bar.style.height = n / peak * 100 + '%';
+      chart.append(bar);
+    }
+    const offset = value => (value * 50 - low) / counts.length * 100 + '%';
+    chart.style.setProperty('--median', offset(median));
+    chartOffset = offset;
+    for (const tick of [low, high]) {
+      const label = document.createElement('span');
+      label.textContent = tick * 2 + ' pp';
+      $('.play-axis').append(label);
+    }
+  }
+
+  function describeStation(inReport = false) {
+    if (!site) return 'There’s no eligible 2025 estimate for this station name. Missing evidence tells us nothing about how often people rode together here.';
+    const excess = site.genuine_share;
+    if (excess === 0) return 'Observed and expected shares agree at the published precision.';
+    if (excess < 0) return 'Fewer trips matched than the shifted days predicted.';
+    if (excess <= .002) return 'The gap is small. Observed matches barely exceed the shifted-day estimate.';
+    const benchmark = inReport ? 'the ' + percent(median) + '-point station median' : 'the station median';
+    if (excess === median) return 'This station sits at ' + benchmark + ', with more matches than chance predicts.';
+    return excess > median ? 'The gap exceeds ' + benchmark + '. A rush of independent riders can also produce matches.'
+      : 'The gap falls below ' + benchmark + ', but more trips matched than chance predicted.';
   }
 
   function selectSite(name) {
     site = stations.get(name);
-    sitePicker(name);
-    const {trips, observed_share: obs, null_share: chance, genuine_share: excess} = site;
-    put('site', name);
-    put('base', format(trips) + ' station-to-station departures · Share with a partner');
-    put('observed', percent(obs) + '%');
-    put('expected', percent(chance) + '%');
-    id('observed').nextElementSibling.firstElementChild.style.width = obs / .4 * 100 + '%';
-    id('expected').nextElementSibling.firstElementChild.style.width = chance / .4 * 100 + '%';
-    put('excess', '+' + percent(excess));
-    const result = excess > median ? 'Above the median.' :
-      excess === median ? 'Right at the median.' : 'Below the median.';
-    put('pin', name + ' · +' + percent(excess) + ' percentage points');
-    put('contrast', name + ' · ' + percent(obs) + '% observed vs ' + percent(chance) + '% expected. ' +
-      result + (excess > median ? ' Assignment met. Try a commuter hub.' : ' Try the lakefront.'));
-    put('scout', 'Assignment 02 · Find a station above the median excess of ' + percent(median) + ' percentage points.');
-    put('map-note', (!stations.has(origin) ? 'Your first station has no map estimate. Scout another. ' : '') +
-      stations.size + ' station names with 500+ eligible trips. Missing stations have no estimate. The ring marks your selection.');
-    put('comparison', name + ' · 2025. Of ' + format(trips) + ' eligible departures, ' + percent(obs) +
-      '% had a partner against ' + percent(chance) + '% expected. Excess synchrony was ' + percent(excess) +
-      ' percentage points. ' + result);
-    if (map) map.highlight(site);
+    showStation();
   }
 
+  function showStation(guess) {
+    const name = site?.station_name || origin;
+    sitePicker(site ? name : '');
+    id('station').placeholder = 'Choose another station';
+    put('site', name);
+    put('base', site ? format(site.trips) + ' station-to-station trips · Share with a match' : describeStation());
+    put('scout', 'Will the gap between observed and expected matches beat the station median of ' +
+      percent(median) + ' percentage points?');
+    put('map-note', (!stations.has(origin) ? 'No estimate for ' + origin + '. ' : '') +
+      stations.size + ' stations with 500+ eligible trips. ' +
+      (site ? 'Red ring = your selection. ' : 'Choose a station to compare. ') + (revealed.b ? '' : 'Colours unlock on reveal.'));
+    id('guess-b').hidden = !site || revealed.b;
+    id('answer-b').hidden = !site || !revealed.b;
+    $('.play-legend').hidden = !revealed.b;
+    if (map && !id('group').hidden) map.highlight(site);
+    if (!site || !revealed.b) {
+      announce(name + '. ' + (site ? id('scout').textContent : id('base').textContent));
+      return;
+    }
+    paintBars($('#play-group .play-chart'));
+    const excess = site.genuine_share;
+    const lower = distribution.filter(v => v < excess).length;
+    const tied = distribution.filter(v => v === excess).length;
+    const label = excess === median ? 'At' : excess < median ? 'Below' : 'Above';
+    put('position', label + ' the median of ' + percent(median) + ' pp');
+    const chart = $('.play-histogram');
+    if (!chart.childElementCount) histogram();
+    chart.style.setProperty('--selection', chartOffset(excess));
+    put('range', lower + ' lower · ' + tied + ' tied · ' + (distribution.length - lower - tied) + ' higher');
+    put('contrast', verdict(guess, excess <= median) + describeStation());
+    announce(name + '. ' + percent(site.observed_share) + '% observed, ' + percent(site.null_share) +
+      '% expected. ' + signed(excess) + ' percentage points. ' + id('contrast').textContent);
+  }
 
   // Same geographic extent, bins and station coordinates as Mission B.
   function stationMap() {
@@ -250,7 +359,10 @@
     const rows = [...stations.values()];
     const colour = value => value < .05 ? '#D6E8E6' : value < .1 ? '#7FB7B4'
       : value < .2 ? '#2F6F73' : '#123B3E';
-    const label = row => row.station_name + ' · +' + percent(row.genuine_share) + ' pp';
+    const label = row => row.station_name + (revealed.b ? ' · ' + signed(row.genuine_share) + ' pp' : '');
+    const fill = row => revealed.b ? colour(row.genuine_share) : '#8C8273';
+    const markers = [];
+    let coloured = revealed.b;
     // Keep a local point map available if the Leaflet CDN is unreachable.
     if (!window.L) {
       const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -265,7 +377,8 @@
         const dot = document.createElementNS(svg.namespaceURI, 'circle');
         locate(dot, row);
         dot.setAttribute('r', 3);
-        dot.setAttribute('fill', colour(row.genuine_share));
+        dot.setAttribute('fill', fill(row));
+        markers.push(dot);
         dot.setAttribute('stroke', '#1E1B18');
         dot.setAttribute('stroke-width', .5);
         const title = document.createElementNS(svg.namespaceURI, 'title');
@@ -279,7 +392,16 @@
       ring.setAttribute('style', 'pointer-events:none;stroke:var(--red);stroke-width:3;fill:none');
       svg.append(ring);
       box.append(svg);
-      return {highlight: row => locate(ring, row)};
+      return {highlight(row) {
+        ring.style.display = row ? '' : 'none';
+        if (row) locate(ring, row);
+        if (coloured === revealed.b) return;
+        coloured = revealed.b;
+        markers.forEach((dot, i) => {
+          dot.setAttribute('fill', fill(rows[i]));
+          dot.firstChild.textContent = label(rows[i]);
+        });
+      }};
     }
     const L = window.L;
     const view = L.map(box, {
@@ -297,25 +419,62 @@
     for (const row of rows) {
       const tooltip = document.createElement('span');
       tooltip.textContent = label(row);
-      L.circleMarker(point(row), {
-        radius: 4, weight: 1, color: '#1E1B18', fillOpacity: 1, fillColor: colour(row.genuine_share)
+      const marker = L.circleMarker(point(row), {
+        radius: 4, weight: 1, color: '#1E1B18', fillOpacity: 1, fillColor: fill(row)
       }).addTo(view).bindTooltip(tooltip).on('click', () => selectSite(row.station_name));
+      markers.push(marker);
     }
-    const ring = L.circleMarker(point(site), {
+    const ring = L.circleMarker(point(site || rows[0]), {
       interactive: false, color: '#D7472E', radius: 10, weight: 3, fill: false
     }).addTo(view);
     return {
       reset,
       highlight(row) {
         view.invalidateSize({animate: false});
+        if (coloured !== revealed.b) {
+          coloured = revealed.b;
+          markers.forEach((marker, i) => {
+            marker.setStyle({fillColor: fill(rows[i])});
+            marker.getTooltip().getContent().textContent = label(rows[i]);
+          });
+        }
+        if (!row) { ring.remove(); return; }
+        if (!view.hasLayer(ring)) ring.addTo(view);
         if (!view.getBounds().pad(-.04).contains(point(row))) reset();
         ring.setLatLng(point(row));
       }
     };
   }
 
+  function report() {
+    const {count, total, year, clues, reading} = profile;
+    put('origin-name', origin);
+    put('summary', [year, ...clues].join(' · '));
+    put('records', count == null ? 'Withheld' : format(count));
+    put('reading', reading);
+    drawCrowd($('#play-report .play-crowd'), count, total);
+    put('report-scale', count == null ? 'No crowd shown for a withheld count.'
+      : '72 bikes = ' + format(total) + ' trips · Square-root scale');
+    put('signal-name', site?.station_name || origin);
+    put('denominator', site ? '2025 · Share of ' + format(site.trips) + ' station-to-station departures with a match'
+      : '2025 · Estimate unavailable');
+    put('comparison', describeStation(true));
+    paintBars($('#play-report .play-chart'));
+    put('report-test', cityResult);
+    const [season, day, band, type] = fields.map(field => field.selectedIndex);
+    const when = ['', 'weekday', 'weekend'][day] + ['', '', ' morning', ' afternoon', ' evening'][band];
+    const who = ['a rider', 'a member', 'a casual rider'][type];
+    const period = season ? clues[0] + ' ' + year : year;
+    const time = (band === 1 ? 'before 6 am ' : '') + 'on a ' + when;
+    put('dispatch', '“' + period + '. At ' + origin.trim() + ', ' + who + ' unlocks a bike' +
+      (day ? ' ' + time : '') + '.”');
+  }
+
   function stage(index, focus = true) {
     if (tabs[index].disabled) return;
+    // Going straight to the next file is also a way to skip a prediction.
+    if (index >= 1 && !revealed.a) { revealed.a = true; updateProfile(); }
+    if (index >= 2 && !revealed.b) { revealed.b = true; showStation(); }
     tabs.forEach((tab, i) => {
       if (i === index) tab.setAttribute('aria-current', 'step');
       else tab.removeAttribute('aria-current');
@@ -326,12 +485,11 @@
       if (!map) map = stationMap();
       else if (resetMap) map.reset?.();
       resetMap = false;
-      selectSite(site.station_name);
+      showStation();
     }
-    if (index === 2) {
-      put('summary', profile + ' — ' + finding + '.');
-      put('reading', interpretation + ' These broad clues cannot establish a unique trip.');
-      put('report-test', cityResult);
+    if (index >= 2) {
+      tabs[3].disabled = false;
+      report();
     }
     if (focus) {
       $('.play-panel:not([hidden]) h3').focus({preventScroll: true});
@@ -339,42 +497,72 @@
     }
   }
 
-  function clearClues() {
-    fields.forEach(field => { field.selectedIndex = 0; });
-    updateProfile();
-  }
-
   function reset(focus) {
     resetMap = true;
+    revealed.a = revealed.b = false;
     origin = home;
     id('year').selectedIndex = 0;
     id('hour').selectedIndex = 8;
     id('knowledge').selectedIndex = 1;
-    tabs[2].disabled = true;
+    tabs[2].disabled = tabs[3].disabled = true;
     root.querySelectorAll('details').forEach(el => { el.open = false; });
-    fields.forEach(field => { field.selectedIndex = 0; });
+    fields.forEach((field, i) => { field.selectedIndex = covers[0][i + 1]; });
     changeYear();
     temporal();
     stage(0, focus);
   }
 
   function start() {
-    const crowd = $('.play-crowd');
-    for (let i = 0; i < 72; i++) crowd.append(document.createElement('span'));
+    root.querySelectorAll('.play-chart').forEach(box => box.append(id('bars').content.cloneNode(true)));
+    for (const crowd of root.querySelectorAll('.play-crowd')) {
+      for (let i = 0; i < 72; i++) {
+        const bike = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        const use = document.createElementNS(bike.namespaceURI, 'use');
+        use.setAttribute('href', '#play-bike');
+        bike.append(use);
+        bike.setAttribute('viewBox', '0 0 40 28');
+        bike.style.setProperty('--delay', Math.floor(i / 12) * 24 + 'ms');
+        crowd.append(bike);
+      }
+    }
     originPicker = picker(id('origin'), selectOrigin, name => data.profiles[id('year').value][name][0]);
     sitePicker = picker(id('station'), selectSite, name => stations.get(name).trips);
-    sitePicker(home, [...stations.keys()]);
+    sitePicker('', [...stations.keys()]);
     for (let hour = 0; hour < 24; hour++) {
       id('hour').add(new Option(String(hour).padStart(2, '0') + ':00'));
     }
-    fields.forEach(field => field.addEventListener('change', updateProfile));
+    fields.forEach(field => field.addEventListener('change', () => updateProfile()));
     id('year').addEventListener('change', changeYear);
-    id('clear').addEventListener('click', clearClues);
+    id('clear').addEventListener('click', () => {
+      fields.forEach(field => { field.selectedIndex = 0; });
+      updateProfile();
+    });
     id('knowledge').addEventListener('change', uniqueness);
     id('hour').addEventListener('change', temporal);
     id('restart').addEventListener('click', () => reset(true));
-    root.querySelectorAll('[data-site]').forEach(button =>
-      button.addEventListener('click', () => selectSite(button.dataset.site)));
+    coverButtons.forEach((button, i) => button.addEventListener('click', () => applyCover(i)));
+    root.querySelectorAll('[data-site]').forEach(button => {
+      button.disabled = !stations.has(button.dataset.site);
+      button.addEventListener('click', () => selectSite(button.dataset.site));
+    });
+    for (const [key, render] of [['a', updateProfile], ['b', showStation]]) {
+      const prompt = id('guess-' + key);
+      const answer = id('answer-' + key);
+      prompt.querySelectorAll('[data-guess]').forEach(button => {
+        button.addEventListener('click', () => {
+          revealed[key] = true;
+          render(button.dataset.guess);
+          answer.tabIndex = -1;
+          answer.focus({preventScroll: true});
+          answer.scrollIntoView({block: 'nearest'});
+        });
+      });
+      $('[data-again="' + key + '"]').addEventListener('click', () => {
+        revealed[key] = false;
+        render();
+        prompt.querySelector('button').focus();
+      });
+    }
     root.querySelectorAll('[data-stage]').forEach(button =>
       button.addEventListener('click', () => stage(Number(button.dataset.stage))));
     reset(false);
