@@ -1,0 +1,4268 @@
+{
+  "effects": [
+    {
+      "label": "Casual (vs member)",
+      "observed": 2.95,
+      "observed_ci_low": 2.86,
+      "observed_ci_high": 3.05,
+      "null": 2.02,
+      "null_ci_low": 1.95,
+      "null_ci_high": 2.1
+    },
+    {
+      "label": "Public holiday",
+      "observed": 2.06,
+      "observed_ci_low": 1.7,
+      "observed_ci_high": 2.5,
+      "null": 1.42,
+      "null_ci_low": 1.22,
+      "null_ci_high": 1.65
+    },
+    {
+      "label": "Round trip",
+      "observed": 0.86,
+      "observed_ci_low": 0.82,
+      "observed_ci_high": 0.91,
+      "null": 0.67,
+      "null_ci_low": 0.62,
+      "null_ci_high": 0.73
+    },
+    {
+      "label": "Rain at departure",
+      "observed": 0.86,
+      "observed_ci_low": 0.83,
+      "observed_ci_high": 0.9,
+      "null": 0.94,
+      "null_ci_low": 0.89,
+      "null_ci_high": 0.99
+    },
+    {
+      "label": "Cubs home game",
+      "observed": 1.05,
+      "observed_ci_low": 1.0,
+      "observed_ci_high": 1.1,
+      "null": 1.03,
+      "null_ci_low": 0.97,
+      "null_ci_high": 1.08
+    },
+    {
+      "label": "White Sox home game",
+      "observed": 1.01,
+      "observed_ci_low": 0.96,
+      "observed_ci_high": 1.06,
+      "null": 1.01,
+      "null_ci_low": 0.96,
+      "null_ci_high": 1.07
+    }
+  ],
+  "pairs_by_year": [
+    {
+      "year": 2013,
+      "observed": 139.7,
+      "chance": 6.6,
+      "partial_year": true
+    },
+    {
+      "year": 2014,
+      "observed": 133.8,
+      "chance": 10.4,
+      "partial_year": false
+    },
+    {
+      "year": 2015,
+      "observed": 131.9,
+      "chance": 10.2,
+      "partial_year": false
+    },
+    {
+      "year": 2016,
+      "observed": 122.0,
+      "chance": 9.0,
+      "partial_year": false
+    },
+    {
+      "year": 2017,
+      "observed": 132.1,
+      "chance": 8.9,
+      "partial_year": false
+    },
+    {
+      "year": 2018,
+      "observed": 95.3,
+      "chance": 8.1,
+      "partial_year": false
+    },
+    {
+      "year": 2019,
+      "observed": 102.1,
+      "chance": 7.1,
+      "partial_year": false
+    },
+    {
+      "year": 2020,
+      "observed": 113.1,
+      "chance": 2.9,
+      "partial_year": false
+    },
+    {
+      "year": 2021,
+      "observed": 113.1,
+      "chance": 2.6,
+      "partial_year": false
+    },
+    {
+      "year": 2022,
+      "observed": 83.2,
+      "chance": 3.0,
+      "partial_year": false
+    },
+    {
+      "year": 2023,
+      "observed": 75.4,
+      "chance": 3.7,
+      "partial_year": false
+    },
+    {
+      "year": 2024,
+      "observed": 77.4,
+      "chance": 3.5,
+      "partial_year": false
+    },
+    {
+      "year": 2025,
+      "observed": 69.5,
+      "chance": 3.2,
+      "partial_year": false
+    },
+    {
+      "year": 2026,
+      "observed": 65.9,
+      "chance": 3.0,
+      "partial_year": true
+    }
+  ],
+  "stations": [
+    {
+      "station_name": "Shedd Aquarium",
+      "lat": 41.86723,
+      "lng": -87.61536,
+      "trips": 18859,
+      "observed_share": 0.389,
+      "null_share": 0.001,
+      "genuine_share": 0.388
+    },
+    {
+      "station_name": "Field Museum",
+      "lat": 41.86531,
+      "lng": -87.61787,
+      "trips": 11056,
+      "observed_share": 0.385,
+      "null_share": 0.0,
+      "genuine_share": 0.384
+    },
+    {
+      "station_name": "Navy Pier",
+      "lat": 41.89228,
+      "lng": -87.61204,
+      "trips": 48606,
+      "observed_share": 0.359,
+      "null_share": 0.002,
+      "genuine_share": 0.357
+    },
+    {
+      "station_name": "Adler Planetarium",
+      "lat": 41.8661,
+      "lng": -87.60727,
+      "trips": 12694,
+      "observed_share": 0.358,
+      "null_share": 0.001,
+      "genuine_share": 0.357
+    },
+    {
+      "station_name": "Streeter Dr & Grand Ave",
+      "lat": 41.89228,
+      "lng": -87.61204,
+      "trips": 10496,
+      "observed_share": 0.351,
+      "null_share": 0.001,
+      "genuine_share": 0.35
+    },
+    {
+      "station_name": "Lincoln Park Conservatory",
+      "lat": 41.92393,
+      "lng": -87.63582,
+      "trips": 10565,
+      "observed_share": 0.313,
+      "null_share": 0.001,
+      "genuine_share": 0.312
+    },
+    {
+      "station_name": "Wells St & 19th St",
+      "lat": 41.8568,
+      "lng": -87.63388,
+      "trips": 1610,
+      "observed_share": 0.305,
+      "null_share": 0.0,
+      "genuine_share": 0.305
+    },
+    {
+      "station_name": "DuSable Lake Shore Dr & Monroe St",
+      "lat": 41.88096,
+      "lng": -87.61674,
+      "trips": 35995,
+      "observed_share": 0.299,
+      "null_share": 0.001,
+      "genuine_share": 0.297
+    },
+    {
+      "station_name": "Millennium Park",
+      "lat": 41.88103,
+      "lng": -87.62408,
+      "trips": 24436,
+      "observed_share": 0.296,
+      "null_share": 0.001,
+      "genuine_share": 0.295
+    },
+    {
+      "station_name": "Theater on the Lake",
+      "lat": 41.92628,
+      "lng": -87.63083,
+      "trips": 24305,
+      "observed_share": 0.277,
+      "null_share": 0.001,
+      "genuine_share": 0.276
+    },
+    {
+      "station_name": "Montrose Harbor",
+      "lat": 41.96398,
+      "lng": -87.63818,
+      "trips": 15600,
+      "observed_share": 0.276,
+      "null_share": 0.001,
+      "genuine_share": 0.275
+    },
+    {
+      "station_name": "Buckingham Fountain",
+      "lat": 41.87101,
+      "lng": -87.62325,
+      "trips": 10716,
+      "observed_share": 0.275,
+      "null_share": 0.001,
+      "genuine_share": 0.274
+    },
+    {
+      "station_name": "Dusable Harbor",
+      "lat": 41.88698,
+      "lng": -87.61281,
+      "trips": 18736,
+      "observed_share": 0.274,
+      "null_share": 0.001,
+      "genuine_share": 0.273
+    },
+    {
+      "station_name": "DuSable Lake Shore Dr & North Blvd",
+      "lat": 41.91172,
+      "lng": -87.6268,
+      "trips": 30008,
+      "observed_share": 0.267,
+      "null_share": 0.001,
+      "genuine_share": 0.266
+    },
+    {
+      "station_name": "Museum of Science and Industry",
+      "lat": 41.79173,
+      "lng": -87.58395,
+      "trips": 1416,
+      "observed_share": 0.263,
+      "null_share": 0.0,
+      "genuine_share": 0.263
+    },
+    {
+      "station_name": "Archer Ave & Wentworth Ave",
+      "lat": 41.85469,
+      "lng": -87.63085,
+      "trips": 1379,
+      "observed_share": 0.263,
+      "null_share": 0.001,
+      "genuine_share": 0.263
+    },
+    {
+      "station_name": "Cannon Dr & Fullerton Ave",
+      "lat": 41.92676,
+      "lng": -87.63443,
+      "trips": 4039,
+      "observed_share": 0.262,
+      "null_share": 0.001,
+      "genuine_share": 0.262
+    },
+    {
+      "station_name": "Michigan Ave & Oak St",
+      "lat": 41.90096,
+      "lng": -87.62378,
+      "trips": 30836,
+      "observed_share": 0.26,
+      "null_share": 0.001,
+      "genuine_share": 0.259
+    },
+    {
+      "station_name": "The Salt Shed",
+      "lat": 41.90689,
+      "lng": -87.65978,
+      "trips": 1339,
+      "observed_share": 0.255,
+      "null_share": 0.0,
+      "genuine_share": 0.254
+    },
+    {
+      "station_name": "Griffin Museum of Science and Industry",
+      "lat": 41.79173,
+      "lng": -87.58395,
+      "trips": 3826,
+      "observed_share": 0.246,
+      "null_share": 0.002,
+      "genuine_share": 0.245
+    },
+    {
+      "station_name": "Michigan Ave & 8th St",
+      "lat": 41.87277,
+      "lng": -87.62398,
+      "trips": 15762,
+      "observed_share": 0.233,
+      "null_share": 0.002,
+      "genuine_share": 0.231
+    },
+    {
+      "station_name": "Lakefront Trail & Wilson Ave",
+      "lat": 41.96665,
+      "lng": -87.64355,
+      "trips": 6295,
+      "observed_share": 0.218,
+      "null_share": 0.0,
+      "genuine_share": 0.217
+    },
+    {
+      "station_name": "Michigan Ave & Ida B Wells Dr",
+      "lat": 41.87621,
+      "lng": -87.62446,
+      "trips": 6137,
+      "observed_share": 0.217,
+      "null_share": 0.002,
+      "genuine_share": 0.215
+    },
+    {
+      "station_name": "Wentworth Ave & 24th St",
+      "lat": 41.85008,
+      "lng": -87.63214,
+      "trips": 1025,
+      "observed_share": 0.215,
+      "null_share": 0.0,
+      "genuine_share": 0.215
+    },
+    {
+      "station_name": "Wentworth Ave & Cermak Rd*",
+      "lat": 41.85321,
+      "lng": -87.63187,
+      "trips": 5462,
+      "observed_share": 0.218,
+      "null_share": 0.003,
+      "genuine_share": 0.214
+    },
+    {
+      "station_name": "Michigan Ave & Jackson Blvd",
+      "lat": 41.87838,
+      "lng": -87.62413,
+      "trips": 10307,
+      "observed_share": 0.216,
+      "null_share": 0.003,
+      "genuine_share": 0.213
+    },
+    {
+      "station_name": "Fort Dearborn Dr & 31st St*",
+      "lat": 41.83868,
+      "lng": -87.60883,
+      "trips": 3735,
+      "observed_share": 0.213,
+      "null_share": 0.0,
+      "genuine_share": 0.213
+    },
+    {
+      "station_name": "63rd St Beach",
+      "lat": 41.78091,
+      "lng": -87.57632,
+      "trips": 1105,
+      "observed_share": 0.209,
+      "null_share": 0.0,
+      "genuine_share": 0.209
+    },
+    {
+      "station_name": "Damen Ave & Madison St",
+      "lat": 41.88137,
+      "lng": -87.67493,
+      "trips": 2432,
+      "observed_share": 0.203,
+      "null_share": 0.001,
+      "genuine_share": 0.202
+    },
+    {
+      "station_name": "Halsted St & Armitage Ave",
+      "lat": 41.91823,
+      "lng": -87.64879,
+      "trips": 2065,
+      "observed_share": 0.2,
+      "null_share": 0.001,
+      "genuine_share": 0.199
+    },
+    {
+      "station_name": "McCormick Place",
+      "lat": 41.85138,
+      "lng": -87.61883,
+      "trips": 6083,
+      "observed_share": 0.2,
+      "null_share": 0.002,
+      "genuine_share": 0.199
+    },
+    {
+      "station_name": "Clark St & Armitage Ave",
+      "lat": 41.91831,
+      "lng": -87.63628,
+      "trips": 19767,
+      "observed_share": 0.19,
+      "null_share": 0.003,
+      "genuine_share": 0.187
+    },
+    {
+      "station_name": "DuSable Lake Shore Dr & Diversey Pkwy",
+      "lat": 41.93259,
+      "lng": -87.63643,
+      "trips": 15916,
+      "observed_share": 0.188,
+      "null_share": 0.001,
+      "genuine_share": 0.187
+    },
+    {
+      "station_name": "Michigan Ave & Pearson St",
+      "lat": 41.89766,
+      "lng": -87.62351,
+      "trips": 7779,
+      "observed_share": 0.188,
+      "null_share": 0.001,
+      "genuine_share": 0.187
+    },
+    {
+      "station_name": "Clark St & Lincoln Ave",
+      "lat": 41.91569,
+      "lng": -87.6346,
+      "trips": 19204,
+      "observed_share": 0.187,
+      "null_share": 0.002,
+      "genuine_share": 0.186
+    },
+    {
+      "station_name": "Lakefront Trail & Bryn Mawr Ave",
+      "lat": 41.98404,
+      "lng": -87.65228,
+      "trips": 9642,
+      "observed_share": 0.186,
+      "null_share": 0.001,
+      "genuine_share": 0.185
+    },
+    {
+      "station_name": "Burnham Harbor",
+      "lat": 41.85741,
+      "lng": -87.61379,
+      "trips": 8424,
+      "observed_share": 0.186,
+      "null_share": 0.0,
+      "genuine_share": 0.185
+    },
+    {
+      "station_name": "Calumet Ave & 21st St",
+      "lat": 41.85418,
+      "lng": -87.61915,
+      "trips": 4337,
+      "observed_share": 0.184,
+      "null_share": 0.002,
+      "genuine_share": 0.182
+    },
+    {
+      "station_name": "Hudson Ave & Armitage Ave",
+      "lat": 41.91818,
+      "lng": -87.64,
+      "trips": 1699,
+      "observed_share": 0.181,
+      "null_share": 0.003,
+      "genuine_share": 0.178
+    },
+    {
+      "station_name": "Michigan Ave & Washington St",
+      "lat": 41.88398,
+      "lng": -87.62468,
+      "trips": 19360,
+      "observed_share": 0.179,
+      "null_share": 0.005,
+      "genuine_share": 0.174
+    },
+    {
+      "station_name": "Indiana Ave & Roosevelt Rd",
+      "lat": 41.86789,
+      "lng": -87.62304,
+      "trips": 19360,
+      "observed_share": 0.178,
+      "null_share": 0.005,
+      "genuine_share": 0.173
+    },
+    {
+      "station_name": "Sheffield Ave & Waveland Ave",
+      "lat": 41.9494,
+      "lng": -87.65453,
+      "trips": 10379,
+      "observed_share": 0.174,
+      "null_share": 0.001,
+      "genuine_share": 0.173
+    },
+    {
+      "station_name": "DuSable Lake Shore Dr & Belmont Ave",
+      "lat": 41.94077,
+      "lng": -87.63919,
+      "trips": 13280,
+      "observed_share": 0.173,
+      "null_share": 0.002,
+      "genuine_share": 0.171
+    },
+    {
+      "station_name": "New St & Illinois St",
+      "lat": 41.89085,
+      "lng": -87.61862,
+      "trips": 17767,
+      "observed_share": 0.174,
+      "null_share": 0.003,
+      "genuine_share": 0.171
+    },
+    {
+      "station_name": "Lincoln Ave & Dickens Ave",
+      "lat": 41.92012,
+      "lng": -87.6416,
+      "trips": 1543,
+      "observed_share": 0.173,
+      "null_share": 0.002,
+      "genuine_share": 0.171
+    },
+    {
+      "station_name": "Fort Dearborn Dr & 31st St",
+      "lat": 41.83856,
+      "lng": -87.60822,
+      "trips": 1431,
+      "observed_share": 0.171,
+      "null_share": 0.0,
+      "genuine_share": 0.171
+    },
+    {
+      "station_name": "Central Park Ave & Bloomingdale Ave",
+      "lat": 41.91417,
+      "lng": -87.71676,
+      "trips": 1779,
+      "observed_share": 0.172,
+      "null_share": 0.004,
+      "genuine_share": 0.168
+    },
+    {
+      "station_name": "Wabash Ave & Wacker Pl",
+      "lat": 41.88688,
+      "lng": -87.62603,
+      "trips": 9644,
+      "observed_share": 0.17,
+      "null_share": 0.002,
+      "genuine_share": 0.168
+    },
+    {
+      "station_name": "Racine Ave & Fullerton Ave",
+      "lat": 41.92556,
+      "lng": -87.65841,
+      "trips": 8205,
+      "observed_share": 0.17,
+      "null_share": 0.002,
+      "genuine_share": 0.168
+    },
+    {
+      "station_name": "DuSable Lake Shore Dr & Wellington Ave",
+      "lat": 41.93669,
+      "lng": -87.63683,
+      "trips": 12798,
+      "observed_share": 0.164,
+      "null_share": 0.001,
+      "genuine_share": 0.164
+    },
+    {
+      "station_name": "Sheffield Ave & Addison St ",
+      "lat": 41.94702,
+      "lng": -87.65442,
+      "trips": 5437,
+      "observed_share": 0.162,
+      "null_share": 0.001,
+      "genuine_share": 0.161
+    },
+    {
+      "station_name": "California Ave & Cortez St",
+      "lat": 41.90036,
+      "lng": -87.6967,
+      "trips": 4020,
+      "observed_share": 0.162,
+      "null_share": 0.002,
+      "genuine_share": 0.16
+    },
+    {
+      "station_name": "Cityfront Plaza Dr & Pioneer Ct",
+      "lat": 41.89057,
+      "lng": -87.62207,
+      "trips": 11115,
+      "observed_share": 0.165,
+      "null_share": 0.005,
+      "genuine_share": 0.16
+    },
+    {
+      "station_name": "Damen Ave & Wicker Park Ave",
+      "lat": 41.90882,
+      "lng": -87.67719,
+      "trips": 5347,
+      "observed_share": 0.161,
+      "null_share": 0.001,
+      "genuine_share": 0.16
+    },
+    {
+      "station_name": "Cottage Grove Ave & 43rd St",
+      "lat": 41.8165,
+      "lng": -87.60658,
+      "trips": 508,
+      "observed_share": 0.161,
+      "null_share": 0.002,
+      "genuine_share": 0.159
+    },
+    {
+      "station_name": "Clark St & North Ave",
+      "lat": 41.91197,
+      "lng": -87.63194,
+      "trips": 8875,
+      "observed_share": 0.16,
+      "null_share": 0.001,
+      "genuine_share": 0.159
+    },
+    {
+      "station_name": "Milwaukee Ave & Fullerton Ave",
+      "lat": 41.92469,
+      "lng": -87.7006,
+      "trips": 2006,
+      "observed_share": 0.157,
+      "null_share": 0.0,
+      "genuine_share": 0.157
+    },
+    {
+      "station_name": "Walsh Park",
+      "lat": 41.91461,
+      "lng": -87.66797,
+      "trips": 5328,
+      "observed_share": 0.16,
+      "null_share": 0.003,
+      "genuine_share": 0.156
+    },
+    {
+      "station_name": "Milwaukee Ave & Rockwell St",
+      "lat": 41.92029,
+      "lng": -87.69297,
+      "trips": 3139,
+      "observed_share": 0.156,
+      "null_share": 0.0,
+      "genuine_share": 0.156
+    },
+    {
+      "station_name": "Larrabee St & Webster Ave",
+      "lat": 41.92182,
+      "lng": -87.64414,
+      "trips": 12398,
+      "observed_share": 0.157,
+      "null_share": 0.002,
+      "genuine_share": 0.155
+    },
+    {
+      "station_name": "Calumet Ave & 18th St",
+      "lat": 41.85762,
+      "lng": -87.61941,
+      "trips": 7159,
+      "observed_share": 0.157,
+      "null_share": 0.003,
+      "genuine_share": 0.154
+    },
+    {
+      "station_name": "Michigan Ave & Madison St",
+      "lat": 41.88213,
+      "lng": -87.62512,
+      "trips": 7267,
+      "observed_share": 0.156,
+      "null_share": 0.002,
+      "genuine_share": 0.154
+    },
+    {
+      "station_name": "Halsted St & Dickens Ave",
+      "lat": 41.91994,
+      "lng": -87.64883,
+      "trips": 9079,
+      "observed_share": 0.156,
+      "null_share": 0.003,
+      "genuine_share": 0.153
+    },
+    {
+      "station_name": "Lake Park Ave & 35th St",
+      "lat": 41.83127,
+      "lng": -87.6088,
+      "trips": 1997,
+      "observed_share": 0.152,
+      "null_share": 0.001,
+      "genuine_share": 0.151
+    },
+    {
+      "station_name": "McCormick Blvd & Devon Ave",
+      "lat": 41.99718,
+      "lng": -87.71109,
+      "trips": 860,
+      "observed_share": 0.151,
+      "null_share": 0.001,
+      "genuine_share": 0.151
+    },
+    {
+      "station_name": "Wilton Ave & Addison St",
+      "lat": 41.94746,
+      "lng": -87.65322,
+      "trips": 3228,
+      "observed_share": 0.151,
+      "null_share": 0.0,
+      "genuine_share": 0.151
+    },
+    {
+      "station_name": "Clark St & Grace St",
+      "lat": 41.95078,
+      "lng": -87.65917,
+      "trips": 8275,
+      "observed_share": 0.151,
+      "null_share": 0.002,
+      "genuine_share": 0.149
+    },
+    {
+      "station_name": "Michigan Ave & Lake St",
+      "lat": 41.88602,
+      "lng": -87.62432,
+      "trips": 16714,
+      "observed_share": 0.152,
+      "null_share": 0.004,
+      "genuine_share": 0.148
+    },
+    {
+      "station_name": "Damen Ave & Cortland St",
+      "lat": 41.91598,
+      "lng": -87.67734,
+      "trips": 8433,
+      "observed_share": 0.149,
+      "null_share": 0.002,
+      "genuine_share": 0.147
+    },
+    {
+      "station_name": "LaSalle St & Illinois St",
+      "lat": 41.89076,
+      "lng": -87.6317,
+      "trips": 17294,
+      "observed_share": 0.148,
+      "null_share": 0.002,
+      "genuine_share": 0.146
+    },
+    {
+      "station_name": "Shore Dr & 55th St",
+      "lat": 41.79521,
+      "lng": -87.58072,
+      "trips": 9961,
+      "observed_share": 0.147,
+      "null_share": 0.002,
+      "genuine_share": 0.145
+    },
+    {
+      "station_name": "California Ave & Francis Pl",
+      "lat": 41.91849,
+      "lng": -87.69742,
+      "trips": 2559,
+      "observed_share": 0.149,
+      "null_share": 0.005,
+      "genuine_share": 0.144
+    },
+    {
+      "station_name": "Wabash Ave & Cermak Rd",
+      "lat": 41.85262,
+      "lng": -87.62649,
+      "trips": 2654,
+      "observed_share": 0.147,
+      "null_share": 0.003,
+      "genuine_share": 0.144
+    },
+    {
+      "station_name": "Western Ave & Wabansia Ave",
+      "lat": 41.91208,
+      "lng": -87.68752,
+      "trips": 575,
+      "observed_share": 0.144,
+      "null_share": 0.001,
+      "genuine_share": 0.143
+    },
+    {
+      "station_name": "Rush St & Illinois St",
+      "lat": 41.89087,
+      "lng": -87.62584,
+      "trips": 1018,
+      "observed_share": 0.151,
+      "null_share": 0.008,
+      "genuine_share": 0.143
+    },
+    {
+      "station_name": "Wabash Ave & Grand Ave",
+      "lat": 41.89147,
+      "lng": -87.62676,
+      "trips": 19305,
+      "observed_share": 0.144,
+      "null_share": 0.001,
+      "genuine_share": 0.143
+    },
+    {
+      "station_name": "Wood St & Beach Ave",
+      "lat": 41.90766,
+      "lng": -87.67255,
+      "trips": 5830,
+      "observed_share": 0.145,
+      "null_share": 0.002,
+      "genuine_share": 0.143
+    },
+    {
+      "station_name": "Clark St & Eddy St ",
+      "lat": 41.94628,
+      "lng": -87.65627,
+      "trips": 1713,
+      "observed_share": 0.142,
+      "null_share": 0.0,
+      "genuine_share": 0.142
+    },
+    {
+      "station_name": "Bissell St & Armitage Ave*",
+      "lat": 41.9183,
+      "lng": -87.65218,
+      "trips": 9148,
+      "observed_share": 0.143,
+      "null_share": 0.002,
+      "genuine_share": 0.142
+    },
+    {
+      "station_name": "State St & Harrison St",
+      "lat": 41.87405,
+      "lng": -87.62772,
+      "trips": 6526,
+      "observed_share": 0.142,
+      "null_share": 0.003,
+      "genuine_share": 0.139
+    },
+    {
+      "station_name": "Milwaukee Ave & The 606",
+      "lat": 41.91375,
+      "lng": -87.68267,
+      "trips": 7231,
+      "observed_share": 0.139,
+      "null_share": 0.002,
+      "genuine_share": 0.138
+    },
+    {
+      "station_name": "Campbell Ave & Fullerton Ave",
+      "lat": 41.92463,
+      "lng": -87.68931,
+      "trips": 1886,
+      "observed_share": 0.138,
+      "null_share": 0.001,
+      "genuine_share": 0.137
+    },
+    {
+      "station_name": "Ashland Ave & 13th St",
+      "lat": 41.86523,
+      "lng": -87.66651,
+      "trips": 2814,
+      "observed_share": 0.138,
+      "null_share": 0.003,
+      "genuine_share": 0.136
+    },
+    {
+      "station_name": "Delano Ct & Roosevelt Rd",
+      "lat": 41.86749,
+      "lng": -87.63219,
+      "trips": 5856,
+      "observed_share": 0.136,
+      "null_share": 0.001,
+      "genuine_share": 0.135
+    },
+    {
+      "station_name": "Lake Park Ave & 47th St",
+      "lat": 41.80944,
+      "lng": -87.59187,
+      "trips": 1708,
+      "observed_share": 0.135,
+      "null_share": 0.001,
+      "genuine_share": 0.134
+    },
+    {
+      "station_name": "Clark St & Newport St",
+      "lat": 41.94454,
+      "lng": -87.65468,
+      "trips": 12418,
+      "observed_share": 0.135,
+      "null_share": 0.001,
+      "genuine_share": 0.134
+    },
+    {
+      "station_name": "Eastlake Ter & Howard St",
+      "lat": 42.0192,
+      "lng": -87.6643,
+      "trips": 999,
+      "observed_share": 0.14,
+      "null_share": 0.006,
+      "genuine_share": 0.134
+    },
+    {
+      "station_name": "Humboldt Blvd & Armitage Ave",
+      "lat": 41.91751,
+      "lng": -87.70181,
+      "trips": 3744,
+      "observed_share": 0.134,
+      "null_share": 0.001,
+      "genuine_share": 0.133
+    },
+    {
+      "station_name": "Clinton St & Polk St",
+      "lat": 41.87147,
+      "lng": -87.64095,
+      "trips": 1011,
+      "observed_share": 0.135,
+      "null_share": 0.002,
+      "genuine_share": 0.132
+    },
+    {
+      "station_name": "St Clair St & Ohio St",
+      "lat": 41.89238,
+      "lng": -87.62264,
+      "trips": 1265,
+      "observed_share": 0.133,
+      "null_share": 0.002,
+      "genuine_share": 0.131
+    },
+    {
+      "station_name": "Stockton Dr & Wrightwood Ave",
+      "lat": 41.93132,
+      "lng": -87.63874,
+      "trips": 10086,
+      "observed_share": 0.132,
+      "null_share": 0.001,
+      "genuine_share": 0.131
+    },
+    {
+      "station_name": "Stony Island Ave & 63rd St",
+      "lat": 41.78051,
+      "lng": -87.58685,
+      "trips": 605,
+      "observed_share": 0.131,
+      "null_share": 0.0,
+      "genuine_share": 0.131
+    },
+    {
+      "station_name": "State St & Randolph St",
+      "lat": 41.88462,
+      "lng": -87.62783,
+      "trips": 11444,
+      "observed_share": 0.133,
+      "null_share": 0.003,
+      "genuine_share": 0.13
+    },
+    {
+      "station_name": "Ravenswood Ave & Irving Park Rd",
+      "lat": 41.95469,
+      "lng": -87.67393,
+      "trips": 3873,
+      "observed_share": 0.134,
+      "null_share": 0.005,
+      "genuine_share": 0.13
+    },
+    {
+      "station_name": "Halsted St & Belden St",
+      "lat": 41.92365,
+      "lng": -87.64894,
+      "trips": 1609,
+      "observed_share": 0.13,
+      "null_share": 0.001,
+      "genuine_share": 0.129
+    },
+    {
+      "station_name": "Southport Ave & Wellington Ave",
+      "lat": 41.93577,
+      "lng": -87.6636,
+      "trips": 9301,
+      "observed_share": 0.132,
+      "null_share": 0.004,
+      "genuine_share": 0.129
+    },
+    {
+      "station_name": "Fairbanks Ct & Grand Ave",
+      "lat": 41.89185,
+      "lng": -87.62058,
+      "trips": 14132,
+      "observed_share": 0.132,
+      "null_share": 0.004,
+      "genuine_share": 0.128
+    },
+    {
+      "station_name": "Columbus Dr & Randolph St",
+      "lat": 41.88473,
+      "lng": -87.61952,
+      "trips": 18118,
+      "observed_share": 0.133,
+      "null_share": 0.005,
+      "genuine_share": 0.128
+    },
+    {
+      "station_name": "Green St & Randolph St*",
+      "lat": 41.8836,
+      "lng": -87.64863,
+      "trips": 7085,
+      "observed_share": 0.128,
+      "null_share": 0.001,
+      "genuine_share": 0.128
+    },
+    {
+      "station_name": "Sheffield Ave & Wrightwood Ave",
+      "lat": 41.92871,
+      "lng": -87.65383,
+      "trips": 10833,
+      "observed_share": 0.131,
+      "null_share": 0.003,
+      "genuine_share": 0.128
+    },
+    {
+      "station_name": "Michigan Ave & 18th St",
+      "lat": 41.85789,
+      "lng": -87.6244,
+      "trips": 7111,
+      "observed_share": 0.13,
+      "null_share": 0.003,
+      "genuine_share": 0.127
+    },
+    {
+      "station_name": "Field Blvd & South Water St",
+      "lat": 41.88635,
+      "lng": -87.61752,
+      "trips": 10866,
+      "observed_share": 0.129,
+      "null_share": 0.002,
+      "genuine_share": 0.127
+    },
+    {
+      "station_name": "Streeter Dr/Grand Ave",
+      "lat": 41.8924,
+      "lng": -87.61239,
+      "trips": 3142,
+      "observed_share": 0.127,
+      "null_share": 0.0,
+      "genuine_share": 0.127
+    },
+    {
+      "station_name": "California Ave & Division St",
+      "lat": 41.90303,
+      "lng": -87.69747,
+      "trips": 2774,
+      "observed_share": 0.134,
+      "null_share": 0.008,
+      "genuine_share": 0.127
+    },
+    {
+      "station_name": "Honore St & Division St",
+      "lat": 41.90312,
+      "lng": -87.67394,
+      "trips": 7564,
+      "observed_share": 0.128,
+      "null_share": 0.002,
+      "genuine_share": 0.126
+    },
+    {
+      "station_name": "Elston Ave & Wabansia Ave",
+      "lat": 41.91292,
+      "lng": -87.66417,
+      "trips": 2263,
+      "observed_share": 0.127,
+      "null_share": 0.001,
+      "genuine_share": 0.126
+    },
+    {
+      "station_name": "Larrabee St & Armitage Ave",
+      "lat": 41.91808,
+      "lng": -87.64375,
+      "trips": 6215,
+      "observed_share": 0.128,
+      "null_share": 0.003,
+      "genuine_share": 0.125
+    },
+    {
+      "station_name": "Leavitt St & Addison St",
+      "lat": 41.94666,
+      "lng": -87.68336,
+      "trips": 1932,
+      "observed_share": 0.126,
+      "null_share": 0.001,
+      "genuine_share": 0.125
+    },
+    {
+      "station_name": "Lakeview Ave & Fullerton Pkwy",
+      "lat": 41.92586,
+      "lng": -87.63897,
+      "trips": 12201,
+      "observed_share": 0.126,
+      "null_share": 0.002,
+      "genuine_share": 0.124
+    },
+    {
+      "station_name": "Clark St & Drummond Pl",
+      "lat": 41.93125,
+      "lng": -87.64434,
+      "trips": 11868,
+      "observed_share": 0.125,
+      "null_share": 0.002,
+      "genuine_share": 0.123
+    },
+    {
+      "station_name": "Elmwood Ave & Austin St",
+      "lat": 42.02578,
+      "lng": -87.68411,
+      "trips": 909,
+      "observed_share": 0.123,
+      "null_share": 0.0,
+      "genuine_share": 0.123
+    },
+    {
+      "station_name": "Marine Dr & Ainslie St",
+      "lat": 41.9716,
+      "lng": -87.65015,
+      "trips": 5677,
+      "observed_share": 0.124,
+      "null_share": 0.001,
+      "genuine_share": 0.123
+    },
+    {
+      "station_name": "Michigan Ave & 14th St",
+      "lat": 41.86406,
+      "lng": -87.62373,
+      "trips": 9506,
+      "observed_share": 0.128,
+      "null_share": 0.006,
+      "genuine_share": 0.123
+    },
+    {
+      "station_name": "Wells St & Evergreen Ave",
+      "lat": 41.90672,
+      "lng": -87.63483,
+      "trips": 12459,
+      "observed_share": 0.125,
+      "null_share": 0.003,
+      "genuine_share": 0.122
+    },
+    {
+      "station_name": "Wabansia & Milwaukee",
+      "lat": 41.91375,
+      "lng": -87.68267,
+      "trips": 676,
+      "observed_share": 0.123,
+      "null_share": 0.001,
+      "genuine_share": 0.122
+    },
+    {
+      "station_name": "Southport Ave & Waveland Ave",
+      "lat": 41.94821,
+      "lng": -87.66404,
+      "trips": 13662,
+      "observed_share": 0.124,
+      "null_share": 0.002,
+      "genuine_share": 0.121
+    },
+    {
+      "station_name": "Wentworth Ave & 35th St",
+      "lat": 41.83078,
+      "lng": -87.6325,
+      "trips": 1651,
+      "observed_share": 0.124,
+      "null_share": 0.003,
+      "genuine_share": 0.121
+    },
+    {
+      "station_name": "Racine Ave & Belmont Ave",
+      "lat": 41.93974,
+      "lng": -87.65886,
+      "trips": 8144,
+      "observed_share": 0.123,
+      "null_share": 0.002,
+      "genuine_share": 0.121
+    },
+    {
+      "station_name": "Mies van der Rohe Way & Chestnut St",
+      "lat": 41.89859,
+      "lng": -87.62192,
+      "trips": 12508,
+      "observed_share": 0.124,
+      "null_share": 0.002,
+      "genuine_share": 0.121
+    },
+    {
+      "station_name": "South Shore Dr & 67th St",
+      "lat": 41.77364,
+      "lng": -87.56751,
+      "trips": 912,
+      "observed_share": 0.122,
+      "null_share": 0.001,
+      "genuine_share": 0.121
+    },
+    {
+      "station_name": "Spaulding Ave & Armitage Ave",
+      "lat": 41.91711,
+      "lng": -87.71022,
+      "trips": 3605,
+      "observed_share": 0.122,
+      "null_share": 0.002,
+      "genuine_share": 0.121
+    },
+    {
+      "station_name": "Damen Ave & Lake St",
+      "lat": 41.88497,
+      "lng": -87.67684,
+      "trips": 2543,
+      "observed_share": 0.123,
+      "null_share": 0.003,
+      "genuine_share": 0.12
+    },
+    {
+      "station_name": "McClurg Ct & Ohio St",
+      "lat": 41.89259,
+      "lng": -87.61729,
+      "trips": 18811,
+      "observed_share": 0.123,
+      "null_share": 0.003,
+      "genuine_share": 0.12
+    },
+    {
+      "station_name": "Clarendon Ave & Leland Ave",
+      "lat": 41.96797,
+      "lng": -87.65,
+      "trips": 5567,
+      "observed_share": 0.122,
+      "null_share": 0.002,
+      "genuine_share": 0.12
+    },
+    {
+      "station_name": "Chicago Ave & Sheridan Rd",
+      "lat": 42.05049,
+      "lng": -87.67782,
+      "trips": 3617,
+      "observed_share": 0.126,
+      "null_share": 0.006,
+      "genuine_share": 0.12
+    },
+    {
+      "station_name": "Damen Ave & Pierce Ave",
+      "lat": 41.90937,
+      "lng": -87.67774,
+      "trips": 9481,
+      "observed_share": 0.122,
+      "null_share": 0.002,
+      "genuine_share": 0.12
+    },
+    {
+      "station_name": "Central St Metra",
+      "lat": 42.0636,
+      "lng": -87.69873,
+      "trips": 936,
+      "observed_share": 0.123,
+      "null_share": 0.003,
+      "genuine_share": 0.12
+    },
+    {
+      "station_name": "Indiana Ave & 31st St",
+      "lat": 41.83884,
+      "lng": -87.62186,
+      "trips": 1689,
+      "observed_share": 0.119,
+      "null_share": 0.0,
+      "genuine_share": 0.119
+    },
+    {
+      "station_name": "State St & 19th St",
+      "lat": 41.85659,
+      "lng": -87.62754,
+      "trips": 2358,
+      "observed_share": 0.123,
+      "null_share": 0.004,
+      "genuine_share": 0.119
+    },
+    {
+      "station_name": "Greenview Ave & Diversey Pkwy",
+      "lat": 41.93259,
+      "lng": -87.66594,
+      "trips": 4379,
+      "observed_share": 0.121,
+      "null_share": 0.003,
+      "genuine_share": 0.119
+    },
+    {
+      "station_name": "Wabash Ave & Adams St",
+      "lat": 41.87947,
+      "lng": -87.62569,
+      "trips": 8470,
+      "observed_share": 0.123,
+      "null_share": 0.005,
+      "genuine_share": 0.118
+    },
+    {
+      "station_name": "Southport Ave & Roscoe St",
+      "lat": 41.94374,
+      "lng": -87.66402,
+      "trips": 11901,
+      "observed_share": 0.12,
+      "null_share": 0.002,
+      "genuine_share": 0.118
+    },
+    {
+      "station_name": "St. Louis Ave & Fullerton Ave",
+      "lat": 41.92482,
+      "lng": -87.7145,
+      "trips": 2437,
+      "observed_share": 0.124,
+      "null_share": 0.006,
+      "genuine_share": 0.117
+    },
+    {
+      "station_name": "Broadway & Barry Ave",
+      "lat": 41.93758,
+      "lng": -87.6441,
+      "trips": 13958,
+      "observed_share": 0.118,
+      "null_share": 0.001,
+      "genuine_share": 0.117
+    },
+    {
+      "station_name": "State St & Kinzie St",
+      "lat": 41.88938,
+      "lng": -87.62708,
+      "trips": 11514,
+      "observed_share": 0.12,
+      "null_share": 0.003,
+      "genuine_share": 0.117
+    },
+    {
+      "station_name": "Rush St & Hubbard St",
+      "lat": 41.89017,
+      "lng": -87.62618,
+      "trips": 8524,
+      "observed_share": 0.125,
+      "null_share": 0.008,
+      "genuine_share": 0.117
+    },
+    {
+      "station_name": "Sheridan Rd & Loyola Ave",
+      "lat": 42.00104,
+      "lng": -87.6612,
+      "trips": 3057,
+      "observed_share": 0.117,
+      "null_share": 0.001,
+      "genuine_share": 0.116
+    },
+    {
+      "station_name": "Sheffield Ave & Webster Ave",
+      "lat": 41.92154,
+      "lng": -87.65382,
+      "trips": 10282,
+      "observed_share": 0.118,
+      "null_share": 0.002,
+      "genuine_share": 0.116
+    },
+    {
+      "station_name": "Green St & Washington Blvd",
+      "lat": 41.88318,
+      "lng": -87.64872,
+      "trips": 4053,
+      "observed_share": 0.117,
+      "null_share": 0.001,
+      "genuine_share": 0.116
+    },
+    {
+      "station_name": "Lincoln Ave & Montana St",
+      "lat": 41.92657,
+      "lng": -87.6506,
+      "trips": 1271,
+      "observed_share": 0.116,
+      "null_share": 0.001,
+      "genuine_share": 0.115
+    },
+    {
+      "station_name": "Wentworth Ave & 33rd St",
+      "lat": 41.83453,
+      "lng": -87.63182,
+      "trips": 1620,
+      "observed_share": 0.12,
+      "null_share": 0.005,
+      "genuine_share": 0.115
+    },
+    {
+      "station_name": "Sedgwick St & Webster Ave",
+      "lat": 41.92217,
+      "lng": -87.63889,
+      "trips": 9389,
+      "observed_share": 0.119,
+      "null_share": 0.004,
+      "genuine_share": 0.115
+    },
+    {
+      "station_name": "Wood St & Milwaukee Ave",
+      "lat": 41.90731,
+      "lng": -87.67229,
+      "trips": 3550,
+      "observed_share": 0.118,
+      "null_share": 0.004,
+      "genuine_share": 0.115
+    },
+    {
+      "station_name": "Damen Ave & Division St",
+      "lat": 41.90327,
+      "lng": -87.67844,
+      "trips": 6477,
+      "observed_share": 0.117,
+      "null_share": 0.003,
+      "genuine_share": 0.114
+    },
+    {
+      "station_name": "Broadway & Granville Ave",
+      "lat": 41.99478,
+      "lng": -87.66028,
+      "trips": 5205,
+      "observed_share": 0.116,
+      "null_share": 0.002,
+      "genuine_share": 0.114
+    },
+    {
+      "station_name": "Sangamon St & Lake St",
+      "lat": 41.88578,
+      "lng": -87.65102,
+      "trips": 5179,
+      "observed_share": 0.119,
+      "null_share": 0.005,
+      "genuine_share": 0.114
+    },
+    {
+      "station_name": "Clark St & Berwyn Ave",
+      "lat": 41.97802,
+      "lng": -87.66817,
+      "trips": 8347,
+      "observed_share": 0.115,
+      "null_share": 0.002,
+      "genuine_share": 0.114
+    },
+    {
+      "station_name": "Damen Ave & Chicago Ave",
+      "lat": 41.89571,
+      "lng": -87.67716,
+      "trips": 8130,
+      "observed_share": 0.116,
+      "null_share": 0.003,
+      "genuine_share": 0.113
+    },
+    {
+      "station_name": "Damen Ave & Cullerton St",
+      "lat": 41.85497,
+      "lng": -87.6757,
+      "trips": 1893,
+      "observed_share": 0.114,
+      "null_share": 0.002,
+      "genuine_share": 0.113
+    },
+    {
+      "station_name": "Seminary Ave & Belden Ave",
+      "lat": 41.92339,
+      "lng": -87.65599,
+      "trips": 711,
+      "observed_share": 0.115,
+      "null_share": 0.003,
+      "genuine_share": 0.113
+    },
+    {
+      "station_name": "LaSalle Dr & Huron St",
+      "lat": 41.89488,
+      "lng": -87.63233,
+      "trips": 8725,
+      "observed_share": 0.114,
+      "null_share": 0.003,
+      "genuine_share": 0.112
+    },
+    {
+      "station_name": "Southport Ave & Wrightwood Ave",
+      "lat": 41.92877,
+      "lng": -87.66391,
+      "trips": 7053,
+      "observed_share": 0.117,
+      "null_share": 0.005,
+      "genuine_share": 0.112
+    },
+    {
+      "station_name": "Ashland Ave & Belle Plaine Ave",
+      "lat": 41.95605,
+      "lng": -87.66883,
+      "trips": 2193,
+      "observed_share": 0.113,
+      "null_share": 0.002,
+      "genuine_share": 0.111
+    },
+    {
+      "station_name": "Dorchester Ave & 63rd St",
+      "lat": 41.78041,
+      "lng": -87.59142,
+      "trips": 1181,
+      "observed_share": 0.113,
+      "null_share": 0.001,
+      "genuine_share": 0.111
+    },
+    {
+      "station_name": "Wabash Ave & 9th St",
+      "lat": 41.87077,
+      "lng": -87.62573,
+      "trips": 11741,
+      "observed_share": 0.116,
+      "null_share": 0.005,
+      "genuine_share": 0.111
+    },
+    {
+      "station_name": "Troy St & North Ave",
+      "lat": 41.90977,
+      "lng": -87.70528,
+      "trips": 1595,
+      "observed_share": 0.113,
+      "null_share": 0.002,
+      "genuine_share": 0.111
+    },
+    {
+      "station_name": "Halsted St & Wrightwood Ave",
+      "lat": 41.92914,
+      "lng": -87.64908,
+      "trips": 10996,
+      "observed_share": 0.114,
+      "null_share": 0.003,
+      "genuine_share": 0.111
+    },
+    {
+      "station_name": "Racine Ave & Randolph St",
+      "lat": 41.88408,
+      "lng": -87.6569,
+      "trips": 3339,
+      "observed_share": 0.111,
+      "null_share": 0.001,
+      "genuine_share": 0.111
+    },
+    {
+      "station_name": "Dearborn St & Van Buren St",
+      "lat": 41.87627,
+      "lng": -87.62916,
+      "trips": 5896,
+      "observed_share": 0.113,
+      "null_share": 0.002,
+      "genuine_share": 0.111
+    },
+    {
+      "station_name": "California Ave & North Ave",
+      "lat": 41.91016,
+      "lng": -87.69717,
+      "trips": 2986,
+      "observed_share": 0.113,
+      "null_share": 0.003,
+      "genuine_share": 0.111
+    },
+    {
+      "station_name": "Calumet Ave & 35th St",
+      "lat": 41.83138,
+      "lng": -87.61803,
+      "trips": 1210,
+      "observed_share": 0.111,
+      "null_share": 0.001,
+      "genuine_share": 0.11
+    },
+    {
+      "station_name": "Rush St & Cedar St",
+      "lat": 41.90231,
+      "lng": -87.62769,
+      "trips": 11785,
+      "observed_share": 0.112,
+      "null_share": 0.002,
+      "genuine_share": 0.11
+    },
+    {
+      "station_name": "Clark St & Wellington Ave",
+      "lat": 41.9365,
+      "lng": -87.64754,
+      "trips": 10428,
+      "observed_share": 0.111,
+      "null_share": 0.001,
+      "genuine_share": 0.11
+    },
+    {
+      "station_name": "Sheridan Rd & Greenleaf Ave",
+      "lat": 42.01059,
+      "lng": -87.66241,
+      "trips": 1782,
+      "observed_share": 0.113,
+      "null_share": 0.003,
+      "genuine_share": 0.11
+    },
+    {
+      "station_name": "Wells St & Concord Ln",
+      "lat": 41.91213,
+      "lng": -87.63466,
+      "trips": 22447,
+      "observed_share": 0.111,
+      "null_share": 0.002,
+      "genuine_share": 0.109
+    },
+    {
+      "station_name": "Sheffield Ave & Wellington Ave",
+      "lat": 41.93625,
+      "lng": -87.65266,
+      "trips": 10353,
+      "observed_share": 0.111,
+      "null_share": 0.002,
+      "genuine_share": 0.109
+    },
+    {
+      "station_name": "Lincoln Ave & Diversey Pkwy",
+      "lat": 41.93223,
+      "lng": -87.65862,
+      "trips": 8077,
+      "observed_share": 0.111,
+      "null_share": 0.001,
+      "genuine_share": 0.109
+    },
+    {
+      "station_name": "California Ave & Milwaukee Ave",
+      "lat": 41.92269,
+      "lng": -87.69715,
+      "trips": 8077,
+      "observed_share": 0.111,
+      "null_share": 0.002,
+      "genuine_share": 0.109
+    },
+    {
+      "station_name": "Southport Ave & Clybourn Ave",
+      "lat": 41.92075,
+      "lng": -87.6637,
+      "trips": 4673,
+      "observed_share": 0.11,
+      "null_share": 0.001,
+      "genuine_share": 0.109
+    },
+    {
+      "station_name": "Shields Ave & 28th Pl",
+      "lat": 41.84273,
+      "lng": -87.63549,
+      "trips": 1370,
+      "observed_share": 0.112,
+      "null_share": 0.003,
+      "genuine_share": 0.109
+    },
+    {
+      "station_name": "Milwaukee Ave & Armitage Ave",
+      "lat": 41.91771,
+      "lng": -87.68864,
+      "trips": 928,
+      "observed_share": 0.109,
+      "null_share": 0.0,
+      "genuine_share": 0.109
+    },
+    {
+      "station_name": "Western Ave & Monroe St",
+      "lat": 41.88091,
+      "lng": -87.68647,
+      "trips": 980,
+      "observed_share": 0.109,
+      "null_share": 0.001,
+      "genuine_share": 0.109
+    },
+    {
+      "station_name": "St. Clair St & Erie St",
+      "lat": 41.89435,
+      "lng": -87.6228,
+      "trips": 14943,
+      "observed_share": 0.111,
+      "null_share": 0.002,
+      "genuine_share": 0.108
+    },
+    {
+      "station_name": "California Ave & Fletcher St",
+      "lat": 41.93843,
+      "lng": -87.69801,
+      "trips": 2361,
+      "observed_share": 0.108,
+      "null_share": 0.0,
+      "genuine_share": 0.108
+    },
+    {
+      "station_name": "Lincoln Ave & Belle Plaine Ave",
+      "lat": 41.956,
+      "lng": -87.68016,
+      "trips": 3868,
+      "observed_share": 0.111,
+      "null_share": 0.003,
+      "genuine_share": 0.108
+    },
+    {
+      "station_name": "Dearborn St & Erie St",
+      "lat": 41.89399,
+      "lng": -87.62932,
+      "trips": 19118,
+      "observed_share": 0.111,
+      "null_share": 0.004,
+      "genuine_share": 0.108
+    },
+    {
+      "station_name": "Kedzie Ave & Milwaukee Ave",
+      "lat": 41.92967,
+      "lng": -87.70795,
+      "trips": 8100,
+      "observed_share": 0.11,
+      "null_share": 0.003,
+      "genuine_share": 0.107
+    },
+    {
+      "station_name": "Halsted St & Willow St",
+      "lat": 41.91386,
+      "lng": -87.64876,
+      "trips": 6858,
+      "observed_share": 0.11,
+      "null_share": 0.003,
+      "genuine_share": 0.107
+    },
+    {
+      "station_name": "Green St & Lake St ",
+      "lat": 41.88558,
+      "lng": -87.64841,
+      "trips": 3223,
+      "observed_share": 0.109,
+      "null_share": 0.001,
+      "genuine_share": 0.107
+    },
+    {
+      "station_name": "Central Park Ave & Elbridge Ave",
+      "lat": 41.93534,
+      "lng": -87.71689,
+      "trips": 2504,
+      "observed_share": 0.109,
+      "null_share": 0.002,
+      "genuine_share": 0.107
+    },
+    {
+      "station_name": "Throop St & Taylor St",
+      "lat": 41.86897,
+      "lng": -87.65914,
+      "trips": 4551,
+      "observed_share": 0.108,
+      "null_share": 0.001,
+      "genuine_share": 0.107
+    },
+    {
+      "station_name": "Fulton Market",
+      "lat": 41.88687,
+      "lng": -87.64809,
+      "trips": 9249,
+      "observed_share": 0.111,
+      "null_share": 0.004,
+      "genuine_share": 0.107
+    },
+    {
+      "station_name": "Francisco Ave & Bloomingdale Ave",
+      "lat": 41.91396,
+      "lng": -87.6994,
+      "trips": 534,
+      "observed_share": 0.109,
+      "null_share": 0.002,
+      "genuine_share": 0.107
+    },
+    {
+      "station_name": "Damen Ave & Ohio St",
+      "lat": 41.89239,
+      "lng": -87.67689,
+      "trips": 2873,
+      "observed_share": 0.109,
+      "null_share": 0.003,
+      "genuine_share": 0.107
+    },
+    {
+      "station_name": "Clarendon Ave & Junior Ter",
+      "lat": 41.961,
+      "lng": -87.6496,
+      "trips": 9332,
+      "observed_share": 0.11,
+      "null_share": 0.003,
+      "genuine_share": 0.107
+    },
+    {
+      "station_name": "Laflin St & Cullerton St",
+      "lat": 41.85491,
+      "lng": -87.66356,
+      "trips": 2197,
+      "observed_share": 0.11,
+      "null_share": 0.004,
+      "genuine_share": 0.107
+    },
+    {
+      "station_name": "Greenview Ave & Fullerton Ave",
+      "lat": 41.92533,
+      "lng": -87.6658,
+      "trips": 6075,
+      "observed_share": 0.109,
+      "null_share": 0.002,
+      "genuine_share": 0.106
+    },
+    {
+      "station_name": "Evanston Civic Center",
+      "lat": 42.05704,
+      "lng": -87.68655,
+      "trips": 1143,
+      "observed_share": 0.108,
+      "null_share": 0.002,
+      "genuine_share": 0.106
+    },
+    {
+      "station_name": "Kedzie Ave & Armitage Ave",
+      "lat": 41.91759,
+      "lng": -87.70685,
+      "trips": 687,
+      "observed_share": 0.108,
+      "null_share": 0.001,
+      "genuine_share": 0.106
+    },
+    {
+      "station_name": "Kosciuszko Park",
+      "lat": 41.93059,
+      "lng": -87.72378,
+      "trips": 1869,
+      "observed_share": 0.109,
+      "null_share": 0.003,
+      "genuine_share": 0.106
+    },
+    {
+      "station_name": "Lincoln Ave & Addison St",
+      "lat": 41.94618,
+      "lng": -87.67331,
+      "trips": 3011,
+      "observed_share": 0.106,
+      "null_share": 0.0,
+      "genuine_share": 0.106
+    },
+    {
+      "station_name": "Lincoln Ave & Sunnyside Ave",
+      "lat": 41.963,
+      "lng": -87.68478,
+      "trips": 4588,
+      "observed_share": 0.107,
+      "null_share": 0.002,
+      "genuine_share": 0.105
+    },
+    {
+      "station_name": "Pine Grove Ave & Waveland Ave",
+      "lat": 41.94947,
+      "lng": -87.64645,
+      "trips": 13040,
+      "observed_share": 0.108,
+      "null_share": 0.003,
+      "genuine_share": 0.105
+    },
+    {
+      "station_name": "Seeley Ave & Roscoe St",
+      "lat": 41.9434,
+      "lng": -87.67962,
+      "trips": 4009,
+      "observed_share": 0.108,
+      "null_share": 0.002,
+      "genuine_share": 0.105
+    },
+    {
+      "station_name": "Wallace St & 35th St",
+      "lat": 41.83071,
+      "lng": -87.64126,
+      "trips": 1131,
+      "observed_share": 0.107,
+      "null_share": 0.002,
+      "genuine_share": 0.105
+    },
+    {
+      "station_name": "Damen Ave & Wabansia Ave",
+      "lat": 41.91225,
+      "lng": -87.67722,
+      "trips": 865,
+      "observed_share": 0.109,
+      "null_share": 0.003,
+      "genuine_share": 0.105
+    },
+    {
+      "station_name": "Broadway & Thorndale Ave",
+      "lat": 41.98974,
+      "lng": -87.66014,
+      "trips": 5254,
+      "observed_share": 0.107,
+      "null_share": 0.002,
+      "genuine_share": 0.105
+    },
+    {
+      "station_name": "Wabash Ave & Roosevelt Rd",
+      "lat": 41.86723,
+      "lng": -87.62596,
+      "trips": 15381,
+      "observed_share": 0.108,
+      "null_share": 0.003,
+      "genuine_share": 0.105
+    },
+    {
+      "station_name": "Rush St & Superior St",
+      "lat": 41.89576,
+      "lng": -87.62591,
+      "trips": 11203,
+      "observed_share": 0.109,
+      "null_share": 0.004,
+      "genuine_share": 0.105
+    },
+    {
+      "station_name": "State St & Van Buren St",
+      "lat": 41.87718,
+      "lng": -87.62784,
+      "trips": 6983,
+      "observed_share": 0.108,
+      "null_share": 0.003,
+      "genuine_share": 0.105
+    },
+    {
+      "station_name": "Franklin St & Jackson Blvd",
+      "lat": 41.87771,
+      "lng": -87.63532,
+      "trips": 14047,
+      "observed_share": 0.111,
+      "null_share": 0.006,
+      "genuine_share": 0.105
+    },
+    {
+      "station_name": "Sheridan Rd & Argyle St",
+      "lat": 41.97329,
+      "lng": -87.65476,
+      "trips": 4502,
+      "observed_share": 0.106,
+      "null_share": 0.001,
+      "genuine_share": 0.105
+    },
+    {
+      "station_name": "Loomis St & Lexington St",
+      "lat": 41.87223,
+      "lng": -87.66136,
+      "trips": 11568,
+      "observed_share": 0.112,
+      "null_share": 0.007,
+      "genuine_share": 0.105
+    },
+    {
+      "station_name": "University Library (NU)",
+      "lat": 42.05294,
+      "lng": -87.67345,
+      "trips": 1635,
+      "observed_share": 0.108,
+      "null_share": 0.004,
+      "genuine_share": 0.105
+    },
+    {
+      "station_name": "Rockwell St & Fletcher St",
+      "lat": 41.93885,
+      "lng": -87.69299,
+      "trips": 780,
+      "observed_share": 0.109,
+      "null_share": 0.004,
+      "genuine_share": 0.104
+    },
+    {
+      "station_name": "Broadway & Oakdale Ave",
+      "lat": 41.93558,
+      "lng": -87.64405,
+      "trips": 2806,
+      "observed_share": 0.105,
+      "null_share": 0.001,
+      "genuine_share": 0.104
+    },
+    {
+      "station_name": "Wabash Ave & 16th St",
+      "lat": 41.86038,
+      "lng": -87.62581,
+      "trips": 6662,
+      "observed_share": 0.112,
+      "null_share": 0.008,
+      "genuine_share": 0.104
+    },
+    {
+      "station_name": "Racine Ave & Wrightwood Ave",
+      "lat": 41.92889,
+      "lng": -87.65897,
+      "trips": 4701,
+      "observed_share": 0.109,
+      "null_share": 0.005,
+      "genuine_share": 0.104
+    },
+    {
+      "station_name": "Clifton Ave & Armitage Ave",
+      "lat": 41.91822,
+      "lng": -87.65694,
+      "trips": 8005,
+      "observed_share": 0.107,
+      "null_share": 0.003,
+      "genuine_share": 0.104
+    },
+    {
+      "station_name": "Lincoln Ave & Fullerton Ave",
+      "lat": 41.92416,
+      "lng": -87.64638,
+      "trips": 13053,
+      "observed_share": 0.108,
+      "null_share": 0.004,
+      "genuine_share": 0.104
+    },
+    {
+      "station_name": "May St & Taylor St",
+      "lat": 41.86941,
+      "lng": -87.6555,
+      "trips": 7691,
+      "observed_share": 0.111,
+      "null_share": 0.008,
+      "genuine_share": 0.103
+    },
+    {
+      "station_name": "Malcolm X College",
+      "lat": 41.87762,
+      "lng": -87.6739,
+      "trips": 1866,
+      "observed_share": 0.111,
+      "null_share": 0.009,
+      "genuine_share": 0.103
+    },
+    {
+      "station_name": "Halsted St & Roscoe St",
+      "lat": 41.94367,
+      "lng": -87.64895,
+      "trips": 11358,
+      "observed_share": 0.104,
+      "null_share": 0.001,
+      "genuine_share": 0.103
+    },
+    {
+      "station_name": "Broadway & Belmont Ave",
+      "lat": 41.94011,
+      "lng": -87.64545,
+      "trips": 10595,
+      "observed_share": 0.106,
+      "null_share": 0.003,
+      "genuine_share": 0.103
+    },
+    {
+      "station_name": "Paulina Ave & North Ave",
+      "lat": 41.90985,
+      "lng": -87.66993,
+      "trips": 5002,
+      "observed_share": 0.104,
+      "null_share": 0.001,
+      "genuine_share": 0.102
+    },
+    {
+      "station_name": "Wabash Ave & Washington St",
+      "lat": 41.8832,
+      "lng": -87.62662,
+      "trips": 2398,
+      "observed_share": 0.103,
+      "null_share": 0.001,
+      "genuine_share": 0.102
+    },
+    {
+      "station_name": "Paulina St & Division St",
+      "lat": 41.90355,
+      "lng": -87.67043,
+      "trips": 8610,
+      "observed_share": 0.106,
+      "null_share": 0.004,
+      "genuine_share": 0.101
+    },
+    {
+      "station_name": "Damen Ave & Wellington Ave",
+      "lat": 41.93588,
+      "lng": -87.67842,
+      "trips": 3592,
+      "observed_share": 0.104,
+      "null_share": 0.002,
+      "genuine_share": 0.101
+    },
+    {
+      "station_name": "Lincoln Ave & Peterson Ave",
+      "lat": 41.99027,
+      "lng": -87.70857,
+      "trips": 573,
+      "observed_share": 0.105,
+      "null_share": 0.003,
+      "genuine_share": 0.101
+    },
+    {
+      "station_name": "Cottage Grove Ave & Oakwood Blvd",
+      "lat": 41.82299,
+      "lng": -87.6071,
+      "trips": 707,
+      "observed_share": 0.102,
+      "null_share": 0.001,
+      "genuine_share": 0.101
+    },
+    {
+      "station_name": "Damen Ave & Thomas St (Augusta Blvd)",
+      "lat": 41.90131,
+      "lng": -87.67741,
+      "trips": 5956,
+      "observed_share": 0.106,
+      "null_share": 0.005,
+      "genuine_share": 0.101
+    },
+    {
+      "station_name": "Elston Ave & George St",
+      "lat": 41.934,
+      "lng": -87.69082,
+      "trips": 586,
+      "observed_share": 0.104,
+      "null_share": 0.003,
+      "genuine_share": 0.101
+    },
+    {
+      "station_name": "Wood St & Webster Ave",
+      "lat": 41.92106,
+      "lng": -87.6728,
+      "trips": 1531,
+      "observed_share": 0.101,
+      "null_share": 0.002,
+      "genuine_share": 0.1
+    },
+    {
+      "station_name": "Ashland Ave & Wrightwood Ave",
+      "lat": 41.92883,
+      "lng": -87.66851,
+      "trips": 4134,
+      "observed_share": 0.104,
+      "null_share": 0.005,
+      "genuine_share": 0.099
+    },
+    {
+      "station_name": "Federal St & Polk St",
+      "lat": 41.87208,
+      "lng": -87.62954,
+      "trips": 13934,
+      "observed_share": 0.105,
+      "null_share": 0.005,
+      "genuine_share": 0.099
+    },
+    {
+      "station_name": "Dearborn St & Division St",
+      "lat": 41.9043,
+      "lng": -87.62991,
+      "trips": 2377,
+      "observed_share": 0.101,
+      "null_share": 0.002,
+      "genuine_share": 0.099
+    },
+    {
+      "station_name": "Damen Ave & Melrose Ave",
+      "lat": 41.9406,
+      "lng": -87.6785,
+      "trips": 3083,
+      "observed_share": 0.1,
+      "null_share": 0.001,
+      "genuine_share": 0.099
+    },
+    {
+      "station_name": "Richmond St & Diversey Ave",
+      "lat": 41.9319,
+      "lng": -87.7012,
+      "trips": 2094,
+      "observed_share": 0.101,
+      "null_share": 0.002,
+      "genuine_share": 0.099
+    },
+    {
+      "station_name": "Ellis Ave & 60th St",
+      "lat": 41.7851,
+      "lng": -87.60107,
+      "trips": 15776,
+      "observed_share": 0.116,
+      "null_share": 0.017,
+      "genuine_share": 0.098
+    },
+    {
+      "station_name": "Halsted St & Lake St",
+      "lat": 41.88576,
+      "lng": -87.64711,
+      "trips": 1017,
+      "observed_share": 0.099,
+      "null_share": 0.001,
+      "genuine_share": 0.098
+    },
+    {
+      "station_name": "Woodlawn Ave & Lake Park Ave",
+      "lat": 41.81409,
+      "lng": -87.59701,
+      "trips": 1232,
+      "observed_share": 0.104,
+      "null_share": 0.006,
+      "genuine_share": 0.098
+    },
+    {
+      "station_name": "Stetson Ave & South Water St",
+      "lat": 41.88684,
+      "lng": -87.62232,
+      "trips": 8834,
+      "observed_share": 0.102,
+      "null_share": 0.004,
+      "genuine_share": 0.098
+    },
+    {
+      "station_name": "Wilton Ave & Belmont Ave",
+      "lat": 41.94023,
+      "lng": -87.65294,
+      "trips": 16866,
+      "observed_share": 0.1,
+      "null_share": 0.003,
+      "genuine_share": 0.098
+    },
+    {
+      "station_name": "Rhodes Ave & 32nd St",
+      "lat": 41.83621,
+      "lng": -87.61353,
+      "trips": 3262,
+      "observed_share": 0.102,
+      "null_share": 0.004,
+      "genuine_share": 0.098
+    },
+    {
+      "station_name": "Sheridan Rd & Noyes St (NU)",
+      "lat": 42.05824,
+      "lng": -87.67743,
+      "trips": 4595,
+      "observed_share": 0.103,
+      "null_share": 0.005,
+      "genuine_share": 0.097
+    },
+    {
+      "station_name": "Clark St & Ida B Wells Dr",
+      "lat": 41.87593,
+      "lng": -87.63058,
+      "trips": 7553,
+      "observed_share": 0.107,
+      "null_share": 0.01,
+      "genuine_share": 0.097
+    },
+    {
+      "station_name": "California Ave & Altgeld St",
+      "lat": 41.92669,
+      "lng": -87.69767,
+      "trips": 2379,
+      "observed_share": 0.099,
+      "null_share": 0.002,
+      "genuine_share": 0.097
+    },
+    {
+      "station_name": "Southport Ave & Belmont Ave",
+      "lat": 41.93948,
+      "lng": -87.66375,
+      "trips": 7371,
+      "observed_share": 0.098,
+      "null_share": 0.002,
+      "genuine_share": 0.096
+    },
+    {
+      "station_name": "Winchester (Ravenswood) Ave & Balmoral Ave",
+      "lat": 41.97976,
+      "lng": -87.67753,
+      "trips": 1536,
+      "observed_share": 0.1,
+      "null_share": 0.003,
+      "genuine_share": 0.096
+    },
+    {
+      "station_name": "Sedgwick St & North Ave",
+      "lat": 41.91109,
+      "lng": -87.63856,
+      "trips": 9999,
+      "observed_share": 0.099,
+      "null_share": 0.003,
+      "genuine_share": 0.096
+    },
+    {
+      "station_name": "Clark St & Arlington Pl",
+      "lat": 41.92694,
+      "lng": -87.64148,
+      "trips": 3279,
+      "observed_share": 0.097,
+      "null_share": 0.001,
+      "genuine_share": 0.096
+    },
+    {
+      "station_name": "Lincoln Ave & Byron St",
+      "lat": 41.95237,
+      "lng": -87.6773,
+      "trips": 3600,
+      "observed_share": 0.098,
+      "null_share": 0.002,
+      "genuine_share": 0.095
+    },
+    {
+      "station_name": "Central Park Ave & North Ave",
+      "lat": 41.90966,
+      "lng": -87.71663,
+      "trips": 968,
+      "observed_share": 0.095,
+      "null_share": 0.0,
+      "genuine_share": 0.095
+    },
+    {
+      "station_name": "Lake Park Ave & 53rd St",
+      "lat": 41.79949,
+      "lng": -87.58645,
+      "trips": 5737,
+      "observed_share": 0.098,
+      "null_share": 0.003,
+      "genuine_share": 0.095
+    },
+    {
+      "station_name": "Broadway & Cornelia Ave",
+      "lat": 41.94553,
+      "lng": -87.64644,
+      "trips": 15684,
+      "observed_share": 0.098,
+      "null_share": 0.003,
+      "genuine_share": 0.095
+    },
+    {
+      "station_name": "Racine Ave & 35th St",
+      "lat": 41.83069,
+      "lng": -87.65621,
+      "trips": 697,
+      "observed_share": 0.095,
+      "null_share": 0.0,
+      "genuine_share": 0.095
+    },
+    {
+      "station_name": "Campbell Ave & North Ave",
+      "lat": 41.91054,
+      "lng": -87.68956,
+      "trips": 4760,
+      "observed_share": 0.097,
+      "null_share": 0.002,
+      "genuine_share": 0.095
+    },
+    {
+      "station_name": "Clinton St & 18th St",
+      "lat": 41.85795,
+      "lng": -87.64083,
+      "trips": 2860,
+      "observed_share": 0.098,
+      "null_share": 0.003,
+      "genuine_share": 0.095
+    },
+    {
+      "station_name": "Clark St & Wrightwood Ave",
+      "lat": 41.92955,
+      "lng": -87.64312,
+      "trips": 13828,
+      "observed_share": 0.097,
+      "null_share": 0.003,
+      "genuine_share": 0.094
+    },
+    {
+      "station_name": "Ritchie Ct & Banks St",
+      "lat": 41.90687,
+      "lng": -87.62622,
+      "trips": 8973,
+      "observed_share": 0.098,
+      "null_share": 0.004,
+      "genuine_share": 0.094
+    },
+    {
+      "station_name": "Ravenswood Ave & Berteau Ave",
+      "lat": 41.95792,
+      "lng": -87.67357,
+      "trips": 3513,
+      "observed_share": 0.099,
+      "null_share": 0.005,
+      "genuine_share": 0.094
+    },
+    {
+      "station_name": "Central St & Girard Ave",
+      "lat": 42.06431,
+      "lng": -87.68615,
+      "trips": 741,
+      "observed_share": 0.094,
+      "null_share": 0.001,
+      "genuine_share": 0.094
+    },
+    {
+      "station_name": "Hoyne Ave & Balmoral Ave",
+      "lat": 41.97985,
+      "lng": -87.68193,
+      "trips": 1707,
+      "observed_share": 0.095,
+      "null_share": 0.001,
+      "genuine_share": 0.094
+    },
+    {
+      "station_name": "Kedzie Ave & George St",
+      "lat": 41.93389,
+      "lng": -87.70726,
+      "trips": 651,
+      "observed_share": 0.097,
+      "null_share": 0.003,
+      "genuine_share": 0.094
+    },
+    {
+      "station_name": "Halsted St & 18th St",
+      "lat": 41.85751,
+      "lng": -87.64599,
+      "trips": 3293,
+      "observed_share": 0.096,
+      "null_share": 0.002,
+      "genuine_share": 0.094
+    },
+    {
+      "station_name": "Peoria St & Kinzie St",
+      "lat": 41.88896,
+      "lng": -87.64973,
+      "trips": 2139,
+      "observed_share": 0.095,
+      "null_share": 0.001,
+      "genuine_share": 0.094
+    },
+    {
+      "station_name": "LaSalle St & Adams St",
+      "lat": 41.87934,
+      "lng": -87.63199,
+      "trips": 4495,
+      "observed_share": 0.097,
+      "null_share": 0.004,
+      "genuine_share": 0.093
+    },
+    {
+      "station_name": "Ashland Ave & Augusta Blvd",
+      "lat": 41.89963,
+      "lng": -87.6682,
+      "trips": 5062,
+      "observed_share": 0.097,
+      "null_share": 0.004,
+      "genuine_share": 0.093
+    },
+    {
+      "station_name": "Pine Grove Ave & Irving Park Rd",
+      "lat": 41.95437,
+      "lng": -87.64795,
+      "trips": 10922,
+      "observed_share": 0.096,
+      "null_share": 0.003,
+      "genuine_share": 0.093
+    },
+    {
+      "station_name": "Wells St & Elm St",
+      "lat": 41.90322,
+      "lng": -87.63432,
+      "trips": 21758,
+      "observed_share": 0.097,
+      "null_share": 0.004,
+      "genuine_share": 0.093
+    },
+    {
+      "station_name": "Ashland Ave & Grace St",
+      "lat": 41.95069,
+      "lng": -87.6687,
+      "trips": 4027,
+      "observed_share": 0.095,
+      "null_share": 0.003,
+      "genuine_share": 0.093
+    },
+    {
+      "station_name": "Winthrop Ave & Lawrence Ave",
+      "lat": 41.96881,
+      "lng": -87.65766,
+      "trips": 4704,
+      "observed_share": 0.095,
+      "null_share": 0.002,
+      "genuine_share": 0.093
+    },
+    {
+      "station_name": "Ashland Ave & Blackhawk St",
+      "lat": 41.90707,
+      "lng": -87.66725,
+      "trips": 6024,
+      "observed_share": 0.095,
+      "null_share": 0.003,
+      "genuine_share": 0.093
+    },
+    {
+      "station_name": "Benson Ave & Church St",
+      "lat": 42.04821,
+      "lng": -87.68348,
+      "trips": 4506,
+      "observed_share": 0.1,
+      "null_share": 0.008,
+      "genuine_share": 0.092
+    },
+    {
+      "station_name": "Clark St & Bryn Mawr Ave",
+      "lat": 41.98359,
+      "lng": -87.66915,
+      "trips": 5733,
+      "observed_share": 0.093,
+      "null_share": 0.001,
+      "genuine_share": 0.092
+    },
+    {
+      "station_name": "Leavitt St & Augusta Blvd",
+      "lat": 41.89962,
+      "lng": -87.68194,
+      "trips": 721,
+      "observed_share": 0.097,
+      "null_share": 0.005,
+      "genuine_share": 0.092
+    },
+    {
+      "station_name": "Sheffield Ave & Fullerton Ave",
+      "lat": 41.92561,
+      "lng": -87.65367,
+      "trips": 14135,
+      "observed_share": 0.098,
+      "null_share": 0.006,
+      "genuine_share": 0.092
+    },
+    {
+      "station_name": "Avers Ave & Belmont Ave",
+      "lat": 41.93941,
+      "lng": -87.72357,
+      "trips": 1945,
+      "observed_share": 0.096,
+      "null_share": 0.004,
+      "genuine_share": 0.092
+    },
+    {
+      "station_name": "Morgan Ave & 14th Pl",
+      "lat": 41.86238,
+      "lng": -87.65106,
+      "trips": 3996,
+      "observed_share": 0.096,
+      "null_share": 0.004,
+      "genuine_share": 0.092
+    },
+    {
+      "station_name": "Clinton St & Roosevelt Rd",
+      "lat": 41.86712,
+      "lng": -87.64109,
+      "trips": 4861,
+      "observed_share": 0.093,
+      "null_share": 0.001,
+      "genuine_share": 0.092
+    },
+    {
+      "station_name": "Stave St & Armitage Ave",
+      "lat": 41.91774,
+      "lng": -87.69139,
+      "trips": 3480,
+      "observed_share": 0.095,
+      "null_share": 0.003,
+      "genuine_share": 0.092
+    },
+    {
+      "station_name": "Western Ave & Walton St",
+      "lat": 41.89842,
+      "lng": -87.6866,
+      "trips": 4569,
+      "observed_share": 0.094,
+      "null_share": 0.003,
+      "genuine_share": 0.091
+    },
+    {
+      "station_name": "Larrabee St & Clybourn Ave",
+      "lat": 41.9066,
+      "lng": -87.64322,
+      "trips": 982,
+      "observed_share": 0.093,
+      "null_share": 0.002,
+      "genuine_share": 0.091
+    },
+    {
+      "station_name": "Clark St & Schiller St",
+      "lat": 41.90799,
+      "lng": -87.6315,
+      "trips": 12821,
+      "observed_share": 0.095,
+      "null_share": 0.004,
+      "genuine_share": 0.091
+    },
+    {
+      "station_name": "Western Ave & Leland Ave",
+      "lat": 41.96588,
+      "lng": -87.6885,
+      "trips": 4048,
+      "observed_share": 0.094,
+      "null_share": 0.003,
+      "genuine_share": 0.09
+    },
+    {
+      "station_name": "Ashland Ave & Wellington Ave",
+      "lat": 41.93608,
+      "lng": -87.66981,
+      "trips": 4556,
+      "observed_share": 0.097,
+      "null_share": 0.007,
+      "genuine_share": 0.09
+    },
+    {
+      "station_name": "Cornell Ave & Hyde Park Blvd",
+      "lat": 41.80241,
+      "lng": -87.58692,
+      "trips": 5560,
+      "observed_share": 0.092,
+      "null_share": 0.002,
+      "genuine_share": 0.09
+    },
+    {
+      "station_name": "Desplaines St & Randolph St",
+      "lat": 41.88396,
+      "lng": -87.64433,
+      "trips": 6351,
+      "observed_share": 0.093,
+      "null_share": 0.003,
+      "genuine_share": 0.09
+    },
+    {
+      "station_name": "Morgan St & Hubbard St",
+      "lat": 41.89012,
+      "lng": -87.65251,
+      "trips": 1443,
+      "observed_share": 0.093,
+      "null_share": 0.003,
+      "genuine_share": 0.09
+    },
+    {
+      "station_name": "Western Ave & Winnebago Ave",
+      "lat": 41.91552,
+      "lng": -87.68702,
+      "trips": 6367,
+      "observed_share": 0.092,
+      "null_share": 0.002,
+      "genuine_share": 0.09
+    },
+    {
+      "station_name": "Wood St & Hubbard St",
+      "lat": 41.88976,
+      "lng": -87.67183,
+      "trips": 3193,
+      "observed_share": 0.091,
+      "null_share": 0.002,
+      "genuine_share": 0.089
+    },
+    {
+      "station_name": "Chicago Ave & Washington St",
+      "lat": 42.03256,
+      "lng": -87.6791,
+      "trips": 2086,
+      "observed_share": 0.093,
+      "null_share": 0.003,
+      "genuine_share": 0.089
+    },
+    {
+      "station_name": "Indiana Ave & 26th St",
+      "lat": 41.84569,
+      "lng": -87.62248,
+      "trips": 2077,
+      "observed_share": 0.091,
+      "null_share": 0.002,
+      "genuine_share": 0.089
+    },
+    {
+      "station_name": "Clark St & Chicago Ave",
+      "lat": 41.89675,
+      "lng": -87.63089,
+      "trips": 9783,
+      "observed_share": 0.092,
+      "null_share": 0.003,
+      "genuine_share": 0.089
+    },
+    {
+      "station_name": "Leavitt St & Belmont Ave",
+      "lat": 41.93935,
+      "lng": -87.68328,
+      "trips": 3134,
+      "observed_share": 0.091,
+      "null_share": 0.002,
+      "genuine_share": 0.089
+    },
+    {
+      "station_name": "California Ave & Francis Pl (Temp)",
+      "lat": 41.91849,
+      "lng": -87.69742,
+      "trips": 1094,
+      "observed_share": 0.093,
+      "null_share": 0.005,
+      "genuine_share": 0.089
+    },
+    {
+      "station_name": "McClurg Ct & Erie St",
+      "lat": 41.8945,
+      "lng": -87.61785,
+      "trips": 12061,
+      "observed_share": 0.092,
+      "null_share": 0.004,
+      "genuine_share": 0.088
+    },
+    {
+      "station_name": "Southport Ave & Irving Park Rd",
+      "lat": 41.95418,
+      "lng": -87.66436,
+      "trips": 6164,
+      "observed_share": 0.094,
+      "null_share": 0.006,
+      "genuine_share": 0.088
+    },
+    {
+      "station_name": "Blue Island Ave & 18th St",
+      "lat": 41.85756,
+      "lng": -87.66154,
+      "trips": 4047,
+      "observed_share": 0.092,
+      "null_share": 0.004,
+      "genuine_share": 0.088
+    },
+    {
+      "station_name": "Sedgwick St & Schiller St",
+      "lat": 41.90763,
+      "lng": -87.63857,
+      "trips": 3628,
+      "observed_share": 0.092,
+      "null_share": 0.004,
+      "genuine_share": 0.088
+    },
+    {
+      "station_name": "Larrabee St & North Ave",
+      "lat": 41.91021,
+      "lng": -87.6435,
+      "trips": 4706,
+      "observed_share": 0.092,
+      "null_share": 0.004,
+      "genuine_share": 0.088
+    },
+    {
+      "station_name": "Morgan St & 31st St",
+      "lat": 41.8378,
+      "lng": -87.65114,
+      "trips": 2696,
+      "observed_share": 0.089,
+      "null_share": 0.002,
+      "genuine_share": 0.088
+    },
+    {
+      "station_name": "Clark St & 9th St (AMLI)",
+      "lat": 41.87082,
+      "lng": -87.63125,
+      "trips": 3958,
+      "observed_share": 0.093,
+      "null_share": 0.006,
+      "genuine_share": 0.087
+    },
+    {
+      "station_name": "Hampden Ct & Diversey Pkwy",
+      "lat": 41.93247,
+      "lng": -87.64242,
+      "trips": 3375,
+      "observed_share": 0.089,
+      "null_share": 0.002,
+      "genuine_share": 0.087
+    },
+    {
+      "station_name": "Albany Ave & Bloomingdale Ave",
+      "lat": 41.91403,
+      "lng": -87.70513,
+      "trips": 3779,
+      "observed_share": 0.091,
+      "null_share": 0.004,
+      "genuine_share": 0.087
+    },
+    {
+      "station_name": "Ashland Ave & Lake St",
+      "lat": 41.88592,
+      "lng": -87.66717,
+      "trips": 4316,
+      "observed_share": 0.09,
+      "null_share": 0.003,
+      "genuine_share": 0.087
+    },
+    {
+      "station_name": "Damen Ave & Charleston St",
+      "lat": 41.92008,
+      "lng": -87.67786,
+      "trips": 4164,
+      "observed_share": 0.088,
+      "null_share": 0.001,
+      "genuine_share": 0.087
+    },
+    {
+      "station_name": "Wells St & Walton St",
+      "lat": 41.89993,
+      "lng": -87.63443,
+      "trips": 11563,
+      "observed_share": 0.089,
+      "null_share": 0.002,
+      "genuine_share": 0.087
+    },
+    {
+      "station_name": "Sheffield Ave & Kingsbury St",
+      "lat": 41.91052,
+      "lng": -87.65311,
+      "trips": 10221,
+      "observed_share": 0.088,
+      "null_share": 0.002,
+      "genuine_share": 0.087
+    },
+    {
+      "station_name": "Damen Ave & Clybourn Ave",
+      "lat": 41.93193,
+      "lng": -87.67786,
+      "trips": 3202,
+      "observed_share": 0.087,
+      "null_share": 0.0,
+      "genuine_share": 0.087
+    },
+    {
+      "station_name": "Clark St & Winnemac Ave",
+      "lat": 41.97335,
+      "lng": -87.66786,
+      "trips": 10471,
+      "observed_share": 0.092,
+      "null_share": 0.005,
+      "genuine_share": 0.087
+    },
+    {
+      "station_name": "Larrabee St & Menomonee St",
+      "lat": 41.91468,
+      "lng": -87.64332,
+      "trips": 4588,
+      "observed_share": 0.091,
+      "null_share": 0.004,
+      "genuine_share": 0.087
+    },
+    {
+      "station_name": "Sheridan Rd & Lawrence Ave",
+      "lat": 41.96952,
+      "lng": -87.65469,
+      "trips": 3978,
+      "observed_share": 0.09,
+      "null_share": 0.004,
+      "genuine_share": 0.086
+    },
+    {
+      "station_name": "Calumet Ave & 33rd St",
+      "lat": 41.83481,
+      "lng": -87.61795,
+      "trips": 3761,
+      "observed_share": 0.091,
+      "null_share": 0.005,
+      "genuine_share": 0.086
+    },
+    {
+      "station_name": "Burling St & Diversey Pkwy",
+      "lat": 41.93314,
+      "lng": -87.64776,
+      "trips": 8860,
+      "observed_share": 0.088,
+      "null_share": 0.002,
+      "genuine_share": 0.086
+    },
+    {
+      "station_name": "Sheridan Rd & Irving Park Rd",
+      "lat": 41.95424,
+      "lng": -87.65441,
+      "trips": 11272,
+      "observed_share": 0.089,
+      "null_share": 0.003,
+      "genuine_share": 0.086
+    },
+    {
+      "station_name": "Wells St & Huron St",
+      "lat": 41.89478,
+      "lng": -87.63437,
+      "trips": 21531,
+      "observed_share": 0.089,
+      "null_share": 0.004,
+      "genuine_share": 0.086
+    },
+    {
+      "station_name": "Southport Ave & Clark St",
+      "lat": 41.95708,
+      "lng": -87.6642,
+      "trips": 3220,
+      "observed_share": 0.088,
+      "null_share": 0.002,
+      "genuine_share": 0.086
+    },
+    {
+      "station_name": "Woodlawn Ave & 58th St",
+      "lat": 41.78938,
+      "lng": -87.59648,
+      "trips": 7144,
+      "observed_share": 0.09,
+      "null_share": 0.004,
+      "genuine_share": 0.086
+    },
+    {
+      "station_name": "Halsted St & Clybourn Ave",
+      "lat": 41.90967,
+      "lng": -87.64813,
+      "trips": 14236,
+      "observed_share": 0.089,
+      "null_share": 0.003,
+      "genuine_share": 0.086
+    },
+    {
+      "station_name": "Wells St & Hubbard St",
+      "lat": 41.88991,
+      "lng": -87.63427,
+      "trips": 18946,
+      "observed_share": 0.088,
+      "null_share": 0.002,
+      "genuine_share": 0.086
+    },
+    {
+      "station_name": "Lincoln Ave & Roscoe St*",
+      "lat": 41.94335,
+      "lng": -87.67067,
+      "trips": 6658,
+      "observed_share": 0.088,
+      "null_share": 0.003,
+      "genuine_share": 0.085
+    },
+    {
+      "station_name": "Orleans St & Elm St",
+      "lat": 41.90292,
+      "lng": -87.63772,
+      "trips": 4493,
+      "observed_share": 0.087,
+      "null_share": 0.002,
+      "genuine_share": 0.085
+    },
+    {
+      "station_name": "Sangamon St & Washington Blvd",
+      "lat": 41.88316,
+      "lng": -87.6511,
+      "trips": 7012,
+      "observed_share": 0.089,
+      "null_share": 0.004,
+      "genuine_share": 0.085
+    },
+    {
+      "station_name": "Damen Ave & St Paul Ave",
+      "lat": 41.91301,
+      "lng": -87.67778,
+      "trips": 664,
+      "observed_share": 0.086,
+      "null_share": 0.002,
+      "genuine_share": 0.084
+    },
+    {
+      "station_name": "Broadway & Argyle St",
+      "lat": 41.97411,
+      "lng": -87.65974,
+      "trips": 5114,
+      "observed_share": 0.086,
+      "null_share": 0.002,
+      "genuine_share": 0.084
+    },
+    {
+      "station_name": "Morgan St & Lake St*",
+      "lat": 41.88549,
+      "lng": -87.65229,
+      "trips": 9658,
+      "observed_share": 0.088,
+      "null_share": 0.004,
+      "genuine_share": 0.084
+    },
+    {
+      "station_name": "California Ave & Montrose Ave",
+      "lat": 41.96107,
+      "lng": -87.69544,
+      "trips": 2752,
+      "observed_share": 0.088,
+      "null_share": 0.004,
+      "genuine_share": 0.084
+    },
+    {
+      "station_name": "Broadway & Roscoe Ave",
+      "lat": 41.9436,
+      "lng": -87.64532,
+      "trips": 768,
+      "observed_share": 0.085,
+      "null_share": 0.001,
+      "genuine_share": 0.084
+    },
+    {
+      "station_name": "Western Ave & Division St",
+      "lat": 41.90289,
+      "lng": -87.68728,
+      "trips": 3658,
+      "observed_share": 0.086,
+      "null_share": 0.002,
+      "genuine_share": 0.084
+    },
+    {
+      "station_name": "Clark St & Elm St",
+      "lat": 41.90297,
+      "lng": -87.63129,
+      "trips": 25223,
+      "observed_share": 0.086,
+      "null_share": 0.003,
+      "genuine_share": 0.084
+    },
+    {
+      "station_name": "Halsted St & Maxwell St",
+      "lat": 41.86488,
+      "lng": -87.64707,
+      "trips": 6819,
+      "observed_share": 0.087,
+      "null_share": 0.004,
+      "genuine_share": 0.084
+    },
+    {
+      "station_name": "Wolcott (Ravenswood) Ave & Montrose Ave",
+      "lat": 41.96141,
+      "lng": -87.67617,
+      "trips": 4264,
+      "observed_share": 0.084,
+      "null_share": 0.001,
+      "genuine_share": 0.083
+    },
+    {
+      "station_name": "Mies van der Rohe Way & Chicago Ave",
+      "lat": 41.89694,
+      "lng": -87.62176,
+      "trips": 10775,
+      "observed_share": 0.087,
+      "null_share": 0.004,
+      "genuine_share": 0.083
+    },
+    {
+      "station_name": "Racine Ave & 18th St",
+      "lat": 41.85833,
+      "lng": -87.65644,
+      "trips": 4816,
+      "observed_share": 0.087,
+      "null_share": 0.004,
+      "genuine_share": 0.083
+    },
+    {
+      "station_name": "Clark St & Fletcher St",
+      "lat": 41.93894,
+      "lng": -87.65031,
+      "trips": 631,
+      "observed_share": 0.082,
+      "null_share": 0.0,
+      "genuine_share": 0.082
+    },
+    {
+      "station_name": "Desplaines St & Jackson Blvd",
+      "lat": 41.87812,
+      "lng": -87.64395,
+      "trips": 10765,
+      "observed_share": 0.087,
+      "null_share": 0.005,
+      "genuine_share": 0.082
+    },
+    {
+      "station_name": "Larrabee St & Division St",
+      "lat": 41.90349,
+      "lng": -87.64335,
+      "trips": 8555,
+      "observed_share": 0.085,
+      "null_share": 0.003,
+      "genuine_share": 0.082
+    },
+    {
+      "station_name": "Ashland Ave & Grand Ave",
+      "lat": 41.89107,
+      "lng": -87.66661,
+      "trips": 3939,
+      "observed_share": 0.088,
+      "null_share": 0.006,
+      "genuine_share": 0.082
+    },
+    {
+      "station_name": "California Ave & Byron St",
+      "lat": 41.95216,
+      "lng": -87.69805,
+      "trips": 1900,
+      "observed_share": 0.084,
+      "null_share": 0.002,
+      "genuine_share": 0.082
+    },
+    {
+      "station_name": "Halsted St & North Branch St",
+      "lat": 41.89939,
+      "lng": -87.64854,
+      "trips": 1398,
+      "observed_share": 0.084,
+      "null_share": 0.003,
+      "genuine_share": 0.082
+    },
+    {
+      "station_name": "South Shore Dr & 71st St",
+      "lat": 41.76641,
+      "lng": -87.56569,
+      "trips": 1031,
+      "observed_share": 0.081,
+      "null_share": 0.0,
+      "genuine_share": 0.081
+    },
+    {
+      "station_name": "Wells St & Polk St",
+      "lat": 41.87273,
+      "lng": -87.63352,
+      "trips": 9613,
+      "observed_share": 0.086,
+      "null_share": 0.005,
+      "genuine_share": 0.081
+    },
+    {
+      "station_name": "Leavitt St & Chicago Ave",
+      "lat": 41.8955,
+      "lng": -87.68202,
+      "trips": 4048,
+      "observed_share": 0.086,
+      "null_share": 0.005,
+      "genuine_share": 0.081
+    },
+    {
+      "station_name": "State St & 33rd St",
+      "lat": 41.83473,
+      "lng": -87.62581,
+      "trips": 4739,
+      "observed_share": 0.086,
+      "null_share": 0.005,
+      "genuine_share": 0.081
+    },
+    {
+      "station_name": "Wood St & Chicago Ave",
+      "lat": 41.89563,
+      "lng": -87.67207,
+      "trips": 5926,
+      "observed_share": 0.085,
+      "null_share": 0.004,
+      "genuine_share": 0.081
+    },
+    {
+      "station_name": "Shields Ave & 31st St",
+      "lat": 41.83846,
+      "lng": -87.63541,
+      "trips": 2992,
+      "observed_share": 0.087,
+      "null_share": 0.006,
+      "genuine_share": 0.081
+    },
+    {
+      "station_name": "California Ave & 21st St",
+      "lat": 41.8538,
+      "lng": -87.6958,
+      "trips": 636,
+      "observed_share": 0.082,
+      "null_share": 0.001,
+      "genuine_share": 0.081
+    },
+    {
+      "station_name": "Sheridan Rd & Montrose Ave",
+      "lat": 41.96167,
+      "lng": -87.65464,
+      "trips": 10146,
+      "observed_share": 0.084,
+      "null_share": 0.003,
+      "genuine_share": 0.081
+    },
+    {
+      "station_name": "Leavitt St & Armitage Ave",
+      "lat": 41.9178,
+      "lng": -87.68244,
+      "trips": 4181,
+      "observed_share": 0.084,
+      "null_share": 0.003,
+      "genuine_share": 0.081
+    },
+    {
+      "station_name": "Woodlawn Ave & 55th St",
+      "lat": 41.79526,
+      "lng": -87.59647,
+      "trips": 7524,
+      "observed_share": 0.085,
+      "null_share": 0.004,
+      "genuine_share": 0.081
+    },
+    {
+      "station_name": "Broadway & Ridge Ave",
+      "lat": 41.98404,
+      "lng": -87.66027,
+      "trips": 3890,
+      "observed_share": 0.082,
+      "null_share": 0.002,
+      "genuine_share": 0.081
+    },
+    {
+      "station_name": "Wood St & Augusta Blvd",
+      "lat": 41.89918,
+      "lng": -87.6722,
+      "trips": 5268,
+      "observed_share": 0.086,
+      "null_share": 0.005,
+      "genuine_share": 0.08
+    },
+    {
+      "station_name": "Sangamon St & Adams St",
+      "lat": 41.87909,
+      "lng": -87.65128,
+      "trips": 1250,
+      "observed_share": 0.083,
+      "null_share": 0.003,
+      "genuine_share": 0.08
+    },
+    {
+      "station_name": "Sheridan Rd & Buena Ave",
+      "lat": 41.95848,
+      "lng": -87.65504,
+      "trips": 7751,
+      "observed_share": 0.085,
+      "null_share": 0.005,
+      "genuine_share": 0.08
+    },
+    {
+      "station_name": "Halsted St & 21st St",
+      "lat": 41.85378,
+      "lng": -87.6466,
+      "trips": 1974,
+      "observed_share": 0.082,
+      "null_share": 0.002,
+      "genuine_share": 0.08
+    },
+    {
+      "station_name": "Western Ave & Fillmore St",
+      "lat": 41.86856,
+      "lng": -87.68623,
+      "trips": 1855,
+      "observed_share": 0.081,
+      "null_share": 0.001,
+      "genuine_share": 0.08
+    },
+    {
+      "station_name": "Morgan St & 18th St",
+      "lat": 41.85809,
+      "lng": -87.65107,
+      "trips": 3950,
+      "observed_share": 0.082,
+      "null_share": 0.002,
+      "genuine_share": 0.08
+    },
+    {
+      "station_name": "Clark St & Schreiber Ave",
+      "lat": 41.99925,
+      "lng": -87.67128,
+      "trips": 2488,
+      "observed_share": 0.08,
+      "null_share": 0.0,
+      "genuine_share": 0.08
+    },
+    {
+      "station_name": "Paulina St & Cortland St",
+      "lat": 41.91626,
+      "lng": -87.67019,
+      "trips": 641,
+      "observed_share": 0.084,
+      "null_share": 0.005,
+      "genuine_share": 0.08
+    },
+    {
+      "station_name": "Greenview Ave & Jarvis Ave",
+      "lat": 42.01596,
+      "lng": -87.66857,
+      "trips": 2472,
+      "observed_share": 0.083,
+      "null_share": 0.003,
+      "genuine_share": 0.079
+    },
+    {
+      "station_name": "900 W Harrison St",
+      "lat": 41.87475,
+      "lng": -87.64981,
+      "trips": 7705,
+      "observed_share": 0.082,
+      "null_share": 0.002,
+      "genuine_share": 0.079
+    },
+    {
+      "station_name": "Eckhart Park",
+      "lat": 41.89637,
+      "lng": -87.66098,
+      "trips": 5686,
+      "observed_share": 0.083,
+      "null_share": 0.004,
+      "genuine_share": 0.079
+    },
+    {
+      "station_name": "Dorchester Ave & 49th St",
+      "lat": 41.80577,
+      "lng": -87.59246,
+      "trips": 1111,
+      "observed_share": 0.081,
+      "null_share": 0.002,
+      "genuine_share": 0.079
+    },
+    {
+      "station_name": "Aberdeen St & Jackson Blvd",
+      "lat": 41.87773,
+      "lng": -87.65479,
+      "trips": 12317,
+      "observed_share": 0.082,
+      "null_share": 0.004,
+      "genuine_share": 0.079
+    },
+    {
+      "station_name": "Franklin St & Chicago Ave",
+      "lat": 41.89678,
+      "lng": -87.63565,
+      "trips": 11360,
+      "observed_share": 0.082,
+      "null_share": 0.003,
+      "genuine_share": 0.079
+    },
+    {
+      "station_name": "Green St & Madison St",
+      "lat": 41.88187,
+      "lng": -87.64912,
+      "trips": 14883,
+      "observed_share": 0.084,
+      "null_share": 0.006,
+      "genuine_share": 0.079
+    },
+    {
+      "station_name": "Clark St & Leland Ave",
+      "lat": 41.96709,
+      "lng": -87.66729,
+      "trips": 6681,
+      "observed_share": 0.081,
+      "null_share": 0.002,
+      "genuine_share": 0.079
+    },
+    {
+      "station_name": "Wells St & Randolph St",
+      "lat": 41.8843,
+      "lng": -87.63396,
+      "trips": 6635,
+      "observed_share": 0.081,
+      "null_share": 0.003,
+      "genuine_share": 0.078
+    },
+    {
+      "station_name": "Canal St & Taylor St",
+      "lat": 41.87026,
+      "lng": -87.63947,
+      "trips": 4651,
+      "observed_share": 0.081,
+      "null_share": 0.003,
+      "genuine_share": 0.078
+    },
+    {
+      "station_name": "Orleans St & Chestnut St (NEXT Apts)",
+      "lat": 41.8982,
+      "lng": -87.63754,
+      "trips": 6396,
+      "observed_share": 0.082,
+      "null_share": 0.003,
+      "genuine_share": 0.078
+    },
+    {
+      "station_name": "Ogden Ave & Roosevelt Rd",
+      "lat": 41.8665,
+      "lng": -87.6847,
+      "trips": 1393,
+      "observed_share": 0.081,
+      "null_share": 0.003,
+      "genuine_share": 0.078
+    },
+    {
+      "station_name": "Sheffield Ave & Willow St",
+      "lat": 41.91369,
+      "lng": -87.65286,
+      "trips": 6998,
+      "observed_share": 0.081,
+      "null_share": 0.003,
+      "genuine_share": 0.078
+    },
+    {
+      "station_name": "Franklin St & Adams St ",
+      "lat": 41.87943,
+      "lng": -87.6355,
+      "trips": 5525,
+      "observed_share": 0.081,
+      "null_share": 0.003,
+      "genuine_share": 0.078
+    },
+    {
+      "station_name": "Carpenter St & Huron St",
+      "lat": 41.89456,
+      "lng": -87.65345,
+      "trips": 6793,
+      "observed_share": 0.081,
+      "null_share": 0.003,
+      "genuine_share": 0.078
+    },
+    {
+      "station_name": "Peoria St & Jackson Blvd",
+      "lat": 41.87764,
+      "lng": -87.64962,
+      "trips": 11655,
+      "observed_share": 0.082,
+      "null_share": 0.004,
+      "genuine_share": 0.078
+    },
+    {
+      "station_name": "Dearborn Pkwy & Delaware Pl",
+      "lat": 41.89897,
+      "lng": -87.62991,
+      "trips": 18137,
+      "observed_share": 0.081,
+      "null_share": 0.003,
+      "genuine_share": 0.078
+    },
+    {
+      "station_name": "State St & Pearson St",
+      "lat": 41.89745,
+      "lng": -87.62872,
+      "trips": 6675,
+      "observed_share": 0.081,
+      "null_share": 0.003,
+      "genuine_share": 0.078
+    },
+    {
+      "station_name": "Sawyer Ave & Irving Park Rd",
+      "lat": 41.9536,
+      "lng": -87.70931,
+      "trips": 1065,
+      "observed_share": 0.081,
+      "null_share": 0.003,
+      "genuine_share": 0.077
+    },
+    {
+      "station_name": "Prairie Ave & Garfield Blvd",
+      "lat": 41.79485,
+      "lng": -87.61869,
+      "trips": 1008,
+      "observed_share": 0.078,
+      "null_share": 0.001,
+      "genuine_share": 0.077
+    },
+    {
+      "station_name": "Ogden Ave & Race Ave",
+      "lat": 41.8918,
+      "lng": -87.65875,
+      "trips": 6114,
+      "observed_share": 0.081,
+      "null_share": 0.004,
+      "genuine_share": 0.077
+    },
+    {
+      "station_name": "Sheffield Ave & Fletcher St",
+      "lat": 41.93901,
+      "lng": -87.65321,
+      "trips": 507,
+      "observed_share": 0.085,
+      "null_share": 0.008,
+      "genuine_share": 0.077
+    },
+    {
+      "station_name": "University Ave & 59th St",
+      "lat": 41.78788,
+      "lng": -87.59891,
+      "trips": 5506,
+      "observed_share": 0.084,
+      "null_share": 0.007,
+      "genuine_share": 0.077
+    },
+    {
+      "station_name": "Racine Ave & Broadway",
+      "lat": 41.96824,
+      "lng": -87.65965,
+      "trips": 1028,
+      "observed_share": 0.078,
+      "null_share": 0.001,
+      "genuine_share": 0.077
+    },
+    {
+      "station_name": "Dayton St & North Ave",
+      "lat": 41.91058,
+      "lng": -87.64942,
+      "trips": 9268,
+      "observed_share": 0.079,
+      "null_share": 0.002,
+      "genuine_share": 0.077
+    },
+    {
+      "station_name": "Clark St & Montrose Ave",
+      "lat": 41.96159,
+      "lng": -87.66604,
+      "trips": 5888,
+      "observed_share": 0.079,
+      "null_share": 0.002,
+      "genuine_share": 0.077
+    },
+    {
+      "station_name": "Aberdeen St & Randolph St",
+      "lat": 41.88411,
+      "lng": -87.65426,
+      "trips": 9115,
+      "observed_share": 0.08,
+      "null_share": 0.004,
+      "genuine_share": 0.077
+    },
+    {
+      "station_name": "Aberdeen St & Carroll Ave",
+      "lat": 41.88819,
+      "lng": -87.65459,
+      "trips": 4374,
+      "observed_share": 0.078,
+      "null_share": 0.002,
+      "genuine_share": 0.077
+    },
+    {
+      "station_name": "Broadway & Sheridan Rd",
+      "lat": 41.95283,
+      "lng": -87.64999,
+      "trips": 10942,
+      "observed_share": 0.081,
+      "null_share": 0.004,
+      "genuine_share": 0.076
+    },
+    {
+      "station_name": "Warren Park West",
+      "lat": 42.00179,
+      "lng": -87.68883,
+      "trips": 921,
+      "observed_share": 0.084,
+      "null_share": 0.008,
+      "genuine_share": 0.076
+    },
+    {
+      "station_name": "Broadway & Waveland Ave",
+      "lat": 41.94907,
+      "lng": -87.64864,
+      "trips": 15104,
+      "observed_share": 0.078,
+      "null_share": 0.002,
+      "genuine_share": 0.076
+    },
+    {
+      "station_name": "Halsted St & Polk St",
+      "lat": 41.87184,
+      "lng": -87.64664,
+      "trips": 9550,
+      "observed_share": 0.079,
+      "null_share": 0.004,
+      "genuine_share": 0.076
+    },
+    {
+      "station_name": "Ogden Ave & Congress Pkwy",
+      "lat": 41.87501,
+      "lng": -87.67328,
+      "trips": 2862,
+      "observed_share": 0.077,
+      "null_share": 0.001,
+      "genuine_share": 0.075
+    },
+    {
+      "station_name": "Milwaukee Ave & Grand Ave",
+      "lat": 41.89158,
+      "lng": -87.64838,
+      "trips": 10911,
+      "observed_share": 0.077,
+      "null_share": 0.002,
+      "genuine_share": 0.075
+    },
+    {
+      "station_name": "Fairbanks St & Superior St",
+      "lat": 41.89575,
+      "lng": -87.6201,
+      "trips": 5815,
+      "observed_share": 0.077,
+      "null_share": 0.002,
+      "genuine_share": 0.075
+    },
+    {
+      "station_name": "Leavitt St & Hirsch St",
+      "lat": 41.90689,
+      "lng": -87.68233,
+      "trips": 601,
+      "observed_share": 0.077,
+      "null_share": 0.002,
+      "genuine_share": 0.075
+    },
+    {
+      "station_name": "Ada St & Washington Blvd",
+      "lat": 41.88283,
+      "lng": -87.66121,
+      "trips": 6251,
+      "observed_share": 0.08,
+      "null_share": 0.006,
+      "genuine_share": 0.075
+    },
+    {
+      "station_name": "Kimbark Ave & 53rd St",
+      "lat": 41.79949,
+      "lng": -87.59477,
+      "trips": 11576,
+      "observed_share": 0.08,
+      "null_share": 0.005,
+      "genuine_share": 0.075
+    },
+    {
+      "station_name": "Lake Park Ave & 56th St",
+      "lat": 41.79213,
+      "lng": -87.58758,
+      "trips": 5606,
+      "observed_share": 0.088,
+      "null_share": 0.014,
+      "genuine_share": 0.075
+    },
+    {
+      "station_name": "Washtenaw Ave & Lawrence Ave",
+      "lat": 41.96882,
+      "lng": -87.69618,
+      "trips": 2263,
+      "observed_share": 0.077,
+      "null_share": 0.002,
+      "genuine_share": 0.075
+    },
+    {
+      "station_name": "Ellis Ave & 55th St",
+      "lat": 41.7943,
+      "lng": -87.60145,
+      "trips": 15051,
+      "observed_share": 0.084,
+      "null_share": 0.01,
+      "genuine_share": 0.074
+    },
+    {
+      "station_name": "Noble St & Milwaukee Ave",
+      "lat": 41.90069,
+      "lng": -87.6626,
+      "trips": 6057,
+      "observed_share": 0.08,
+      "null_share": 0.006,
+      "genuine_share": 0.074
+    },
+    {
+      "station_name": "Daley Center Plaza",
+      "lat": 41.88424,
+      "lng": -87.62963,
+      "trips": 19060,
+      "observed_share": 0.077,
+      "null_share": 0.003,
+      "genuine_share": 0.074
+    },
+    {
+      "station_name": "Kedzie Ave & Palmer Ct",
+      "lat": 41.92153,
+      "lng": -87.70732,
+      "trips": 3695,
+      "observed_share": 0.085,
+      "null_share": 0.011,
+      "genuine_share": 0.074
+    },
+    {
+      "station_name": "Ashland Ave & Chicago Ave",
+      "lat": 41.89595,
+      "lng": -87.66773,
+      "trips": 5692,
+      "observed_share": 0.077,
+      "null_share": 0.003,
+      "genuine_share": 0.073
+    },
+    {
+      "station_name": "Talman Ave & Addison St",
+      "lat": 41.94664,
+      "lng": -87.69461,
+      "trips": 2734,
+      "observed_share": 0.075,
+      "null_share": 0.002,
+      "genuine_share": 0.073
+    },
+    {
+      "station_name": "Paulina St & 18th St",
+      "lat": 41.8579,
+      "lng": -87.66875,
+      "trips": 3597,
+      "observed_share": 0.082,
+      "null_share": 0.009,
+      "genuine_share": 0.073
+    },
+    {
+      "station_name": "Racine Ave & Webster Ave",
+      "lat": 41.92161,
+      "lng": -87.65803,
+      "trips": 548,
+      "observed_share": 0.073,
+      "null_share": 0.0,
+      "genuine_share": 0.073
+    },
+    {
+      "station_name": "Central Park Ave & Ogden Ave",
+      "lat": 41.85406,
+      "lng": -87.71512,
+      "trips": 626,
+      "observed_share": 0.077,
+      "null_share": 0.004,
+      "genuine_share": 0.073
+    },
+    {
+      "station_name": "Smith Park",
+      "lat": 41.89205,
+      "lng": -87.6894,
+      "trips": 1556,
+      "observed_share": 0.075,
+      "null_share": 0.002,
+      "genuine_share": 0.072
+    },
+    {
+      "station_name": "Ogden Ave & Chicago Ave",
+      "lat": 41.89636,
+      "lng": -87.65406,
+      "trips": 8928,
+      "observed_share": 0.074,
+      "null_share": 0.002,
+      "genuine_share": 0.072
+    },
+    {
+      "station_name": "Halsted St & Fulton St",
+      "lat": 41.88684,
+      "lng": -87.64794,
+      "trips": 5681,
+      "observed_share": 0.075,
+      "null_share": 0.003,
+      "genuine_share": 0.072
+    },
+    {
+      "station_name": "Clarendon Ave & Gordon Ter",
+      "lat": 41.95787,
+      "lng": -87.64951,
+      "trips": 10954,
+      "observed_share": 0.074,
+      "null_share": 0.002,
+      "genuine_share": 0.072
+    },
+    {
+      "station_name": "Western Ave & Grace St",
+      "lat": 41.95035,
+      "lng": -87.68808,
+      "trips": 586,
+      "observed_share": 0.075,
+      "null_share": 0.003,
+      "genuine_share": 0.072
+    },
+    {
+      "station_name": "Bosworth Ave & Howard St",
+      "lat": 42.01954,
+      "lng": -87.66956,
+      "trips": 629,
+      "observed_share": 0.075,
+      "null_share": 0.003,
+      "genuine_share": 0.072
+    },
+    {
+      "station_name": "Damen Ave & Foster Ave",
+      "lat": 41.97576,
+      "lng": -87.6795,
+      "trips": 4186,
+      "observed_share": 0.075,
+      "null_share": 0.004,
+      "genuine_share": 0.071
+    },
+    {
+      "station_name": "Broadway & Wilson Ave",
+      "lat": 41.96522,
+      "lng": -87.65814,
+      "trips": 7839,
+      "observed_share": 0.072,
+      "null_share": 0.002,
+      "genuine_share": 0.071
+    },
+    {
+      "station_name": "Greenwood Ave & 47th St",
+      "lat": 41.80984,
+      "lng": -87.59938,
+      "trips": 1402,
+      "observed_share": 0.073,
+      "null_share": 0.003,
+      "genuine_share": 0.071
+    },
+    {
+      "station_name": "Clark St & Lake St",
+      "lat": 41.88602,
+      "lng": -87.63088,
+      "trips": 16588,
+      "observed_share": 0.076,
+      "null_share": 0.005,
+      "genuine_share": 0.071
+    },
+    {
+      "station_name": "State St & Chicago Ave",
+      "lat": 41.89662,
+      "lng": -87.62858,
+      "trips": 21881,
+      "observed_share": 0.072,
+      "null_share": 0.002,
+      "genuine_share": 0.071
+    },
+    {
+      "station_name": "Calumet Ave & 51st St",
+      "lat": 41.80229,
+      "lng": -87.61805,
+      "trips": 546,
+      "observed_share": 0.073,
+      "null_share": 0.003,
+      "genuine_share": 0.071
+    },
+    {
+      "station_name": "Halsted St & 35th St",
+      "lat": 41.83066,
+      "lng": -87.64717,
+      "trips": 1901,
+      "observed_share": 0.077,
+      "null_share": 0.007,
+      "genuine_share": 0.07
+    },
+    {
+      "station_name": "Cottage Grove Ave & 51st St",
+      "lat": 41.80304,
+      "lng": -87.60662,
+      "trips": 657,
+      "observed_share": 0.07,
+      "null_share": 0.0,
+      "genuine_share": 0.07
+    },
+    {
+      "station_name": "Milwaukee Ave & Wabansia Ave",
+      "lat": 41.91262,
+      "lng": -87.68139,
+      "trips": 1660,
+      "observed_share": 0.073,
+      "null_share": 0.004,
+      "genuine_share": 0.07
+    },
+    {
+      "station_name": "Rockwell St & Eastwood Ave",
+      "lat": 41.9659,
+      "lng": -87.69364,
+      "trips": 2443,
+      "observed_share": 0.074,
+      "null_share": 0.004,
+      "genuine_share": 0.07
+    },
+    {
+      "station_name": "Blackstone Ave & Hyde Park Blvd",
+      "lat": 41.80256,
+      "lng": -87.59037,
+      "trips": 3637,
+      "observed_share": 0.074,
+      "null_share": 0.004,
+      "genuine_share": 0.07
+    },
+    {
+      "station_name": "Francisco Ave & Chicago Ave",
+      "lat": 41.89574,
+      "lng": -87.69865,
+      "trips": 934,
+      "observed_share": 0.074,
+      "null_share": 0.004,
+      "genuine_share": 0.07
+    },
+    {
+      "station_name": "Dodge Ave & Church St",
+      "lat": 42.04831,
+      "lng": -87.69822,
+      "trips": 611,
+      "observed_share": 0.072,
+      "null_share": 0.002,
+      "genuine_share": 0.07
+    },
+    {
+      "station_name": "Racine Ave & 15th St",
+      "lat": 41.86127,
+      "lng": -87.65662,
+      "trips": 2469,
+      "observed_share": 0.073,
+      "null_share": 0.003,
+      "genuine_share": 0.069
+    },
+    {
+      "station_name": "MLK Jr Dr & Pershing Rd",
+      "lat": 41.8246,
+      "lng": -87.61678,
+      "trips": 976,
+      "observed_share": 0.07,
+      "null_share": 0.001,
+      "genuine_share": 0.069
+    },
+    {
+      "station_name": "Wells St & Institute Pl",
+      "lat": 41.89738,
+      "lng": -87.63442,
+      "trips": 6787,
+      "observed_share": 0.071,
+      "null_share": 0.002,
+      "genuine_share": 0.069
+    },
+    {
+      "station_name": "Aberdeen St & Monroe St",
+      "lat": 41.88023,
+      "lng": -87.65496,
+      "trips": 6760,
+      "observed_share": 0.077,
+      "null_share": 0.008,
+      "genuine_share": 0.069
+    },
+    {
+      "station_name": "Jefferson St & Monroe St",
+      "lat": 41.88033,
+      "lng": -87.64275,
+      "trips": 6320,
+      "observed_share": 0.071,
+      "null_share": 0.002,
+      "genuine_share": 0.069
+    },
+    {
+      "station_name": "Bissell St & Armitage Ave",
+      "lat": 41.91844,
+      "lng": -87.65222,
+      "trips": 1595,
+      "observed_share": 0.072,
+      "null_share": 0.003,
+      "genuine_share": 0.069
+    },
+    {
+      "station_name": "Loomis St & Jackson Blvd",
+      "lat": 41.87794,
+      "lng": -87.66201,
+      "trips": 4353,
+      "observed_share": 0.075,
+      "null_share": 0.007,
+      "genuine_share": 0.068
+    },
+    {
+      "station_name": "Sedgwick St & Huron St",
+      "lat": 41.89467,
+      "lng": -87.63844,
+      "trips": 11804,
+      "observed_share": 0.071,
+      "null_share": 0.003,
+      "genuine_share": 0.068
+    },
+    {
+      "station_name": "Loomis St & Archer Ave",
+      "lat": 41.84163,
+      "lng": -87.65743,
+      "trips": 820,
+      "observed_share": 0.071,
+      "null_share": 0.002,
+      "genuine_share": 0.068
+    },
+    {
+      "station_name": "Halsted St & Roosevelt Rd",
+      "lat": 41.86732,
+      "lng": -87.64862,
+      "trips": 5420,
+      "observed_share": 0.078,
+      "null_share": 0.01,
+      "genuine_share": 0.068
+    },
+    {
+      "station_name": "Sheridan Rd & Columbia Ave",
+      "lat": 42.00458,
+      "lng": -87.66141,
+      "trips": 2273,
+      "observed_share": 0.072,
+      "null_share": 0.004,
+      "genuine_share": 0.068
+    },
+    {
+      "station_name": "Leavitt St & North Ave",
+      "lat": 41.91026,
+      "lng": -87.68234,
+      "trips": 4125,
+      "observed_share": 0.07,
+      "null_share": 0.001,
+      "genuine_share": 0.068
+    },
+    {
+      "station_name": "Damen Ave & Walnut (Lake) St",
+      "lat": 41.88595,
+      "lng": -87.67701,
+      "trips": 964,
+      "observed_share": 0.068,
+      "null_share": 0.001,
+      "genuine_share": 0.068
+    },
+    {
+      "station_name": "Kildare Ave & Montrose Ave",
+      "lat": 41.96108,
+      "lng": -87.73569,
+      "trips": 560,
+      "observed_share": 0.07,
+      "null_share": 0.002,
+      "genuine_share": 0.068
+    },
+    {
+      "station_name": "Noble St & Ohio St",
+      "lat": 41.89242,
+      "lng": -87.66206,
+      "trips": 1652,
+      "observed_share": 0.071,
+      "null_share": 0.004,
+      "genuine_share": 0.068
+    },
+    {
+      "station_name": "Monticello Ave & Lawrence Ave",
+      "lat": 41.9682,
+      "lng": -87.71954,
+      "trips": 878,
+      "observed_share": 0.071,
+      "null_share": 0.003,
+      "genuine_share": 0.068
+    },
+    {
+      "station_name": "Troy St & Elston Ave",
+      "lat": 41.94524,
+      "lng": -87.70665,
+      "trips": 1761,
+      "observed_share": 0.072,
+      "null_share": 0.005,
+      "genuine_share": 0.068
+    },
+    {
+      "station_name": "Elston Ave & Cortland St",
+      "lat": 41.91643,
+      "lng": -87.66675,
+      "trips": 9200,
+      "observed_share": 0.079,
+      "null_share": 0.013,
+      "genuine_share": 0.067
+    },
+    {
+      "station_name": "Manor Ave & Leland Ave",
+      "lat": 41.96588,
+      "lng": -87.70082,
+      "trips": 1146,
+      "observed_share": 0.069,
+      "null_share": 0.002,
+      "genuine_share": 0.067
+    },
+    {
+      "station_name": "Damen Ave & Grand Ave",
+      "lat": 41.89239,
+      "lng": -87.67689,
+      "trips": 1000,
+      "observed_share": 0.07,
+      "null_share": 0.004,
+      "genuine_share": 0.066
+    },
+    {
+      "station_name": "Desplaines St & Kinzie St",
+      "lat": 41.88872,
+      "lng": -87.64445,
+      "trips": 18046,
+      "observed_share": 0.071,
+      "null_share": 0.004,
+      "genuine_share": 0.066
+    },
+    {
+      "station_name": "Winchester Ave & Elston Ave",
+      "lat": 41.92409,
+      "lng": -87.67646,
+      "trips": 2163,
+      "observed_share": 0.068,
+      "null_share": 0.002,
+      "genuine_share": 0.066
+    },
+    {
+      "station_name": "Ashland Ave & Division St",
+      "lat": 41.90345,
+      "lng": -87.66775,
+      "trips": 3812,
+      "observed_share": 0.068,
+      "null_share": 0.002,
+      "genuine_share": 0.066
+    },
+    {
+      "station_name": "Western Ave & Lunt Ave",
+      "lat": 42.00859,
+      "lng": -87.69049,
+      "trips": 1247,
+      "observed_share": 0.069,
+      "null_share": 0.003,
+      "genuine_share": 0.066
+    },
+    {
+      "station_name": "Lincoln Ave & Melrose St",
+      "lat": 41.9406,
+      "lng": -87.66944,
+      "trips": 5630,
+      "observed_share": 0.068,
+      "null_share": 0.003,
+      "genuine_share": 0.066
+    },
+    {
+      "station_name": "Franklin St & Illinois St",
+      "lat": 41.89102,
+      "lng": -87.63548,
+      "trips": 11267,
+      "observed_share": 0.068,
+      "null_share": 0.002,
+      "genuine_share": 0.066
+    },
+    {
+      "station_name": "Campbell Ave & Augusta Blvd",
+      "lat": 41.89958,
+      "lng": -87.6895,
+      "trips": 815,
+      "observed_share": 0.067,
+      "null_share": 0.002,
+      "genuine_share": 0.066
+    },
+    {
+      "station_name": "Leavitt St & Division St",
+      "lat": 41.903,
+      "lng": -87.68382,
+      "trips": 3032,
+      "observed_share": 0.069,
+      "null_share": 0.004,
+      "genuine_share": 0.066
+    },
+    {
+      "station_name": "Racine Ave & Washington Blvd",
+      "lat": 41.88307,
+      "lng": -87.65695,
+      "trips": 4410,
+      "observed_share": 0.066,
+      "null_share": 0.001,
+      "genuine_share": 0.065
+    },
+    {
+      "station_name": "Wells St & Madison St",
+      "lat": 41.88199,
+      "lng": -87.63418,
+      "trips": 1791,
+      "observed_share": 0.068,
+      "null_share": 0.002,
+      "genuine_share": 0.065
+    },
+    {
+      "station_name": "Wilton Ave & Diversey Pkwy",
+      "lat": 41.93242,
+      "lng": -87.6527,
+      "trips": 11828,
+      "observed_share": 0.068,
+      "null_share": 0.003,
+      "genuine_share": 0.065
+    },
+    {
+      "station_name": "Western Ave & 21st St",
+      "lat": 41.85411,
+      "lng": -87.68584,
+      "trips": 892,
+      "observed_share": 0.067,
+      "null_share": 0.003,
+      "genuine_share": 0.064
+    },
+    {
+      "station_name": "Claremont Ave & Hirsch St",
+      "lat": 41.90778,
+      "lng": -87.68585,
+      "trips": 1820,
+      "observed_share": 0.069,
+      "null_share": 0.005,
+      "genuine_share": 0.064
+    },
+    {
+      "station_name": "Elizabeth St & Randolph St",
+      "lat": 41.88434,
+      "lng": -87.6589,
+      "trips": 8098,
+      "observed_share": 0.069,
+      "null_share": 0.005,
+      "genuine_share": 0.064
+    },
+    {
+      "station_name": "Broadway & Berwyn Ave",
+      "lat": 41.97836,
+      "lng": -87.65978,
+      "trips": 5647,
+      "observed_share": 0.067,
+      "null_share": 0.003,
+      "genuine_share": 0.064
+    },
+    {
+      "station_name": "Damen Ave & Leland Ave",
+      "lat": 41.96708,
+      "lng": -87.67906,
+      "trips": 5195,
+      "observed_share": 0.066,
+      "null_share": 0.003,
+      "genuine_share": 0.064
+    },
+    {
+      "station_name": "Dearborn St & Maple St",
+      "lat": 41.90192,
+      "lng": -87.63026,
+      "trips": 2614,
+      "observed_share": 0.064,
+      "null_share": 0.001,
+      "genuine_share": 0.064
+    },
+    {
+      "station_name": "Leavitt St & Lawrence Ave",
+      "lat": 41.96888,
+      "lng": -87.684,
+      "trips": 3088,
+      "observed_share": 0.065,
+      "null_share": 0.002,
+      "genuine_share": 0.063
+    },
+    {
+      "station_name": "Western Ave & 24th St",
+      "lat": 41.84847,
+      "lng": -87.68511,
+      "trips": 602,
+      "observed_share": 0.063,
+      "null_share": 0.0,
+      "genuine_share": 0.063
+    },
+    {
+      "station_name": "Clark St & Elmdale Ave",
+      "lat": 41.99086,
+      "lng": -87.66972,
+      "trips": 2023,
+      "observed_share": 0.065,
+      "null_share": 0.002,
+      "genuine_share": 0.063
+    },
+    {
+      "station_name": "Dearborn St & Adams S
