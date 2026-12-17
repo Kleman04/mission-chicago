@@ -51,14 +51,16 @@ permalink: /methods/
   <section class="lab-card" id="when-where">
     <p class="lab-num">03</p>
     <h2>When and where (RQ2)</h2>
-    <p>XXX Where: group share minus chance, by station. When: the logistic regression on 360 sampled days.</p>
+    <p><strong>Where.</strong> For each station, we take the share of its 2025 trips that have a partner and subtract the share expected by chance (the same routes one and two weeks apart). Among the 589 stations with at least 500 trips, at the median station 8.7&nbsp;% of trips are group rides beyond what chance predicts; at the Museum Campus, Navy Pier and the Lincoln Park Conservatory more than a third of trips are group rides. We describe each station by what lies within 300&nbsp;m of it; this part is descriptive.</p>
+    <p><strong>When.</strong> On a sample of 360 days (5 random days per month, 2020–2025, about 4 million trips), a logistic regression measures how the odds of a trip being in a pair change with the type of rider and bike, round trips, the hour and the weekend, the weather, public holidays, home games, and how busy the route is.</p>
     <ul class="lab-figures">
-      <li><b>XXX</b>median station, group share above chance</li>
-      <li><b>XXX</b>members vs casual riders (odds ratio)</li>
-      <li><b>XXX</b>fewer trips in rainy hours</li>
+      <li><b>8.7&nbsp;%</b>group rides above chance at the median station (2025)</li>
+      <li><b>0.34</b>odds of a member riding in a group, compared with a casual rider (0.49 by chance)</li>
+      <li><b>2.06</b>odds on a public holiday, compared with a normal day (1.42 by chance)</li>
     </ul>
-    <p class="lab-check"><strong>XXX</strong> The simulated city: the same model on departures shuffled within their half hour; only effects that differ from it are social.</p>
-    <a class="lab-link" href="XXX">→ Notebook §4</a>
+    <p class="lab-check"><strong>The simulated city.</strong> Coincidences also follow these factors: more riders on a holiday means more chance pairs. So we fit the same model on a city where every departure is moved at random within its half hour, where only coincidences remain, and read an effect as social only when it clearly differs from its simulated value. At 8&nbsp;am on a weekend, a trip has about 4.7 times the odds of a weekday trip to be a group ride, against 2.4 by chance.</p>
+    <p>In short, Chicago rides together for leisure: casual riders, holidays, weekend mornings, round trips. Rain lowers group riding (0.86), but almost as much as chance alone predicts (0.94). Home games have no clear effect across the city, even though trips leaving the stations around Wrigley Field nearly double during Cubs games (from 0.43&nbsp;% to 0.79&nbsp;% of all trips). These are associations, not causes.</p>
+    <a class="lab-link" href="https://github.com/epfl-ada/ada2026-ada-2026-project-group-72/blob/main/results.ipynb">→ Notebook §4: when and where (RQ2)</a>
   </section>
 
   <!-- 04 · Leaving traces (RQ3) -->
