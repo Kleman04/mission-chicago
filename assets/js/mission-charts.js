@@ -12,6 +12,7 @@
     teal: '#2F6F73', tealDark: '#123B3E', tealLight: '#7FB7B4', mustard: '#D9A21B', red: '#D7472E',
   };
   const pct = (v, d = 0) => `${(v * 100).toFixed(d)}%`;
+  const fmt = (n) => Math.round(n).toLocaleString('en-US');
   const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   document.querySelectorAll('.mission[data-charts]').forEach((section) => {
@@ -21,10 +22,13 @@
     fetch(section.dataset.charts)
       .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then((data) => figures.forEach((fig) => {
-        const draw = DRAW[fig.dataset.chart];
+        const key = fig.dataset.chart;
         const plot = fig.querySelector('.mchart-plot');
-        if (!draw || !plot || !(fig.dataset.chart in data)) return;
-        const render = () => { plot.innerHTML = draw(data[fig.dataset.chart], plot.clientWidth); };
+        if (!plot || !(key in data)) return;
+        if (MOUNT[key]) { MOUNT[key](data[key], plot); return; }   // maps: built once, Leaflet handles resizing
+        const draw = DRAW[key];
+        if (!draw) return;
+        const render = () => { plot.innerHTML = draw(data[key], plot.clientWidth); };
         render();
         new ResizeObserver(render).observe(plot);     // redraw when the width changes (phone rotated, window resized)
       }))
@@ -35,7 +39,7 @@
   });
 
   // ---------- A line chart in SVG, drawn at the real width of its box ----------
-  function lineChart({ width, xs, series, xLabel, yMax, yStep, xTicks, bands = [], marks = [], vline = null }) {
+  function lineChart({ width, xs, series, xLabel, yMax, yStep, xTicks, bands = [], marks = [], vline = null, yFmt = (v) => pct(v), partial = [] }) {
     const W = Math.max(260, width);
     const H = W < 420 ? 190 : 230;
     const m = { l: 38, r: 12, t: 22, b: 26 };
@@ -53,7 +57,7 @@
     // horizontal gridlines and y labels
     for (let v = 0; v <= yMax + 1e-9; v += yStep) {
       s += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}" stroke="${C.grid}" stroke-width="1"/>`;
-      s += `<text x="${m.l - 6}" y="${y(v) + 4}" text-anchor="end" fill="${C.soft}">${pct(v)}</text>`;
+      s += `<text x="${m.l - 6}" y="${y(v) + 4}" text-anchor="end" fill="${C.soft}">${yFmt(v)}</text>`;
     }
     // x ticks
     xTicks.forEach((t) => {
@@ -65,21 +69,32 @@
       s += `<text x="${x(vline.at) + 5}" y="${m.t + 10}" fill="${C.ink}">${esc(vline.label)}</text>`;
     }
     // the lines
+    // a segment that touches a partial year (incomplete data) is drawn lighter and dotted
     series.forEach((se) => {
-      const pts = xs.map((xv, i) => `${x(xv).toFixed(1)},${y(se.values[i]).toFixed(1)}`).join(' ');
-      s += `<polyline points="${pts}" fill="none" stroke="${se.color}" stroke-width="${se.width || 2.5}" stroke-dasharray="${se.dash || ''}" stroke-linejoin="round" stroke-linecap="round"/>`;
-      if (se.dots) xs.forEach((xv, i) => { s += `<circle cx="${x(xv)}" cy="${y(se.values[i])}" r="3" fill="${se.color}"/>`; });
+      for (let i = 1; i < xs.length; i++) {
+        const faint = partial[i - 1] || partial[i];
+        s += `<line x1="${x(xs[i - 1]).toFixed(1)}" y1="${y(se.values[i - 1]).toFixed(1)}" x2="${x(xs[i]).toFixed(1)}" y2="${y(se.values[i]).toFixed(1)}" stroke="${se.color}" stroke-width="${se.width || 2.5}" stroke-dasharray="${faint ? '2 4' : (se.dash || '')}" opacity="${faint ? 0.6 : 1}" stroke-linecap="round"/>`;
+      }
+      if (se.dots) xs.forEach((xv, i) => {
+        s += partial[i]
+          ? `<circle cx="${x(xv)}" cy="${y(se.values[i])}" r="3.5" fill="#FBF6EC" stroke="${se.color}" stroke-width="1.5"/>`
+          : `<circle cx="${x(xv)}" cy="${y(se.values[i])}" r="3" fill="${se.color}"/>`;
+      });
     });
     // labelled points
     marks.forEach((mk) => {
-      s += `<circle cx="${x(mk.x)}" cy="${y(mk.y)}" r="4.5" fill="${mk.color}" stroke="#FBF6EC" stroke-width="1.5"/>`;
+      s += mk.hollow
+        ? `<circle cx="${x(mk.x)}" cy="${y(mk.y)}" r="4.5" fill="#FBF6EC" stroke="${mk.color}" stroke-width="2"/>`
+        : `<circle cx="${x(mk.x)}" cy="${y(mk.y)}" r="4.5" fill="${mk.color}" stroke="#FBF6EC" stroke-width="1.5"/>`;
       s += `<text x="${x(mk.x) + (mk.dx || 0)}" y="${y(mk.y) + (mk.dy || -9)}" text-anchor="${mk.anchor || 'middle'}" fill="${mk.color}" font-weight="700">${esc(mk.text)}</text>`;
     });
     return s + '</svg>';
   }
 
-  const legend = (items) => `<div class="mchart-legend">${items.map((it) =>
-    `<span><i style="background:${it.dash ? 'transparent' : it.color};border-top:${it.dash ? `3px dashed ${it.color}` : '0'}"></i>${esc(it.label)}</span>`).join('')}</div>`;
+  const legend = (items) => `<div class="mchart-legend">${items.map((it) => {
+    if (it.dot) return `<span><i class="mc-key-dot" style="background:${it.hollow ? 'transparent' : it.color};border-color:${it.color}"></i>${esc(it.label)}</span>`;
+    return `<span><i style="background:${it.dash ? 'transparent' : it.color};border-top:${it.dash ? `3px dashed ${it.color}` : '0'}"></i>${esc(it.label)}</span>`;
+  }).join('')}</div>`;
 
   // ---------- The four charts ----------
   const DRAW = {
@@ -156,6 +171,130 @@
         <div class="mc-row mc-row-single"><span class="mc-label">${esc(label)}</span>
           <span class="mc-bar mc-rain"><span style="width:${(Math.abs(v) / max) * 58}%"></span><b>${v < 0 ? '−' : '+'}${pct(Math.abs(v))}</b></span>
         </div>`).join('')}</div>`;
+    },
+
+    // ===== Mission B =====
+
+    // B4. Number of groups of each size, 2025
+    group_sizes(g, width) {
+      const stack = width < 420;                                        // phone: label above its bar
+      const rows = g.sizes || [];
+      const total = rows.reduce((a, r) => a + r.components, 0);
+      const max = Math.max(...rows.map((r) => r.components));
+      return `<div class="mc-rows">${rows.map((r) => {
+        const share = r.components / total;
+        return `<div class="mc-row mc-row-single${stack ? ' mc-stack' : ''}"><span class="mc-label">${r.size === '2' ? 'Duos (2)' : `${esc(r.size)} riders`}</span>
+          <span class="mc-bar mc-size${r.size === '2' ? ' is-duo' : ''}"><span style="width:${Math.max((r.components / max) * (stack ? 62 : 45), 0.6)}%"></span><b>${fmt(r.components)}</b><em>${pct(share, share < 0.01 ? 1 : 0)}</em></span>
+        </div>`;
+      }).join('')}</div>`;
+    },
+
+    // B1. Odds ratios: observed vs simulated city, with 95% intervals, log scale
+    effects(rows, width) {
+      const W = Math.max(260, width);
+      const narrow = W < 480;
+      const lo = 0.5; const hi = 4;
+      const labelW = narrow ? 0 : 150;
+      const m = { l: labelW + 8, r: 14, t: 8, b: 28 };
+      const rowH = narrow ? 50 : 34;
+      const H = m.t + rows.length * rowH + m.b;
+      const iw = W - m.l - m.r;
+      const x = (v) => m.l + ((Math.log(Math.min(Math.max(v, lo), hi)) - Math.log(lo)) / (Math.log(hi) - Math.log(lo))) * iw;
+      const font = narrow ? 10 : 11;
+      const n2 = (v) => v.toFixed(2);
+      let s = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-hidden="true" style="font-family:'Courier Prime',monospace;font-size:${font}px">`;
+      // gridlines on a log scale: equal steps mean equal ratios (×2 and ÷2 are as far from 1)
+      [0.5, 0.75, 1, 1.5, 2, 3, 4].forEach((t) => {
+        const one = t === 1;
+        s += `<line x1="${x(t)}" x2="${x(t)}" y1="${m.t}" y2="${H - m.b}" stroke="${one ? C.ink : C.grid}" stroke-width="${one ? 1.5 : 1}" ${one ? 'stroke-dasharray="4 3"' : ''}/>`;
+        s += `<text x="${x(t)}" y="${H - m.b + 14}" text-anchor="middle" fill="${one ? C.ink : C.soft}" ${one ? 'font-weight="700"' : ''}>${t}</text>`;
+      });
+      s += `<text x="${x(1) - 5}" y="${H - 2}" text-anchor="end" fill="${C.soft}">◀ fewer groups</text>`;
+      s += `<text x="${x(1) + 5}" y="${H - 2}" fill="${C.soft}">more groups ▶</text>`;
+      rows.forEach((r, i) => {
+        const top = m.t + i * rowH;
+        const cy = top + (narrow ? 32 : rowH / 2);
+        if (i % 2 === 0) s += `<rect x="0" y="${top}" width="${W}" height="${rowH}" fill="${C.grid}" opacity=".35"/>`;
+        const label = `${esc(r.label)}`;
+        const values = `${n2(r.observed)} vs ${n2(r.null)}`;
+        if (narrow) {
+          s += `<text x="4" y="${top + 14}" fill="${C.ink}" font-weight="700">${label}</text>`;
+          s += `<text x="${W - 4}" y="${top + 14}" text-anchor="end" fill="${C.soft}">${values}</text>`;
+        } else {
+          s += `<text x="${labelW}" y="${cy - 2}" text-anchor="end" fill="${C.ink}" font-weight="700">${label}</text>`;
+          s += `<text x="${labelW}" y="${cy + 11}" text-anchor="end" fill="${C.soft}">${values}</text>`;
+        }
+        // the gap between the two estimates
+        s += `<line x1="${x(r.null)}" x2="${x(r.observed)}" y1="${cy}" y2="${cy}" stroke="${C.ink}" stroke-width="1" opacity=".35"/>`;
+        // 95% intervals: simulated city just below, observed just above
+        s += `<line x1="${x(r.null_ci_low)}" x2="${x(r.null_ci_high)}" y1="${cy + 4}" y2="${cy + 4}" stroke="${C.grey}" stroke-width="2"/>`;
+        s += `<line x1="${x(r.observed_ci_low)}" x2="${x(r.observed_ci_high)}" y1="${cy - 4}" y2="${cy - 4}" stroke="${C.teal}" stroke-width="2"/>`;
+        s += `<circle cx="${x(r.null)}" cy="${cy + 4}" r="5" fill="${C.grey}" stroke="#FBF6EC" stroke-width="1.5"><title>Simulated city: ${n2(r.null)} (${n2(r.null_ci_low)}–${n2(r.null_ci_high)})</title></circle>`;
+        s += `<circle cx="${x(r.observed)}" cy="${cy - 4}" r="5.5" fill="${C.teal}" stroke="#FBF6EC" stroke-width="1.5"><title>Observed: ${n2(r.observed)} (${n2(r.observed_ci_low)}–${n2(r.observed_ci_high)})</title></circle>`;
+      });
+      return legend([{ label: 'Observed', color: C.teal, dot: true }, { label: 'Simulated city', color: C.grey, dot: true }, { label: '95% interval', color: C.ink }])
+        + s + '</svg>';
+    },
+
+    // B2. Pairs of trips per 1,000 trips, each year: observed vs chance
+    pairs_by_year(rows, width) {
+      const xs = rows.map((r) => r.year);
+      const partial = rows.map((r) => !!r.partial_year);
+      const at = (yr) => rows.find((r) => r.year === yr);
+      const first = rows[0]; const y25 = at(2025);
+      const marks = [];
+      if (first) marks.push({ x: first.year, y: first.observed, text: fmt(first.observed), color: C.teal, anchor: 'start', dx: 6, dy: -8, hollow: !!first.partial_year });
+      if (y25) marks.push({ x: 2025, y: y25.observed, text: fmt(y25.observed), color: C.teal, anchor: 'end', dx: -6, dy: -10 });
+      return legend([{ label: 'Observed', color: C.teal }, { label: 'By chance', color: C.grey, dash: true }, { label: 'Partial year', color: C.teal, dot: true, hollow: true }])
+        + lineChart({
+          width, xs, yMax: 150, yStep: 50, yFmt: (v) => String(v), partial,
+          xTicks: width < 420 ? [2013, 2016, 2019, 2022, 2025] : xs.filter((v) => v % 2 === 1),
+          xLabel: (v) => String(v),
+          series: [
+            { values: rows.map((r) => r.chance), color: C.grey, dash: '5 4', width: 2, dots: true },
+            { values: rows.map((r) => r.observed), color: C.teal, dots: true },
+          ],
+          marks,
+        });
+    },
+  };
+
+  // ---------- Charts that are maps (Leaflet), built once ----------
+  const MOUNT = {
+    // B3. Stations coloured by the share of trips in a group (beyond chance), 2025
+    stations(rows, plot) {
+      if (typeof L === 'undefined') { plot.textContent = 'The map could not be loaded.'; return; }
+      const BINS = [0.05, 0.10, 0.20];                                   // < 5%, 5–10%, 10–20%, ≥ 20%
+      const SHADES = ['#D6E8E6', '#7FB7B4', '#2F6F73', '#123B3E'];
+      const shade = (v) => SHADES[BINS.filter((b) => v >= b).length];
+      const FOCUS = { 'Navy Pier': C.red, 'Shedd Aquarium': C.ink };
+
+      plot.innerHTML = `<div class="mc-legend-scale"><span class="mc-scale-title">Share of trips in a group, beyond chance</span>${
+        SHADES.map((c, i) => `<span><i style="background:${c}"></i>${['< 5%', '5–10%', '10–20%', '≥ 20%'][i]}</span>`).join('')}</div><div class="mc-map"></div>`;
+      const box = plot.querySelector('.mc-map');
+      const map = L.map(box, { preferCanvas: true, scrollWheelZoom: false, zoomSnap: 0.5 });
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors', maxZoom: 19,
+      }).addTo(map);
+      map.on('click', () => map.scrollWheelZoom.enable());
+      box.addEventListener('mouseleave', () => map.scrollWheelZoom.disable());
+
+      // lightest first, so the darkest stations sit on top
+      [...rows].sort((a, b) => a.genuine_share - b.genuine_share).forEach((st) => {
+        const focus = FOCUS[st.station_name];
+        const dot = L.circleMarker([st.lat, st.lng], {
+          radius: focus ? 7 : 4, weight: focus ? 2.5 : 0.6, color: focus || C.ink,
+          fillColor: shade(st.genuine_share), fillOpacity: 0.95,
+        }).addTo(map);
+        dot.bindTooltip(`<strong>${esc(st.station_name)}</strong><br>${pct(st.observed_share, 1)} of trips in a group<br>${pct(st.null_share, 1)} by chance<br>${fmt(st.trips)} trips`, { direction: 'top', offset: [0, -4] });
+        if (focus) {
+          dot.unbindTooltip();
+          dot.bindTooltip(esc(st.station_name), { permanent: true, direction: 'right', offset: [8, 0], className: 'mc-map-label' }).openTooltip();
+          dot.bringToFront();
+        }
+      });
+      map.fitBounds(L.latLngBounds(rows.map((st) => [st.lat, st.lng])), { padding: [12, 12] });
+      new ResizeObserver(() => map.invalidateSize()).observe(box);
     },
   };
 })();
