@@ -7,7 +7,8 @@
   Keep the data-* attributes.
   Every number quoted in the text must match target_a.json.
 -->
-<section class="mission" id="mission-a" data-src="{{ '/assets/data/target_a.json' | relative_url }}">
+<section class="mission" id="mission-a" data-src="{{ '/assets/data/target_a.json' | relative_url }}"
+         data-charts="{{ '/assets/data/target_a_charts.json' | relative_url }}">
   <div class="section-head">
     <p class="section-kicker">Dossier 03 · Mission A</p>
     <h2>The Commuter</h2>
@@ -55,6 +56,11 @@
         <div class="step-body">
           <p>As a field officer followed her around for a day, her schedule is no secret. Headquarters has informed us that she is in the office on Tuesdays and Thursdays and takes the 08:00 train to get there. Therefore, to narrow down the possibilities, we can focus solely on journeys departing from her station between 8 am and 9 am on Tuesdays and Thursdays.</p>
           <p>Following this new information, we now have a total of <strong>3,931 journeys</strong>. While this figure may seem high, if we look at the accompanying graph in the 'When Chicago rides' section, we can see that cycling peaks between 8 and 9 am – which makes sense, as people are on their way to work. </p>
+          <figure class="mchart" data-chart="traceable_by_hour">
+            <p class="mchart-title">Early commuters are the most exposed: around 6 am, 44% of trips could be followed day after day in 2019, 27% in 2025.</p>
+            <div class="mchart-plot"></div>
+            <figcaption class="mchart-note"><span class="mchart-scope">All of Chicago</span> Share of trips that are traceable (part of a routine — same start and end, same time ±10 min, at least 5 days in a month — and the only trip matching it within ±10 min), by hour of departure, October 2019 and October 2025. Night hours rest on few trips.</figcaption>
+          </figure>
         </div>
       </div>
 
@@ -62,6 +68,11 @@
         <div class="step-body">
           <p>Now a habit. She hates the rain: on a wet morning, she takes the bus. No single record says that, but it still helps. You can drop every trip made on a rainy morning without any risk of losing her.</p>
           <p>Across Chicago, rain cuts bike trips by 31%. Here it shaves off about a quarter of the crowd: <strong>3,001 trips</strong>. A habit helps a spy, but less than you would hope.</p>
+          <figure class="mchart" data-chart="rain">
+            <p class="mchart-title">In rainy hours, 31% fewer trips start; casual riders give up more than members.</p>
+            <div class="mchart-plot"></div>
+            <figcaption class="mchart-note"><span class="mchart-scope">All of Chicago</span> Change in the number of trips started during rainy hours, compared with dry hours of the same month, hour and day type (2020–2025).</figcaption>
+          </figure>
         </div>
       </div>
 
@@ -82,6 +93,11 @@
       <div class="step" data-view="2019" data-step="6" data-stamp="located">
         <div class="step-body">
           <p>The files also listed each member's <strong>year of birth</strong>. She was born in 1970.</p>
+          <figure class="mchart" data-chart="uniqueness">
+            <p class="mchart-title">Station, date and hour already single out 1 trip in 5; with gender and birth year, 88% of 2019 member trips were unique.</p>
+            <div class="mchart-plot"></div>
+            <figcaption class="mchart-note"><span class="mchart-scope">All of Chicago</span> Share of trips that no other trip matches (k = 1), depending on what an observer knows. In 2019, only annual members had a gender and birth year in the data.</figcaption>
+          </figure>
           <p>One more filter, and the counter drops below ten: a handful of trips, on a handful of mornings, from one station. Two columns, gender and year of birth, did what thousands of other riders could not. They made her stand out. <strong>Target located.</strong></p>
         </div>
       </div>
@@ -134,6 +150,11 @@
         <div class="step-body">
           <p>Or is she? Look closer at those 89 trips. They are spread over 64 mornings, and on <strong>39 of those mornings, only one trip matches</strong> everything you know.</p>
           <p>Learn a single date she rode (a colleague who saw her arrive one Thursday in March, a photo with a timestamp) and the crowd collapses to one, or at most two. Removing two columns protected her. But only just.</p>
+          <figure class="mchart" data-chart="traceable_by_year">
+            <p class="mchart-title">Across the whole city, 15.5% of trips could be followed day after day in 2019 (4.3% by chance); in 2025, still 7.2% (2.5% by chance).</p>
+            <div class="mchart-plot"></div>
+            <figcaption class="mchart-note"><span class="mchart-scope">All of Chicago</span> Share of trips that are traceable (part of a routine, and the only trip matching it within ±10 min), in October of each year. “By chance”: the same measure once departure times are shuffled among the trips of the same day.</figcaption>
+          </figure>
         </div>
       </div>
 

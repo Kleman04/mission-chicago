@@ -666,6 +666,42 @@ a { color: var(--teal); }
 }
 
 /* =========================================================
+   MISSION CHARTS — small charts inside the text of a mission
+   ========================================================= */
+
+.mchart { margin: 1.1rem 0 1.3rem; background: var(--paper-light); border: 2px solid var(--ink); padding: .8rem .9rem .6rem; transition: opacity .3s ease; }
+.step:not(.is-active) .mchart { opacity: .35; }
+.step .mchart-title { font-family: var(--font-type); font-weight: 700; font-size: 14px; line-height: 1.45; margin: 0 0 .5rem; opacity: 1; }
+.mchart-plot svg { display: block; max-width: 100%; height: auto; }
+.mchart-note { font-family: var(--font-type); font-size: 12px; line-height: 1.45; color: var(--ink-soft); border-top: 1px dashed var(--grey); margin-top: .5rem; padding-top: .45rem; }
+.mchart-scope { display: inline-block; font-family: var(--font-stamp); text-transform: uppercase; letter-spacing: .06em; font-size: 11px; color: var(--red); border: 1.5px solid var(--red); padding: 0 .35em; margin-right: .35em; }
+
+.mchart-legend { display: flex; flex-wrap: wrap; gap: .3rem 1rem; font-family: var(--font-type); font-size: 12px; margin-bottom: .3rem; }
+.mchart-legend span { display: inline-flex; align-items: center; gap: .4em; }
+.mchart-legend i { display: inline-block; width: 18px; height: 4px; }
+
+/* Bar charts drawn in HTML (uniqueness, rain) */
+.mc-row { display: grid; grid-template-columns: 10em minmax(0, 1fr); column-gap: .7rem; align-items: center; padding: .35rem 0; border-bottom: 1px dashed var(--paper-dark); }
+.mc-row:last-child { border-bottom: 0; }
+.mc-label { grid-row: span 2; font-family: var(--font-type); font-size: 13px; line-height: 1.3; }
+.mc-row-single .mc-label { grid-row: auto; }
+.mc-bar { display: flex; align-items: center; gap: .45rem; min-height: 18px; margin: 2px 0; }
+.mc-bar > span { display: block; height: 13px; flex: none; }
+.mc-bar b { font-family: var(--font-title); font-weight: 500; font-size: 14px; white-space: nowrap; }
+.mc-2019 > span { background: #123B3E; }
+.mc-2025 > span { background: #7FB7B4; }
+.mc-rain > span { background: var(--mustard); }
+.mc-gone { border: 1px dashed var(--grey); background: repeating-linear-gradient(-45deg, var(--paper-dark) 0 4px, transparent 4px 8px); padding: 0 .4rem; }
+.mc-gone > span { height: auto; background: none; font-family: var(--font-type); font-style: italic; font-size: 11px; color: var(--ink-soft); white-space: normal; flex: 1 1 auto; }
+
+@media (max-width: 860px) {
+  .mchart { padding: .6rem .6rem .5rem; border-width: 1.5px; }
+  .step .mchart-title { font-size: 13px; }
+  .mc-row { grid-template-columns: 7.5em minmax(0, 1fr); }
+  .mc-label { font-size: 12px; }
+}
+
+/* =========================================================
    MENUS (_includes/side-nav.html, built from _data/nav.yml)
    Left: the sections of the page, a paper card like the target cards.
      Collapsed to its markers; hovering (or tabbing into) it shows the labels.
