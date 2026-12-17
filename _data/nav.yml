@@ -21,21 +21,12 @@ story:
   - marker: A
     label: Mission A — The Commuter
     anchor: mission-a
-    sub:
-      - label: Analyst's notes
-        anchor: mission-a-notes
   - marker: B
     label: Mission B — The Duo
     anchor: mission-b
-    sub:
-      - label: Analyst's notes
-        anchor: mission-b-notes
   - marker: C
     label: Mission C — The Fan
     anchor: mission-c
-    sub:
-      - label: Analyst's notes
-        anchor: mission-c-notes
   - marker: D
     label: Debrief
     anchor: debrief

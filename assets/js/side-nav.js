@@ -2,8 +2,7 @@
    Menus — behaviour of the left section menu (_includes/side-nav.html).
    - Sections that are not on the page yet are greyed out ("coming soon")
      and start working as soon as an element with that id exists.
-   - The section on screen is marked as current (red disc), and its
-     "Analyst's notes" too once the reader has reached them.
+   - The section on screen is marked as current (red disc)
    - The bar is hidden while the envelope intro fills the screen.
    - Phones: the .sn-toggle pill shows the current section and opens the
      menu as a sheet from the bottom (closed by the backdrop, Escape or a link).
@@ -57,8 +56,6 @@
     if (toggle) toggle.classList.toggle('is-hidden', !!inIntro);
 
     const current = lastAbove(sections, line);
-    // Analyst's notes: current only inside the current section
-    const note = current ? lastAbove(notes.filter((n) => current.item.contains(n.link)), line) : null;
 
     links.forEach((l) => {
       const on = l === current || l === note;
