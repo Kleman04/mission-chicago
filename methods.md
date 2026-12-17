@@ -125,14 +125,16 @@ permalink: /methods/
   <section class="lab-card" id="sources">
     <p class="lab-num">08</p>
     <h2>Sources & links</h2>
-    <p>XXX Where the data and assets come from, with their licences.</p>
+    <p>Where everything on this site comes from.</p>
     <ul>
-      <li>XXX Divvy trip data (licence)</li>
-      <li>XXX Weather: Open-Meteo (CC BY 4.0, ERA5 / Copernicus)</li>
-      <li>XXX Baseball games: MLB Stats API (non-commercial)</li>
-      <li>XXX Points of interest: OpenStreetMap (ODbL)</li>
-      <li>XXX Libraries, fonts, image credits</li>
-      <li>XXX The repository and the notebook</li>
+      <li><strong>Trips.</strong> Divvy's public trip data (<a href="https://divvy-tripdata.s3.amazonaws.com/index.html">download page</a>), used under the <a href="https://www.divvybikes.com/data-license-agreement">Divvy Data License Agreement</a>.</li>
+      <li><strong>Weather.</strong> <a href="https://open-meteo.com/">Open-Meteo</a> historical weather (ERA5 reanalysis, Copernicus Climate Change Service), CC&nbsp;BY&nbsp;4.0.</li>
+      <li><strong>Baseball games.</strong> The <a href="https://statsapi.mlb.com">MLB Stats API</a>; data © MLB Advanced Media, for non-commercial use, and not redistributed here.</li>
+      <li><strong>Public holidays.</strong> The US federal holiday calendar of pandas.</li>
+      <li><strong>Places and map.</strong> Points of interest and map tiles © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL), queried through the Overpass API.</li>
+      <li><strong>Tools.</strong> Analysis in Python with DuckDB, pandas, NumPy, statsmodels and matplotlib. Site built with Jekyll and GitHub Pages, maps with Leaflet, fonts from Google Fonts (Oswald, Special Elite, Courier Prime, Source Serif 4; open-source licences).</li>
+      <li><strong>Images.</strong> XXX who drew the target portraits, and under which licence (a comment in targets.html mentions Open Peeps, CC0). XXX credit for the Navy Pier photo in Mission B (author and licence), or replace it.</li>
+      <li><strong>Our work.</strong> The analysis: <a href="https://github.com/epfl-ada/ada2026-ada-2026-project-group-72">repository</a> and <a href="https://github.com/epfl-ada/ada2026-ada-2026-project-group-72/blob/main/results.ipynb">notebook</a>. This website: <a href="https://github.com/Kleman04/mission-chicago">repository</a>.</li>
     </ul>
   </section>
 </main>
