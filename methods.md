@@ -111,7 +111,14 @@ permalink: /methods/
   <section class="lab-card" id="ethics">
     <p class="lab-num">07</p>
     <h2>Ethics</h2>
-    <p>XXX Aggregates only, minimum cell size, fictional targets, no date or trip id, no real photos of people; we never tried to identify a real rider.</p>
+    <p>This project measures how identifying "anonymous" trips are, so it must not identify anyone itself. Divvy publishes the trips openly; we add nothing about real people, and we never tried to find a real rider. The rules we followed:</p>
+    <ul>
+      <li><strong>Only aggregates leave the notebook.</strong> The site shows counts, shares and averages over many trips, never an individual trip or routine.</li>
+      <li><strong>Nothing below 10.</strong> A count of trips from 1 to 9 is shown as "fewer than 10", on the site and in the story sections of the notebook. Maps leave out stations with fewer than 10 trips, and the map of group rides stations with fewer than 500.</li>
+      <li><strong>No dates, no trip identifiers.</strong> The data files behind the site contain neither, so no result can be traced back to a single ride. Where a clue is a date, we report a typical day, never a real one.</li>
+      <li><strong>Invented targets, drawn people.</strong> The three targets are fictional, and the people in the story are illustrations, not photos.</li>
+    </ul>
+    <p>The point is not to expose riders but to show what open mobility data allows, so that the people who publish it, and the people who ride, can weigh it. Divvy's decision to stop publishing gender and year of birth in 2020 shows that such choices matter.</p>
   </section>
 
   <!-- 08 · Sources & links -->
