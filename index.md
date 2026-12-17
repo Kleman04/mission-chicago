@@ -1,7 +1,6 @@
 ---
 layout: default
 ---
-
 {% include intro-envelope.html %}
 
 {% include targets.html %}
@@ -9,6 +8,8 @@ layout: default
 {% include briefing.html %}
 
 {% include mission-a.html %}
+
+{% include mission-b.html %}
 
 <main class="story" markdown="1">
 

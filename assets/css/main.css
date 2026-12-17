@@ -580,6 +580,7 @@ a { color: var(--teal); }
 .fl-row.is-current .fl-label { font-weight: 700; }
 
 .fl-tag { display: inline-block; font-family: var(--font-title); font-weight: 500; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; background: var(--mustard); color: var(--ink); padding: 0 .4em; margin-right: .5em; }
+.fl-tag.fl-scope { background: transparent; border: 1px solid var(--ink); }   /* "Typical afternoon" (Mission B) */
 .fl-lead .fl-bar span { background: var(--mustard); }
 
 /* Clues that no longer exist in the data (gender and birth year after 2020) */
@@ -607,6 +608,7 @@ a { color: var(--teal); }
 .mornings-grid span { aspect-ratio: 1; border: 1px solid var(--ink); }
 .mk-one { background: var(--red); }
 .mk-many { background: var(--teal); }
+.mk-none { background: transparent; }       /* afternoon without any pair (Mission B) */
 .mornings-key { font-family: var(--font-type); font-size: 12px; color: var(--ink-soft); margin: .5rem 0 0; display: flex; align-items: center; gap: .4em; flex-wrap: wrap; }
 .mornings-key .mk { display: inline-block; width: 11px; height: 11px; border: 1px solid var(--ink); }
 .mornings-key .mk-many { margin-left: .8em; }

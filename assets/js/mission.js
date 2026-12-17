@@ -4,10 +4,14 @@
    Each .step block tells which view to show (data-view) and how
    many clues are revealed (data-step, from 0). When a block
    reaches the middle of the screen, the funnel updates.
+   Optional fields of a step in the JSON: "unit" (e.g. "pairs",
+   when the step counts something else than trips) and "scope"
+   ("afternoon": the count is for a typical afternoon).
    ========================================================= */
 (function () {
   const fmt = (n) => Number(n).toLocaleString('en-US');
   const isBelow10 = (c) => typeof c === 'string';          // "<10" is written as text in the JSON
+  const SCOPE = { afternoon: 'Typical afternoon' };           // tag shown before the clue of a scoped step
 
   document.querySelectorAll('.mission[data-src]').forEach((section) => {
     const list     = section.querySelector('.funnel-live');
@@ -44,14 +48,18 @@
       stampEl.textContent = stamp ? (stamp === 'located' ? 'Located' : 'Lost') : '';
       stampEl.className = 'funnel-stamp' + (stamp ? ` is-${stamp}` : '');
 
-      // Optional extra: the mornings grid (already drawn, only shown here)
-      mornings.classList.toggle('is-visible', step.dataset.extra === 'per-morning' && !!view.per_morning);
+      // Optional extra: the grid of mornings (A) or afternoons (B), already drawn, only shown here
+      const extra = step.dataset.extra || '';
+      mornings.classList.toggle('is-visible',
+        (extra === 'per-morning' && !!view.per_morning) || (extra === 'per-afternoon' && !!view.per_afternoon));
     }
 
     // Draw the mornings grid once, invisible, so the card keeps the same height when it appears
     function prepareMornings() {
-      const view = Object.values(data.views).find((v) => v.per_morning);
-      if (view) drawMornings(view.per_morning);
+      const view = Object.values(data.views).find((v) => v.per_morning || v.per_afternoon);
+      if (!view) return;
+      if (view.per_morning) drawMornings(view.per_morning);
+      else drawAfternoons(view.per_afternoon);
     }
 
     function draw(year, rows, last) {
@@ -76,8 +84,13 @@
         if (i === last) classes.push('is-current');
         if (isBelow10(row.count) && !notNeeded) classes.push('is-found');
 
-        const count = notNeeded ? 'Not needed' : isBelow10(row.count) ? 'k &lt; 10' : fmt(row.count);
-        const tag = row.type === 'lead' ? '<span class="fl-tag">Lead</span>' : '';
+        // A unit other than trips is written after the count ("158 pairs", "< 10 pairs")
+        const unit = row.unit ? ` ${escapeHtml(row.unit)}` : '';
+        const count = notNeeded ? 'Not needed'
+          : isBelow10(row.count) ? (row.unit ? `&lt; 10${unit}` : 'k &lt; 10')
+          : fmt(row.count) + unit;
+        const tag = (row.type === 'lead' ? '<span class="fl-tag">Lead</span>' : '')
+          + (row.scope ? `<span class="fl-tag fl-scope">${escapeHtml(SCOPE[row.scope] || row.scope)}</span>` : '');
         return `<li class="${classes.join(' ')}">
           <span class="fl-label">${tag}${escapeHtml(row.clue)}</span>
           <span class="fl-num">${count}</span>
@@ -98,6 +111,18 @@
         `${fmt(m.trips)} trips over ${fmt(m.mornings)} mornings: on <strong>${fmt(m.single_trip_mornings)}</strong>, only one trip matches.`;
       mornings.querySelector('.mornings-grid').innerHTML = Array.from({ length: m.mornings }, (_, i) =>
         `<span class="${i < m.single_trip_mornings ? 'mk-one' : 'mk-many'}"></span>`).join('');
+    }
+
+    // One square per weekend afternoon: red when fewer than 10 pairs match, teal when 10 or more,
+    // empty when no pair at all. Drawn only if the counts are published (not "<10").
+    function drawAfternoons(a) {
+      const counts = [a.pairs, a.afternoons, a.weekend_afternoons, a.afternoons_below_10];
+      if (counts.some((c) => typeof c !== 'number')) return;
+      mornings.querySelector('.mornings-title').innerHTML =
+        `${fmt(a.pairs)} pairs over ${fmt(a.afternoons)} of ${fmt(a.weekend_afternoons)} weekend afternoons: ` +
+        `on <strong>${fmt(a.afternoons_below_10)}</strong>, fewer than 10 pairs match.`;
+      mornings.querySelector('.mornings-grid').innerHTML = Array.from({ length: a.weekend_afternoons }, (_, i) =>
+        `<span class="${i < a.afternoons_below_10 ? 'mk-one' : i < a.afternoons ? 'mk-many' : 'mk-none'}"></span>`).join('');
     }
 
     function escapeHtml(text) {

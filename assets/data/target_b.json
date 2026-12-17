@@ -1,57 +1,8 @@
 {
   "target": "B",
-  "station": "",
-  "end_station": "",
+  "station": "Navy Pier",
+  "tau_s": 60,
   "views": {
-    "2019": {
-      "steps": [
-        {
-          "clue": "All trips in 2019 (cleaned data)",
-          "type": "filter",
-          "count": 3815981
-        },
-        {
-          "clue": "Starts at her station",
-          "type": "filter",
-          "count": 49894
-        },
-        {
-          "clue": "Tuesday or Thursday, 8–9 am",
-          "type": "filter",
-          "count": 3931
-        },
-        {
-          "clue": "No rainy mornings: she never rides in the rain",
-          "type": "lead",
-          "count": 3001
-        },
-        {
-          "clue": "Annual member",
-          "type": "filter",
-          "count": 2953
-        },
-        {
-          "clue": "Woman",
-          "type": "filter",
-          "count": 302
-        },
-        {
-          "clue": "Born in 1970",
-          "type": "filter",
-          "count": "<10"
-        },
-        {
-          "clue": "Same start and end, same time (±10 min), at least 5 days in a month",
-          "type": "filter",
-          "count": "<10"
-        },
-        {
-          "clue": "A source tells HQ she works at UIC: ends at Racine Ave & Congress Pkwy",
-          "type": "filter",
-          "count": "<10"
-        }
-      ]
-    },
     "2025": {
       "steps": [
         {
@@ -60,52 +11,63 @@
           "count": 5399975
         },
         {
-          "clue": "Starts at her station",
+          "clue": "Summer: June to August",
           "type": "filter",
-          "count": 28638
+          "count": 2163728
         },
         {
-          "clue": "Tuesday or Thursday, 8–9 am",
+          "clue": "Weekend afternoon: Saturday or Sunday, 12–6 pm",
           "type": "filter",
-          "count": 1298
+          "count": 315855
         },
         {
-          "clue": "No rainy mornings: she never rides in the rain",
-          "type": "lead",
-          "count": 1095
-        },
-        {
-          "clue": "Annual member",
+          "clue": "Casual riders: day passes, no membership",
           "type": "filter",
-          "count": 967
+          "count": 174507
         },
         {
-          "clue": "Woman — not published since 2020",
-          "type": "unavailable",
-          "count": 967
-        },
-        {
-          "clue": "Born in 1970 — not published since 2020",
-          "type": "unavailable",
-          "count": 967
-        },
-        {
-          "clue": "Same start and end, same time (±10 min), at least 5 days in a month",
+          "clue": "Starts at their station: Navy Pier",
           "type": "filter",
-          "count": 309
+          "count": 7192
         },
         {
-          "clue": "A source tells HQ she works at UIC: ends at Racine Ave & Congress Pkwy",
+          "clue": "Back where they started: round trip",
           "type": "filter",
-          "count": 89
+          "count": 1193
+        },
+        {
+          "clue": "A photo they posted: the date of one ride",
+          "type": "filter",
+          "scope": "afternoon",
+          "count": 40,
+          "min": 15
+        },
+        {
+          "clue": "Leave and return within 60 seconds of each other",
+          "type": "filter",
+          "unit": "pairs",
+          "scope": "afternoon",
+          "count": "<10",
+          "summer_count": 158,
+          "summer_trips": 274
         }
       ],
-      "per_morning": {
-        "trips": 89,
-        "mornings": 64,
-        "average": 1.4,
-        "single_trip_mornings": 39
+      "per_afternoon": {
+        "pairs": 158,
+        "afternoons": 26,
+        "weekend_afternoons": 27,
+        "average": 6.1,
+        "single_pair_afternoons": "<10",
+        "afternoons_below_10": 22
       }
     }
+  },
+  "null": {
+    "observed": 158,
+    "chance_mean": 18.0,
+    "chance_sd": 4.4,
+    "chance_max": 26,
+    "n_draws": 33,
+    "window_minutes": 30
   }
 }
