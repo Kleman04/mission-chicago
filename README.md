@@ -4,16 +4,16 @@ Jekyll site, hosted on GitHub Pages. This README is for the team; it is not publ
 
 ## Where to edit what
 
-| I want to change…                          | File                                   |
-| ------------------------------------------ | -------------------------------------- |
-| The text of the mission letter             | `_includes/intro-envelope.html`        |
-| The title, subtitle, "Meet your targets"   | `_includes/intro-envelope.html` (hero) |
-| A target's facts, name, link               | `_includes/targets.html`               |
-| A target's portrait                        | `assets/img/targets/target-a.svg` etc. |
-| The story sections (Markdown)              | `index.md`                             |
-| Colours, fonts, spacing                    | `assets/css/main.css` (top: `:root`)   |
-| Intro timings (countdown, explosion)       | `assets/js/intro.js` (`const T`)       |
-| Site title, base URL                       | `_config.yml`                          |
+| I want to change…                       | File                                     |
+| ---------------------------------------- | ---------------------------------------- |
+| The text of the mission letter           | `_includes/intro-envelope.html`        |
+| The title, subtitle, "Meet your targets" | `_includes/intro-envelope.html` (hero) |
+| A target's facts, name, link             | `_includes/targets.html`               |
+| A target's portrait                      | `assets/img/targets/target-a.svg` etc. |
+| The story sections (Markdown)            | `index.md`                             |
+| Colours, fonts, spacing                  | `assets/css/main.css` (top: `:root`) |
+| Intro timings (countdown, explosion)     | `assets/js/intro.js` (`const T`)     |
+| Site title, base URL                     | `_config.yml`                          |
 
 ## Visual identity (keep it consistent)
 
@@ -39,3 +39,7 @@ jekyll serve          # then open http://localhost:4000
 - "Skip intro" link; the intro never blocks the page.
 - Readers with "reduce motion" turned on get a fade instead of the explosion.
 - Without JavaScript, the letter and title are simply shown.
+
+## References & Credits
+
+- Navy pier image in Dossier 4, Mission B: [travel.alot.com/themes/the-most-visited-tourist-destinations-in-the-us-copy--19845](https://travel.alot.com/themes/the-most-visited-tourist-destinations-in-the-us-copy--19845)
