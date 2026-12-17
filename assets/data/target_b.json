@@ -1,0 +1,111 @@
+{
+  "target": "B",
+  "station": "",
+  "end_station": "",
+  "views": {
+    "2019": {
+      "steps": [
+        {
+          "clue": "All trips in 2019 (cleaned data)",
+          "type": "filter",
+          "count": 3815981
+        },
+        {
+          "clue": "Starts at her station",
+          "type": "filter",
+          "count": 49894
+        },
+        {
+          "clue": "Tuesday or Thursday, 8–9 am",
+          "type": "filter",
+          "count": 3931
+        },
+        {
+          "clue": "No rainy mornings: she never rides in the rain",
+          "type": "lead",
+          "count": 3001
+        },
+        {
+          "clue": "Annual member",
+          "type": "filter",
+          "count": 2953
+        },
+        {
+          "clue": "Woman",
+          "type": "filter",
+          "count": 302
+        },
+        {
+          "clue": "Born in 1970",
+          "type": "filter",
+          "count": "<10"
+        },
+        {
+          "clue": "Same start and end, same time (±10 min), at least 5 days in a month",
+          "type": "filter",
+          "count": "<10"
+        },
+        {
+          "clue": "A source tells HQ she works at UIC: ends at Racine Ave & Congress Pkwy",
+          "type": "filter",
+          "count": "<10"
+        }
+      ]
+    },
+    "2025": {
+      "steps": [
+        {
+          "clue": "All trips in 2025 (cleaned data)",
+          "type": "filter",
+          "count": 5399975
+        },
+        {
+          "clue": "Starts at her station",
+          "type": "filter",
+          "count": 28638
+        },
+        {
+          "clue": "Tuesday or Thursday, 8–9 am",
+          "type": "filter",
+          "count": 1298
+        },
+        {
+          "clue": "No rainy mornings: she never rides in the rain",
+          "type": "lead",
+          "count": 1095
+        },
+        {
+          "clue": "Annual member",
+          "type": "filter",
+          "count": 967
+        },
+        {
+          "clue": "Woman — not published since 2020",
+          "type": "unavailable",
+          "count": 967
+        },
+        {
+          "clue": "Born in 1970 — not published since 2020",
+          "type": "unavailable",
+          "count": 967
+        },
+        {
+          "clue": "Same start and end, same time (±10 min), at least 5 days in a month",
+          "type": "filter",
+          "count": 309
+        },
+        {
+          "clue": "A source tells HQ she works at UIC: ends at Racine Ave & Congress Pkwy",
+          "type": "filter",
+          "count": 89
+        }
+      ],
+      "per_morning": {
+        "trips": 89,
+        "mornings": 64,
+        "average": 1.4,
+        "single_trip_mornings": 39
+      }
+    }
+  }
+}
