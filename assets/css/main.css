@@ -744,19 +744,19 @@ a { color: var(--teal); }
 .sn-item.is-soon > .sn-link .sn-marker { border-style: dashed; }
 .sn-item.is-soon > .sn-link .sn-label::after, .sn-sublink.is-soon .sn-label::after { content: " · coming soon"; font-style: italic; }
 
-/* Right: the pages, as folder tabs on the edge of the screen */
-.page-switch { position: fixed; right: 0; top: 50%; transform: translateY(-50%); z-index: 50; }
+/* Right: the pages, as folder tabs, each fully drawn and set back from the edge of the screen */
+.page-switch { position: fixed; right: 12px; top: 50%; transform: translateY(-50%); z-index: 50; }
 .ps-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 .ps-link {
   display: block; writing-mode: vertical-rl;
   font-family: var(--font-title); font-weight: 700; text-transform: uppercase; letter-spacing: .1em; font-size: 13px;
-  padding: 16px 8px; border: 2px solid var(--ink); border-right: none; border-radius: 10px 0 0 10px;
+  padding: 16px 8px; border: 2px solid var(--ink); border-radius: 10px;
   background: var(--paper-dark); color: var(--ink); text-decoration: none;
   transition: background .2s ease, transform .2s ease;
 }
 a.ps-link:hover { background: var(--paper-light); transform: translateX(-3px); }
 a.ps-link:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
-.ps-link[aria-current="page"] { background: var(--paper-light); box-shadow: -4px 4px 0 var(--ink); }
+.ps-link[aria-current="page"] { background: var(--paper-light); box-shadow: 3px 3px 0 var(--ink); }   /* same offset shadow as the cards */
 .ps-link.is-unavailable { opacity: .45; border-style: dashed; cursor: default; }
 
 /* Phone-only parts of the menu: hidden on larger screens */
@@ -812,7 +812,7 @@ a.ps-link:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
 }
 /* A page without a section menu keeps its page tabs on phones (nothing else would lead back) */
 @media (max-width: 860px) {
-  body:not(:has(.side-nav)) .page-switch { display: block; }
+  body:not(:has(.side-nav)) .page-switch { display: block; right: 8px; }
   body:not(:has(.side-nav)) .ps-link { font-size: 11px; padding: 11px 5px; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -891,7 +891,7 @@ html:has(main.lab) body { background: #1F3D3F; }
 
 @media (max-width: 860px) {
   .lab, .team { padding: 3.5rem 1.1rem 6rem; }        /* room for the phone menu pill */
-  .team { padding-right: 2.6rem; }                    /* room for the page tabs, which stay on the right edge of this page */
+  .team { padding-right: 3.3rem; }                    /* room for the page tabs, which stay on the right of this page */
   .lab-card { padding: 1.2rem 1.1rem 1rem; box-shadow: 5px 5px 0 var(--desk-shadow); }
   .lab-figures b { font-size: 22px; }
   .lab-fig img { width: 640px; max-width: none; }
