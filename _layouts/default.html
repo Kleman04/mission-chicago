@@ -19,6 +19,7 @@
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
 </head>
 <body>
+  {% include side-nav.html %}
   {{ content }}
   <script src="{{ '/assets/js/intro.js' | relative_url }}"></script>
   <script src="{{ '/assets/js/traffic.js' | relative_url }}"></script>

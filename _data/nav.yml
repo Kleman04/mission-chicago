@@ -1,0 +1,42 @@
+# MENUS OF THE SITE — edit labels and links here
+# _includes/side-nav.html builds both menus from this file.
+
+# Vertical menu - RIGHT: switch btwn mission and methods
+pages:
+  - label: The mission
+    url: /
+  - label: The lab
+    url: /methods/
+
+# Vertical menu - LEFT: sections of one page
+story:
+  - marker: "01"
+    label: Your targets
+    anchor: targets
+  - marker: "02"
+    label: Agent briefing
+    anchor: briefing
+  - marker: A
+    label: Mission A — The Commuter
+    anchor: mission-a
+    sub:
+      - label: Analyst's notes
+        anchor: mission-a-notes
+  - marker: B
+    label: Mission B — The Duo
+    anchor: mission-b
+    sub:
+      - label: Analyst's notes
+        anchor: mission-b-notes
+  - marker: C
+    label: Mission C — The Fan
+    anchor: mission-c
+    sub:
+      - label: Analyst's notes
+        anchor: mission-c-notes
+  - marker: D
+    label: Debrief
+    anchor: debrief
+  - marker: "▶"
+    label: Play
+    anchor: game

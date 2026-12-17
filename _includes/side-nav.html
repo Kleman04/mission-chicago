@@ -1,0 +1,45 @@
+<!--
+  SITE MENUS, built from _data/nav.yml (edit the labels and links there).
+  - .side-nav (left): the sections of this page, chosen by `nav:` in the page's front matter.
+  - .page-switch (right): the pages of the site; the current one is marked, missing ones are greyed out.
+  Behaviour (current section, greyed-out sections, phone menu): assets/js/side-nav.js. Look: main.css, "Menus".
+-->
+{%- assign sections = site.data.nav[page.nav] -%}
+{%- if sections %}
+<nav class="side-nav" aria-label="Sections of this page">
+  <ol class="sn-list">
+    {%- for s in sections %}
+    <li class="sn-item">
+      <a class="sn-link" href="#{{ s.anchor }}" data-anchor="{{ s.anchor }}">
+        <span class="sn-marker" aria-hidden="true">{{ s.marker }}</span>
+        <span class="sn-label">{{ s.label }}</span>
+      </a>
+      {%- if s.sub %}
+      <ol class="sn-sub">
+        {%- for sub in s.sub %}
+        <li><a class="sn-link sn-sublink" href="#{{ sub.anchor }}" data-anchor="{{ sub.anchor }}"><span class="sn-label">{{ sub.label }}</span></a></li>
+        {%- endfor %}
+      </ol>
+      {%- endif %}
+    </li>
+    {%- endfor %}
+  </ol>
+</nav>
+{%- endif %}
+
+<nav class="page-switch" aria-label="Pages of the site">
+  <ul class="ps-list">
+    {%- for p in site.data.nav.pages %}
+    {%- assign target = site.pages | where: "url", p.url | first %}
+    <li>
+      {%- if p.url == page.url %}
+      <a class="ps-link" href="{{ p.url | relative_url }}" aria-current="page">{{ p.label }}</a>
+      {%- elsif target %}
+      <a class="ps-link" href="{{ p.url | relative_url }}">{{ p.label }}</a>
+      {%- else %}
+      <span class="ps-link is-unavailable" aria-disabled="true" title="Coming soon">{{ p.label }}</span>
+      {%- endif %}
+    </li>
+    {%- endfor %}
+  </ul>
+</nav>
