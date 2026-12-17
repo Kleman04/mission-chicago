@@ -626,6 +626,17 @@ a { color: var(--teal); }
 .step { flex-direction: column; justify-content: center; align-items: flex-start; }
 .step-kicker { font-family: var(--font-stamp); text-transform: uppercase; letter-spacing: .1em; color: var(--red); font-size: 15px !important; margin-bottom: .3rem !important; }
 
+/* A photo inside a text block (Mission B): a polaroid pinned to the file */
+.step-photo { margin: .3rem 0 1.1rem; transition: opacity .3s ease; }
+.step:not(.is-active) .step-photo { opacity: .35; }
+.polaroid { display: inline-block; background: var(--paper-light); border: 2px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); padding: .6rem .6rem .45rem; transform: rotate(-3deg); }
+.polaroid img { display: block; width: 190px; height: auto; background: var(--paper-dark); border: 1px solid var(--ink); }
+.polaroid figcaption { font-family: var(--font-type); font-size: 14px; text-align: center; margin-top: .45rem; }
+.step-photo-note { font-family: var(--font-type); font-size: 12px; color: var(--ink-soft); margin-top: .7rem; }
+@media (max-width: 860px) {
+  .polaroid img { width: 130px; }
+}
+
 @keyframes stamp-in { from { transform: rotate(-7deg) scale(2.2); opacity: 0; } }
 
 /* Phones: the funnel stays at the top of the screen, the text scrolls under it in cards */

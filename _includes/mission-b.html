@@ -6,7 +6,7 @@
   must match that file; the numbers to use are written in a comment above each block.
   Steps 6 and 7 are for a TYPICAL AFTERNOON (median over the 26 afternoons with at least one pair):
   we never pick a date.
-  >>> Every place marked XXX is text still to write (search the file for XXX). <<<
+  Text: first draft (step 14), to review.
 -->
 <section class="mission" id="mission-b" data-src="{{ '/assets/data/target_b.json' | relative_url }}">
   <div class="section-head">
@@ -24,7 +24,6 @@
           <span class="funnel-stamp" aria-live="polite"></span>
         </div>
         <ol class="funnel-live"></ol>
-        <!-- The afternoons grid (data-extra="per-afternoon"): one square per summer weekend afternoon -->
         <div class="mornings">
           <p class="mornings-title"></p>
           <div class="mornings-grid" aria-hidden="true"></div>
@@ -37,89 +36,98 @@
     <!-- The story, one block per clue -->
     <div class="scrolly-steps">
 
-      <!-- Step 0 · 2025 file: 5,399,975 trips -->
+      <!-- 2025 -->
       <div class="step" data-view="2025" data-step="0">
         <div class="step-body">
           <p class="step-kicker">Chicago, summer 2025</p>
-          <p>XXX Headquarters hands you the 2025 file: <strong>5,399,975 trips</strong>. XXX The duo is somewhere in there. What do we know? (habits from their target card)</p>
+          <p>Headquarters hands you a new file: every Divvy trip of 2025, <strong>5,399,975 trips</strong>. This time you are looking for two people. They visited Chicago, rode Divvy bikes together, and went home.</p>
+          <p>Their file tells you their habits, never their names. Time to see how far habits can take you.</p>
         </div>
       </div>
 
-      <!-- Step 1 · Summer, June to August: 2,163,728 trips -->
+      <!-- Step 1: Summer -->
       <div class="step" data-view="2025" data-step="1">
         <div class="step-body">
-          <p>XXX They visited in summer: June to August. <strong>2,163,728 trips</strong> left.</p>
+          <p>They came in summer. Keeping the trips from June to August leaves <strong>2,163,728 trips</strong>. Four in ten of the year's rides happen in these three months: the crowd is still enormous.</p>
         </div>
       </div>
 
-      <!-- Step 2 · Weekend afternoon (Sat–Sun, 12–6 pm): 315,855 trips -->
+      <!-- Step 2: Weekend afternoon -->
       <div class="step" data-view="2025" data-step="2">
         <div class="step-body">
-          <p>XXX Weekend afternoons only (Saturday or Sunday, 12–6 pm). <strong>315,855 trips</strong>.</p>
+          <p>Like most visitors, they rode on weekend afternoons: Saturday or Sunday, between noon and 6 pm. <strong>315,855 trips</strong> remain.</p>
         </div>
       </div>
 
-      <!-- Step 3 · Casual riders: 174,507 trips -->
+      <!-- Step 3: Casual riders -->
       <div class="step" data-view="2025" data-step="3">
         <div class="step-body">
-          <p>XXX Day passes, so casual riders. <strong>174,507 trips</strong>. XXX (on summer weekends, more than half of the riders are casual, so this clue barely helps)</p>
+          <p>They bought day passes, so they ride as casual riders, not members. <strong>174,507 trips</strong>.</p>
+          <p>On summer weekend afternoons, more than half of all riders are casual. A clue that the whole crowd shares barely helps.</p>
         </div>
       </div>
 
-      <!-- Step 4 · Starts at Navy Pier: 7,192 trips.
-           Station chosen by a rule fixed before any result: the lakefront station with the most casual round trips
-           on summer weekend afternoons. It was called "Streeter Dr & Grand Ave" until 24 July 2025. -->
+      <!-- Step 4: Starts at Navy Pier -->
       <div class="step" data-view="2025" data-step="4">
         <div class="step-body">
-          <p>XXX They love the lakefront: they start from <strong>Navy Pier</strong>, the busiest station in Chicago. <strong>7,192 trips</strong>.</p>
+          <p>Their file says they love the lakefront. Of all the stations along the lake, the one where casual riders make the most round trips on summer weekends is <strong>Navy Pier</strong>, the busiest station in Chicago. That is where you look.</p>
+          <p><strong>7,192 trips</strong> left from it. For the first time, the counter drops below ten thousand.</p>
         </div>
       </div>
 
-      <!-- Step 5 · Round trip: 1,193 trips. Five clues, still hidden -->
+      <!-- Step 5: Round trip -->
       <div class="step" data-view="2025" data-step="5">
         <div class="step-body">
-          <p>XXX They always come back where they started: round trips only. <strong>1,193 trips</strong>. XXX Every habit on the card is used, and they are still lost in the crowd.</p>
+          <p>They always bring the bikes back where they started. Keeping only round trips leaves <strong>1,193 trips</strong>.</p>
+          <p>Every habit in their file has been used, and the duo is still lost in a crowd of more than a thousand rides.</p>
         </div>
       </div>
 
-      <!-- Step 6 · NEW CLUE: a photo they posted gives the date of one ride.
-           Typical afternoon: 40 round trips left (40.5, the median over 26 afternoons); never fewer than 15.
-           The date alone never locates them. -->
+      <!-- Step 6, NEW CLUE: photo with date -->
       <div class="step" data-view="2025" data-step="6">
         <div class="step-body">
-          <p>XXX Then a break: one of them posted a photo online, Navy Pier, a summer Saturday. Now you know the date of one ride.</p>
-          <!-- XXX PHOTO (step 14): an illustration of the duo in a polaroid frame, date redacted. Never a real photo. -->
-          <p>XXX On a typical afternoon, <strong>40 round trips</strong> still leave Navy Pier, and never fewer than 15. A date alone does not find them.</p>
+          <p>Then a break. One of them posted a photo online: the two of them at Navy Pier, bikes in hand, on a summer afternoon. Now you know the date of one of their rides.</p>
+          <figure class="step-photo">
+            <div class="polaroid">
+              <img src="{{ '/assets/img/targets/target-b.svg' | relative_url }}" alt="Illustration of target B, the two friends, as in the photo they posted.">
+              <figcaption>Navy Pier ☀ <span class="redacted">Sat 00/00</span></figcaption>
+            </div>
+            <figcaption class="step-photo-note">Illustration. Target B is fictional; the date stays hidden.</figcaption>
+          </figure>
+          <p>It helps less than you would think. On a typical afternoon, <strong>40 round trips</strong> still start and end at Navy Pier, and never fewer than 15. A date alone does not find them.</p>
         </div>
       </div>
 
-      <!-- Step 7 · Leave and return within 60 s: < 10 pairs on a typical afternoon → LOCATED -->
+      <!-- Step 7: Leave and return within 60 s: < 10 pairs on a typical afternoon → LOCATED -->
       <div class="step" data-view="2025" data-step="7" data-stamp="located">
         <div class="step-body">
-          <p>XXX Their weakness from the file: they never ride apart. They leave and come back within a minute of each other. On a typical afternoon, <strong>fewer than 10 pairs</strong> match. <strong>Target located.</strong></p>
+          <p>So you use the weakness in their file: they never ride apart. Two friends leave the dock together and bring their bikes back together. You keep only the trips that have a twin: same station, leaving and returning within 60 seconds of each other.</p>
+          <p>On a typical afternoon, <strong>fewer than 10 pairs</strong> are left: a handful of duos, few enough to check one by one. <strong>Target located.</strong></p>
         </div>
       </div>
 
-      <!-- Step 7 + grid · 158 pairs over 26 of 27 afternoons; on 22, fewer than 10 pairs -->
+      <!-- Step 7 + grid: 158 pairs over 26 of 27 afternoons -->
       <div class="step" data-view="2025" data-step="7" data-stamp="located" data-extra="per-afternoon">
         <div class="step-body">
-          <p>XXX Whatever date the photo shows: on <strong>22 of the 26 afternoons</strong> with pairs, fewer than 10 pairs are left. XXX (the 4 teal afternoons are the busiest ones)</p>
+          <p>Was the photo just taken on a lucky day? Each square is one weekend afternoon of the summer.</p>
+          <p>On <strong>22 of the 26 afternoons</strong> with pairs, fewer than 10 pairs match. Whatever date the photo shows, the duo would most likely be found. Only on the 4 busiest afternoons could they have stayed hidden.</p>
         </div>
       </div>
 
-      <!-- Step 7 · Real duos or coincidences? Over the summer: 158 pairs observed,
-           18 expected by chance (± 4.4; at most 26 in 33 simulated summers, departures moved at random within 30 min) -->
+      <!-- Step 7: Real duos or coincidences -->
       <div class="step" data-view="2025" data-step="7" data-stamp="located">
         <div class="step-body">
-          <p>XXX Were these pairs just strangers leaving at the same moment? Over the summer, Navy Pier has <strong>158 pairs</strong>; chance alone gives about <strong>18</strong>. XXX Nine in ten are real groups: the duo was hiding among other duos.</p>
+          <p>One doubt remains. At a station this busy, two strangers can leave at the same moment by pure chance. So Headquarters replays the summer with every departure moved at random within its half hour: chance alone makes about <strong>18 pairs</strong>.</p>
+          <p>The real summer has <strong>158</strong>. Nine pairs in ten are more than coincidence: people riding together. The duo was hiding among other duos.</p>
         </div>
       </div>
 
-      <!-- End of file B: transition to Mission C (the Fan, who will NOT be found) -->
+      <!-- End of file B: transition to Mission C -->
       <div class="step" data-view="2025" data-step="7" data-stamp="located">
         <div class="step-body">
           <p class="step-kicker">End of file B</p>
-          <p>XXX Riding together exposed them. XXX Transition to the next target, who hides in a much bigger crowd.</p>
+          <p>The duo did nothing unusual. They rode together and shared one photo. In a crowd of strangers, riding together is what made them stand out.</p>
+          <p>Your last target is counting on the opposite: disappearing into a crowd far bigger than this one.</p>
         </div>
       </div>
 
