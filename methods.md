@@ -36,14 +36,15 @@ permalink: /methods/
   <section class="lab-card" id="riding-together">
     <p class="lab-num">02</p>
     <h2>Riding together (RQ1)</h2>
-    <p>XXX The pair rule (same stations and day, departure and arrival at most 60 s apart); groups as chains of pairs.</p>
+    <p>Two trips form a <em>candidate pair</em> when they start and end at the same stations on the same day, and both their departures and their arrivals are at most 60 seconds apart. If A pairs with B and B with C, all three form one group. Such pairs probably left and arrived together, but a pair is a candidate, not proof of a friendship.</p>
     <ul class="lab-figures">
-      <li><b>XXX</b>of trips in a pair, 2015</li>
-      <li><b>XXX</b>of trips in a pair, 2025</li>
-      <li><b>XXX</b>of groups are pairs (2025)</li>
+      <li><b>21.3&nbsp;%</b>of station-to-station trips had a partner in 2015</li>
+      <li><b>11.7&nbsp;%</b>in 2025</li>
+      <li><b>89.7&nbsp;%</b>of groups are just two trips (2025; the largest has 15)</li>
     </ul>
-    <p class="lab-check"><strong>XXX</strong> Against chance: shifted days and same-day random times; the synthetic test and the burst caveat; sensitivity to the tolerance and window.</p>
-    <a class="lab-link" href="XXX">→ Notebook §3</a>
+    <p class="lab-check"><strong>Against chance.</strong> At a busy station, two strangers can leave together by coincidence. We compare with two baselines: the same routes and hours one to four weeks earlier or later, and the same day with every departure moved at random within its half hour (33 draws). On 2 August 2025, 3,374 pairs were observed against 208 expected by chance. On synthetic data, the method finds every planted group and no excess among independent riders, but a short burst of independent departures, such as a tour or a boat unloading, can look like groups.</p>
+    <p>The size of the excess depends on our assumptions: on eight days of 2025, widening the tolerance from 30 to 120 seconds raises it from about 5,000 to 8,800 pairs. Comparisons across years are also limited by changes in the network, the stations recorded and the precision of the timestamps. This is why we report shares of candidate pairs, never a "share of friends".</p>
+    <a class="lab-link" href="https://github.com/epfl-ada/ada2026-ada-2026-project-group-72/blob/main/results.ipynb">→ Notebook §3: riding together (RQ1)</a>
   </section>
 
   <!-- 03 · When and where (RQ2) -->
