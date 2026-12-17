@@ -67,14 +67,16 @@ permalink: /methods/
   <section class="lab-card" id="traces">
     <p class="lab-num">04</p>
     <h2>Leaving traces (RQ3)</h2>
-    <p>XXX Uniqueness (k-anonymity) for growing observer knowledge; routines and traceable trips.</p>
+    <p><strong>Single trips.</strong> For what an observer might know about a trip (its station, its date, its hour…), we count how many published trips match. A trip that no other trip matches is <em>unique</em>: whoever knows those few facts finds it, and learns where it went and how long it took (the idea of k-anonymity).</p>
     <ul class="lab-figures">
-      <li><b>XXX</b>unique with station, date and hour</li>
-      <li><b>XXX</b>unique with gender and birth year (2019 members)</li>
-      <li><b>XXX</b>traceable trips, October 2019 vs 2025</li>
+      <li><b>≈&nbsp;20&nbsp;%</b>of trips are unique given their station, date and hour</li>
+      <li><b>88&nbsp;%</b>of 2019 member trips were unique once gender and year of birth were added</li>
+      <li><b>15.5&nbsp;%</b>of trips were traceable in October 2019 (7.2&nbsp;% in 2025)</li>
     </ul>
-    <p class="lab-check"><strong>XXX</strong> Against chance: departure times shuffled within each day; sensitivity to window, threshold and seed.</p>
-    <a class="lab-link" href="XXX">→ Notebook §5</a>
+    <p><strong>Habits.</strong> People are found through their habits more than through a single trip. A trip belongs to a <em>routine</em> when the same route is ridden within ±10 minutes of the same time on at least 5 days of a month. It is <em>traceable</em> when it is the only such trip that day: whoever knows the habit can follow it day after day. We measure this every October from 2013 to 2025.</p>
+    <p class="lab-check"><strong>Against chance.</strong> Shuffling departure times among the trips of each day keeps the routes, the dates and the city's daily rhythm, but breaks habits. In October 2019, 15.5&nbsp;% of trips were traceable against 4.3&nbsp;% by chance; in 2025, 7.2&nbsp;% against 2.5&nbsp;%. The conclusions hold for windows of ±5 to ±15 minutes, thresholds of 3 to 8 days and three random seeds. Shared schedules, such as colleagues starting a shift together, are broken by the shuffle too, so the excess is an upper bound on individual habits.</p>
+    <p>Members, the regular commuters, are the most exposed: 18.5&nbsp;% of their trips were traceable in 2019 and 9&nbsp;% in 2025, against 3–4&nbsp;% for casual riders. Traceable trips became rarer after 2020. Since routines only use stations and times, this is not due to the removal of gender and year of birth, but to a change in how people ride. Removing those two fields closed one leak; the routines are still visible.</p>
+    <a class="lab-link" href="https://github.com/epfl-ada/ada2026-ada-2026-project-group-72/blob/main/results.ipynb">→ Notebook §5: leaving traces (RQ3)</a>
   </section>
 
   <!-- 05 · Building the targets -->
