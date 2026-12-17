@@ -43,6 +43,12 @@ permalink: /methods/
       <li><b>89.7&nbsp;%</b>of groups are just two trips (2025; the largest has 15)</li>
     </ul>
     <p class="lab-check"><strong>Against chance.</strong> At a busy station, two strangers can leave together by coincidence. We compare with two baselines: the same routes and hours one to four weeks earlier or later, and the same day with every departure moved at random within its half hour (33 draws). On 2 August 2025, 3,374 pairs were observed against 208 expected by chance. On synthetic data, the method finds every planted group and no excess among independent riders, but a short burst of independent departures, such as a tour or a boat unloading, can look like groups.</p>
+    <figure class="lab-fig">
+      <div class="lab-fig-scroll">
+        <img src="{{ '/assets/img/lab/lab_chance_schematic.svg' | relative_url }}" alt="Illustration: on one route, the real departures of an afternoon include two pairs of bikes leaving seconds apart; when every departure is moved at random within its half hour, the pairs break up and one pair appears by chance.">
+      </div>
+      <figcaption>How we measure chance (an illustration, not data). The same departures, each moved at random within its half hour: real pairs break up, and a few pairs appear by chance. Only the pairs above that chance level count as real.</figcaption>
+    </figure>
     <p>The size of the excess depends on our assumptions: on eight days of 2025, widening the tolerance from 30 to 120 seconds raises it from about 5,000 to 8,800 pairs. Comparisons across years are also limited by changes in the network, the stations recorded and the precision of the timestamps. This is why we report shares of candidate pairs, never a "share of friends".</p>
     <a class="lab-link" href="https://github.com/epfl-ada/ada2026-ada-2026-project-group-72/blob/main/results.ipynb">→ Notebook §3: riding together (RQ1)</a>
   </section>
@@ -75,6 +81,12 @@ permalink: /methods/
     </ul>
     <p><strong>Habits.</strong> People are found through their habits more than through a single trip. A trip belongs to a <em>routine</em> when the same route is ridden within ±10 minutes of the same time on at least 5 days of a month. It is <em>traceable</em> when it is the only such trip that day: whoever knows the habit can follow it day after day. We measure this every October from 2013 to 2025.</p>
     <p class="lab-check"><strong>Against chance.</strong> Shuffling departure times among the trips of each day keeps the routes, the dates and the city's daily rhythm, but breaks habits. In October 2019, 15.5&nbsp;% of trips were traceable against 4.3&nbsp;% by chance; in 2025, 7.2&nbsp;% against 2.5&nbsp;%. The conclusions hold for windows of ±5 to ±15 minutes, thresholds of 3 to 8 days and three random seeds. Shared schedules, such as colleagues starting a shift together, are broken by the shuffle too, so the excess is an upper bound on individual habits.</p>
+    <figure class="lab-fig">
+      <div class="lab-fig-scroll">
+        <img src="{{ '/assets/img/lab/lab_rq3_sensitivity.svg' | relative_url }}" alt="Dot chart: for 9 settings of the routine definition (windows of 5, 10 and 15 minutes, 3, 5 and 8 days), in October 2019 and October 2025, the observed share of traceable trips is always above the share expected by chance.">
+      </div>
+      <figcaption>Traceable trips for every setting we tried, in October 2019 and 2025: windows of ±5 to ±15 minutes, routines of 3 to 8 days. The observed share (teal) is above chance (grey) in all 18 cases; the levels change with the settings, the conclusion does not.</figcaption>
+    </figure>
     <p>Members, the regular commuters, are the most exposed: 18.5&nbsp;% of their trips were traceable in 2019 and 9&nbsp;% in 2025, against 3–4&nbsp;% for casual riders. Traceable trips became rarer after 2020. Since routines only use stations and times, this is not due to the removal of gender and year of birth, but to a change in how people ride. Removing those two fields closed one leak; the routines are still visible.</p>
     <a class="lab-link" href="https://github.com/epfl-ada/ada2026-ada-2026-project-group-72/blob/main/results.ipynb">→ Notebook §5: leaving traces (RQ3)</a>
   </section>

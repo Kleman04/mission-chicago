@@ -858,6 +858,11 @@ html:has(main.lab) body { background: #1F3D3F; }
 .lab-check { background: #E7EFEE; border-left: 4px solid var(--teal); padding: .75rem 1rem; margin: 1rem 0; font-family: var(--font-type); font-size: 15px; line-height: 1.5; }
 .lab-check strong { color: var(--teal); }
 .lab-link { display: inline-block; font-family: var(--font-type); font-weight: 700; font-size: 15px; color: var(--teal); margin-top: .2rem; }
+/* a figure inside a lab card (SVG made by the notebook, transparent background) */
+.lab-fig { margin: 1.2rem 0 1.3rem; }
+.lab-fig img { display: block; width: 100%; height: auto; }
+.lab-fig-scroll { overflow-x: auto; }                 /* on phones, the figure keeps a readable width and scrolls sideways */
+.lab-fig figcaption { font-family: var(--font-type); font-size: 13px; line-height: 1.5; color: var(--ink-soft); border-top: 1px dashed var(--grey); margin-top: .5rem; padding-top: .45rem; }
 .lab::after { content: ""; display: block; height: 45vh; }   /* room after the last card: 07 and 08 can reach the top, so the menu highlights them */
 
 /* The team: one ID card per person; flex-wrap + centring keeps the last row in the middle */
@@ -879,6 +884,7 @@ html:has(main.lab) body { background: #1F3D3F; }
   .team { padding-right: 2.6rem; }                    /* room for the page tabs, which stay on the right edge of this page */
   .lab-card { padding: 1.2rem 1.1rem 1rem; box-shadow: 5px 5px 0 var(--desk-shadow); }
   .lab-figures b { font-size: 22px; }
+  .lab-fig img { width: 640px; max-width: none; }
   .agent { flex-basis: calc((100% - 1.4rem) / 2); }
 }
 @media (max-width: 480px) {
