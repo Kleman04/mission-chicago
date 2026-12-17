@@ -828,6 +828,63 @@ a.ps-link:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
 }
 
 /* =========================================================
+   LAB & TEAM PAGES (methods.md, team.md)
+   The lab: "the analyst's desk" 
+   The team: agent ID cards
+   ========================================================= */
+html:has(main.lab) body { background: #1F3D3F; }
+.lab { --desk-shadow: #0E1F20; max-width: 900px; margin: 0 auto; padding: 5rem 1.5rem 5rem; color: var(--paper-light); }
+.lab-kicker, .team-kicker { font-family: var(--font-stamp); text-transform: uppercase; letter-spacing: .12em; font-size: 15px; margin: 0; }
+.lab-kicker { color: var(--mustard); }
+.lab h1, .team h1 { font-size: clamp(44px, 7vw, 72px); margin: .2rem 0 1rem; }
+.lab-lede { font-size: 21px; color: #CFE0DE; margin: 0 0 1rem; max-width: 40em; }
+
+.lab-card {
+  background: var(--paper-light); color: var(--ink); border: 2px solid var(--ink); box-shadow: 8px 8px 0 var(--desk-shadow);
+  padding: 1.6rem 1.8rem 1.3rem; margin-top: 2.6rem;
+  scroll-margin-top: 2rem;                    /* the menu jumps leave a little room above the card */
+}
+.lab-num { font-family: var(--font-type); color: var(--teal); font-size: 14px; letter-spacing: .1em; margin: 0; }
+.lab-card h2 { font-size: clamp(26px, 4vw, 34px); margin: .15rem 0 .9rem; }
+.lab-card p { margin: 0 0 .9rem; }
+.lab-card a { color: var(--teal); }
+
+/* key numbers: a big figure and a short label */
+.lab-figures { display: flex; flex-wrap: wrap; gap: .6rem; list-style: none; margin: 1rem 0; padding: 0; }
+.lab-figures li { background: var(--paper-dark); padding: .5rem .75rem .45rem; font-family: var(--font-type); font-size: 14px; line-height: 1.35; max-width: 15em; }
+.lab-figures b { display: block; font-family: var(--font-title); font-weight: 700; font-size: 26px; line-height: 1.1; color: var(--teal); }
+
+/* the check against chance (or robustness check) */
+.lab-check { background: #E7EFEE; border-left: 4px solid var(--teal); padding: .75rem 1rem; margin: 1rem 0; font-family: var(--font-type); font-size: 15px; line-height: 1.5; }
+.lab-check strong { color: var(--teal); }
+.lab-link { display: inline-block; font-family: var(--font-type); font-weight: 700; font-size: 15px; color: var(--teal); margin-top: .2rem; }
+
+/* The team: one ID card per person; flex-wrap + centring keeps the last row in the middle */
+.team { max-width: 980px; margin: 0 auto; padding: 5rem 1.5rem 5rem; }
+.team-kicker { color: var(--red); }
+.team-lede { font-size: 21px; color: var(--ink-soft); margin: 0 0 2.2rem; max-width: 40em; }
+.team-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.4rem; list-style: none; margin: 0; padding: 0; }
+.agent { flex: 0 1 calc((100% - 2 * 1.4rem) / 3); background: var(--paper-light); border: 2px solid var(--ink); box-shadow: 5px 5px 0 var(--ink); }
+.agent-top { background: var(--mustard); border-bottom: 2px solid var(--ink); font-family: var(--font-title); font-weight: 700; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; padding: .3rem .7rem; }
+.agent-face { height: 92px; display: grid; place-items: center; border-bottom: 2px solid var(--ink); font-family: var(--font-title); font-weight: 700; font-size: 34px; color: var(--teal);
+  background: radial-gradient(rgba(47,111,115,.28) 1.4px, transparent 1.6px) 0 0 / 9px 9px, var(--paper-dark); }
+.agent-name { font-family: var(--font-title); font-weight: 700; font-size: 22px; text-transform: uppercase; margin: .6rem .9rem .1rem; }
+.agent-role { font-family: var(--font-type); font-size: 14px; line-height: 1.45; color: var(--ink-soft); margin: 0 .9rem .9rem; }
+.team-section { margin-top: 3rem; }
+.team-section h2 { font-size: clamp(26px, 4vw, 34px); margin: 0 0 .8rem; }
+
+@media (max-width: 860px) {
+  .lab, .team { padding: 3.5rem 1.1rem 6rem; }        /* room for the phone menu pill */
+  .team { padding-right: 2.6rem; }                    /* room for the page tabs, which stay on the right edge of this page */
+  .lab-card { padding: 1.2rem 1.1rem 1rem; box-shadow: 5px 5px 0 var(--desk-shadow); }
+  .lab-figures b { font-size: 22px; }
+  .agent { flex-basis: calc((100% - 1.4rem) / 2); }
+}
+@media (max-width: 480px) {
+  .agent { flex-basis: 100%; }
+}
+
+/* =========================================================
    CURSOR — a detective's magnifier
    PNG images: every browser handles them smoothly (SVG cursors can flicker).
    "12 12" is the exact point that clicks: the centre of the lens.
