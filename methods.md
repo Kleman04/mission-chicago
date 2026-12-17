@@ -83,14 +83,14 @@ permalink: /methods/
   <section class="lab-card" id="targets-method">
     <p class="lab-num">05</p>
     <h2>Building the targets</h2>
-    <p>XXX Fictional targets, real filters; clues and rules fixed before looking at results; counts below 10 never shown.</p>
+    <p>The three targets are invented, but every clue is a real filter applied to the real trips, and every count on the site is the real count. When a count falls between 1 and 9, we only show "fewer than 10": a story about re-identification must never point at a real person. Each choice that could favour an outcome, such as a station or an office, was made by a rule fixed before looking at the result, and the rule is stated here.</p>
     <ul>
-      <li>XXX Mission A: the clues, the office rule</li>
-      <li>XXX Mission B: the station rule (matched by id), observed vs chance pairs, the date clue</li>
-      <li>XXX Mission C: to fill in once the mission exists</li>
+      <li><strong>A · The Commuter.</strong> In 2019, her station, Tuesday and Thursday mornings, dry weather and her membership leave 2,953 trips; being a woman leaves 302, and her year of birth fewer than 10. In 2025, without gender and year of birth, her routine and her office still leave 89 trips over 64 mornings, a single one on 39 of them. Her office is the most frequent destination of members leaving her station at those times; a first, hand-picked station gave no trip at all, which is why we switched to this rule.</li>
+      <li><strong>B · The Duo.</strong> Their station is the lakefront station where casual riders make the most round trips on summer weekend afternoons: Navy Pier, matched by its station id because it was renamed in July 2025. Their 1,193 round trips contain 158 pairs, against about 18 by chance. With the date of one ride, fewer than 10 pairs remain on 22 of the 26 afternoons with pairs.</li>
+      <li><strong>C · The Fan.</strong> His station is, among those within 450&nbsp;m of Wrigley Field, the one with the most casual trips after games: Sheffield Ave &amp; Waveland Ave. "After the game" means 2&nbsp;h&nbsp;30 to 5&nbsp;h after the first pitch. Knowing the date of one of his games still leaves a median of 18 trips per game day (83 game days), and "never misses a game" links nothing, since trips carry no rider identifier.</li>
     </ul>
-    <p class="lab-check"><strong>XXX</strong> Robustness: Mission B's funnel at five lakefront stations; the date clue reported for a typical afternoon, never a chosen date.</p>
-    <a class="lab-link" href="XXX">→ Notebook, Data story sections</a>
+    <p class="lab-check"><strong>Robustness.</strong> We ran Mission B's funnel at the five lakefront stations ranked by its rule: everywhere, the pairs are real (8 to 14 times the chance level), the duo stays hidden over the whole summer, and one date locates it on most afternoons. The date clues of B and C are reported for a typical day, the median over every possible day, never for a day we picked.</p>
+    <a class="lab-link" href="https://github.com/epfl-ada/ada2026-ada-2026-project-group-72/blob/main/results.ipynb">→ Notebook: the "Data story" sections for targets A, B and C</a>
   </section>
 
   <!-- 06 · Limitations -->
