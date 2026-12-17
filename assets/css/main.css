@@ -663,6 +663,83 @@ a { color: var(--teal); }
   .step-body { background: var(--paper-light); border: 2px solid var(--ink); padding: .9rem 1rem .2rem; }
   .step p { font-size: 17px; }
   .step:not(.is-active) p { opacity: 1; }
+}
+
+/* =========================================================
+   MENUS (_includes/side-nav.html, built from _data/nav.yml)
+   Left: the sections of the page, a paper card like the target cards.
+     Collapsed to its markers; hovering (or tabbing into) it shows the labels.
+   Right: the pages of the site, as folder tabs on the edge of the screen.
+   Classes set by assets/js/side-nav.js: .is-current (section on screen),
+   .is-soon (section not on the page yet), .side-nav.is-hidden (during the intro).
+   ========================================================= */
+.side-nav {
+  position: fixed; left: 10px; top: 50%; transform: translateY(-50%); z-index: 50;
+  background: var(--paper-light); border: 2px solid var(--ink); border-radius: 30px; box-shadow: 5px 5px 0 var(--ink);
+  padding: 8px 4px;
+  transition: opacity .3s ease, transform .3s ease;
+}
+.side-nav.is-hidden { opacity: 0; pointer-events: none; transform: translate(-12px, -50%); }
+.sn-list, .sn-sub { list-style: none; margin: 0; padding: 0; }
+.sn-list { display: flex; flex-direction: column; gap: 4px; }
+
+.sn-link { display: flex; align-items: center; gap: 10px; border-radius: 20px; padding: 2px 3px; color: var(--ink); text-decoration: none; white-space: nowrap; }
+.sn-marker {
+  flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
+  border: 1.5px solid var(--ink); font-family: var(--font-title); font-weight: 500; font-size: 13px; line-height: 1;
+  transition: background .2s ease, color .2s ease, border-color .2s ease;
+}
+/* labels: hidden while collapsed, slide in when the bar is open */
+.sn-label {
+  font-family: var(--font-type); font-size: 13px; line-height: 1.2;
+  max-width: 0; opacity: 0; overflow: hidden; padding-right: 0;
+  transition: max-width .25s ease, opacity .2s ease, padding .25s ease;
+}
+.side-nav:hover .sn-label, .side-nav:focus-within .sn-label { max-width: 260px; opacity: 1; padding-right: 10px; }
+.sn-link:hover .sn-marker { background: var(--paper-dark); }
+.sn-link:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+
+/* current section: red disc, like the stamps and "found" rows */
+.sn-item.is-current > .sn-link .sn-marker { background: var(--red); border-color: var(--red); color: var(--paper-light); }
+.sn-item.is-current > .sn-link .sn-label { font-weight: 700; }
+
+/* "Analyst's notes": under the current mission, only while the bar is open */
+.sn-sub { display: none; }
+.side-nav:is(:hover, :focus-within) .sn-item.is-current .sn-sub { display: block; }
+.sn-sublink { padding-left: 41px; min-height: 22px; }
+.sn-sublink .sn-label { font-size: 12px; }
+.sn-sublink .sn-label::before { content: "› "; }
+.sn-sublink.is-current .sn-label { color: var(--red); font-weight: 700; }
+
+/* not on the page yet: greyed, dashed, not clickable */
+.sn-item.is-soon > .sn-link, .sn-sublink.is-soon { opacity: .4; pointer-events: none; cursor: default; }
+.sn-item.is-soon > .sn-link .sn-marker { border-style: dashed; }
+.sn-item.is-soon > .sn-link .sn-label::after, .sn-sublink.is-soon .sn-label::after { content: " · coming soon"; font-style: italic; }
+
+/* Right: the pages, as folder tabs on the edge of the screen */
+.page-switch { position: fixed; right: 0; top: 50%; transform: translateY(-50%); z-index: 50; }
+.ps-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.ps-link {
+  display: block; writing-mode: vertical-rl;
+  font-family: var(--font-title); font-weight: 700; text-transform: uppercase; letter-spacing: .1em; font-size: 13px;
+  padding: 16px 8px; border: 2px solid var(--ink); border-right: none; border-radius: 10px 0 0 10px;
+  background: var(--paper-dark); color: var(--ink); text-decoration: none;
+  transition: background .2s ease, transform .2s ease;
+}
+a.ps-link:hover { background: var(--paper-light); transform: translateX(-3px); }
+a.ps-link:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+.ps-link[aria-current="page"] { background: var(--paper-light); box-shadow: -4px 4px 0 var(--ink); }
+.ps-link.is-unavailable { opacity: .45; border-style: dashed; cursor: default; }
+
+/* Phones: the left bar comes back as a menu button in step 4 (it would cover the funnel); smaller tabs */
+@media (max-width: 860px) {
+  .side-nav { display: none; }
+  .ps-link { font-size: 11px; padding: 11px 5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .side-nav, .sn-label, .sn-marker, .ps-link { transition: none; }
+}
+
 /* =========================================================
    CURSOR — a detective's magnifier
    PNG images: every browser handles them smoothly (SVG cursors can flicker).
