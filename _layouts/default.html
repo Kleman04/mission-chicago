@@ -19,6 +19,7 @@
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
 </head>
 <body>
+  {% include side-nav.html %}
   {{ content }}
   <script src="{{ '/assets/js/intro.js' | relative_url }}"></script>
   <script src="{{ '/assets/js/traffic.js' | relative_url }}"></script>
@@ -26,6 +27,7 @@
           integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="{{ '/assets/js/stations-map.js' | relative_url }}"></script>
   <script src="{{ '/assets/js/mission.js' | relative_url }}"></script>
+  <script src="{{ '/assets/js/side-nav.js' | relative_url }}"></script>
   <script src="{{ '/assets/js/mission-charts.js' | relative_url }}"></script>
 </body>
 </html>
