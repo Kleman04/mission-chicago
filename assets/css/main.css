@@ -663,6 +663,7 @@ a { color: var(--teal); }
   .step-body { background: var(--paper-light); border: 2px solid var(--ink); padding: .9rem 1rem .2rem; }
   .step p { font-size: 17px; }
   .step:not(.is-active) p { opacity: 1; }
+}
 /* =========================================================
    CURSOR — a detective's magnifier
    PNG images: every browser handles them smoothly (SVG cursors can flicker).
