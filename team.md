@@ -42,7 +42,7 @@ permalink: /team/
       <div class="agent-top">Agent 05</div>
       <div class="agent-face" aria-hidden="true">C</div>
       <p class="agent-name">Clément</p>
-      <p class="agent-role">The data story and the website: the spy concept, the design, the intro and the missions.</p>
+      <p class="agent-role">The data story and the website: the spy concept, the visual identity, the intro letter, the briefing, Mission A and its scrolling, and the charts of Missions A and B drawn on the site.</p>
     </li>
   </ul>
 
