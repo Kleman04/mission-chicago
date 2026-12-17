@@ -30,7 +30,7 @@
 </button>
 <div class="sn-backdrop" hidden></div>
 
-<nav class="side-nav" id="side-nav" aria-label="Sections of this page">
+<nav class="side-nav" id="side-nav" aria-label="Sections of this page"{% if page.nav_line %} data-line="{{ page.nav_line }}"{% endif %}>
   <span class="sn-grab" aria-hidden="true"></span>
   <ol class="sn-list">
     {%- for s in sections %}

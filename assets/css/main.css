@@ -858,6 +858,7 @@ html:has(main.lab) body { background: #1F3D3F; }
 .lab-check { background: #E7EFEE; border-left: 4px solid var(--teal); padding: .75rem 1rem; margin: 1rem 0; font-family: var(--font-type); font-size: 15px; line-height: 1.5; }
 .lab-check strong { color: var(--teal); }
 .lab-link { display: inline-block; font-family: var(--font-type); font-weight: 700; font-size: 15px; color: var(--teal); margin-top: .2rem; }
+.lab::after { content: ""; display: block; height: 45vh; }   /* room after the last card: 07 and 08 can reach the top, so the menu highlights them */
 
 /* The team: one ID card per person; flex-wrap + centring keeps the last row in the middle */
 .team { max-width: 980px; margin: 0 auto; padding: 5rem 1.5rem 5rem; }
