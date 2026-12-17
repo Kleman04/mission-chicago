@@ -827,6 +827,24 @@ a.ps-link:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
   .side-nav, .sn-label, .sn-marker, .ps-link, .sn-toggle { transition: none; }
 }
 
+/* Mission B charts: group sizes, dumbbells, map */
+.mc-size > span { background: var(--teal); }
+.mc-size.is-duo > span { background: #123B3E; }
+.mc-bar em { font-family: var(--font-type); font-style: normal; font-size: 12px; color: var(--ink-soft); }
+.mchart-legend i.mc-key-dot { width: 11px; height: 11px; border-radius: 50%; border: 2px solid; box-sizing: border-box; }
+.mc-legend-scale { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .8rem; font-family: var(--font-type); font-size: 12px; margin-bottom: .45rem; }
+.mc-scale-title { flex-basis: 100%; font-weight: 700; }
+.mc-legend-scale span { display: inline-flex; align-items: center; gap: .35em; }
+.mc-legend-scale i { display: inline-block; width: 13px; height: 13px; border-radius: 50%; border: 1px solid var(--ink); }
+.mc-map { height: 340px; border: 1.5px solid var(--ink); background: var(--paper-dark); }
+.mc-map .leaflet-tile-pane { filter: grayscale(1) sepia(.6) contrast(.9) brightness(1.05); }
+.mc-map .leaflet-control-attribution { font-family: var(--font-type); font-size: 10px; background: rgba(251, 246, 236, .85); }
+.mc-map .leaflet-tooltip { font-family: var(--font-type); font-size: 12px; border: 2px solid var(--ink); border-radius: 0; box-shadow: 3px 3px 0 var(--ink); }
+.mc-map .leaflet-tooltip.mc-map-label { font-weight: 700; padding: 1px 5px; box-shadow: none; border-width: 1.5px; }
+.mc-map .leaflet-bar a { color: var(--ink); }
+@media (max-width: 860px) { .mc-map { height: 300px; } }
+.mc-row.mc-stack { grid-template-columns: minmax(0, 1fr); row-gap: 1px; }
+
 /* =========================================================
    CURSOR — a detective's magnifier
    PNG images: every browser handles them smoothly (SVG cursors can flicker).
