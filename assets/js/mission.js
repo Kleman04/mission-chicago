@@ -11,7 +11,7 @@
 (function () {
   const fmt = (n) => Number(n).toLocaleString('en-US');
   const isBelow10 = (c) => typeof c === 'string';          // "<10" is written as text in the JSON
-  const SCOPE = { afternoon: 'Typical afternoon' };           // tag shown before the clue of a scoped step
+  const SCOPE = { afternoon: 'Typical afternoon', 'game day': 'Typical game day' };           // tag shown before the clue of a scoped step
 
   document.querySelectorAll('.mission[data-src]').forEach((section) => {
     const list     = section.querySelector('.funnel-live');
@@ -51,15 +51,18 @@
       // Optional extra: the grid of mornings (A) or afternoons (B), already drawn, only shown here
       const extra = step.dataset.extra || '';
       mornings.classList.toggle('is-visible',
-        (extra === 'per-morning' && !!view.per_morning) || (extra === 'per-afternoon' && !!view.per_afternoon));
+        (extra === 'per-morning' && !!view.per_morning)
+        || (extra === 'per-afternoon' && !!view.per_afternoon)
+        || (extra === 'per-game' && !!view.per_game));
     }
 
     // Draw the mornings grid once, invisible, so the card keeps the same height when it appears
     function prepareMornings() {
-      const view = Object.values(data.views).find((v) => v.per_morning || v.per_afternoon);
+      const view = Object.values(data.views).find((v) => v.per_morning || v.per_afternoon || v.per_game);
       if (!view) return;
       if (view.per_morning) drawMornings(view.per_morning);
-      else drawAfternoons(view.per_afternoon);
+      else if (view.per_afternoon) drawAfternoons(view.per_afternoon);
+      else drawGames(view.per_game);
     }
 
     function draw(year, rows, last) {
@@ -111,6 +114,14 @@
         `${fmt(m.trips)} trips over ${fmt(m.mornings)} mornings: on <strong>${fmt(m.single_trip_mornings)}</strong>, only one trip matches.`;
       mornings.querySelector('.mornings-grid').innerHTML = Array.from({ length: m.mornings }, (_, i) =>
         `<span class="${i < m.single_trip_mornings ? 'mk-one' : 'mk-many'}"></span>`).join('');
+    }
+    // One square per game day: red when fewer than 10 trips match, teal when 10 or more
+    function drawGames(g) {
+      if ([g.game_days, g.game_days_below_10].some((c) => typeof c !== 'number')) return;
+      mornings.querySelector('.mornings-title').innerHTML =
+        `${fmt(g.game_days)} Cubs game days: on <strong>${fmt(g.game_days_below_10)}</strong>, fewer than 10 trips match.`;
+      mornings.querySelector('.mornings-grid').innerHTML = Array.from({ length: g.game_days }, (_, i) =>
+        `<span class="${i < g.game_days_below_10 ? 'mk-one' : 'mk-many'}"></span>`).join('');
     }
 
     // One square per weekend afternoon: red when fewer than 10 pairs match, teal when 10 or more,
