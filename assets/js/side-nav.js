@@ -13,7 +13,9 @@
   const nav = document.querySelector('.side-nav');
   if (!nav) return;
 
-  const LINE = 0.4;           // a section is "current" once its top passes 40 % of the screen height
+  // a section is "current" once its top passes this share of the screen height:
+  // 40 % by default; a page can set another value with `nav_line:` in its front matter (the lab: 20 %)
+  const LINE = parseFloat(nav.dataset.line) || 0.4;
   const intro = document.getElementById('intro');
   const toggle = document.querySelector('.sn-toggle');
   const backdrop = document.querySelector('.sn-backdrop');
