@@ -8,7 +8,8 @@
   we never pick a date.
   Text: first draft (step 14), to review.
 -->
-<section class="mission" id="mission-b" data-src="{{ '/assets/data/target_b.json' | relative_url }}">
+<section class="mission" id="mission-b" data-src="{{ '/assets/data/target_b.json' | relative_url }}"
+         data-charts="{{ '/assets/data/target_b_charts.json' | relative_url }}">
   <div class="section-head">
     <p class="section-kicker">Dossier 04 · Mission B</p>
     <h2>The Duo</h2>
@@ -71,6 +72,11 @@
       <div class="step" data-view="2025" data-step="4">
         <div class="step-body">
           <p>Their file says they love the lakefront. Of all the stations along the lake, the one where casual riders make the most round trips on summer weekends is <strong>Navy Pier</strong>, the busiest station in Chicago. That is where you look.</p>
+          <figure class="mchart" data-chart="stations">
+            <p class="mchart-title">Group rides gather along the lake: at Shedd Aquarium, almost 4 trips in 10 leave in a group; at the median station, under 1 in 10.</p>
+            <div class="mchart-plot"></div>
+            <figcaption class="mchart-note"><span class="mchart-scope">All of Chicago</span> Share of trips that leave and arrive together with another trip (same stations, within 60 s), minus the share found by chance on shifted days (±7 and ±14 days), 2025. Stations with at least 500 trips.</figcaption>
+          </figure>
           <p><strong>7,192 trips</strong> left from it. For the first time, the counter drops below ten thousand.</p>
         </div>
       </div>
@@ -104,6 +110,11 @@
       <div class="step" data-view="2025" data-step="7" data-stamp="located">
         <div class="step-body">
           <p>So you use the weakness in their file: they never ride apart. Two friends leave the dock together and bring their bikes back together. You keep only the trips that have a twin: same station, leaving and returning within 60 seconds of each other.</p>
+          <figure class="mchart" data-chart="group_sizes">
+            <p class="mchart-title">Nine groups in ten are duos.</p>
+            <div class="mchart-plot"></div>
+            <figcaption class="mchart-note"><span class="mchart-scope">All of Chicago</span> Number of groups of trips that leave and arrive together (same stations, within 60 s), by size, 2025. Riders are counted through their trips: no group is identified.</figcaption>
+          </figure>
           <p>On a typical afternoon, <strong>fewer than 10 pairs</strong> are left: a handful of duos, few enough to check one by one. <strong>Target located.</strong></p>
         </div>
       </div>
@@ -121,6 +132,11 @@
         <div class="step-body">
           <p>One doubt remains. At a station this busy, two strangers can leave at the same moment by pure chance. So Headquarters replays the summer with every departure moved at random within its half hour: chance alone makes about <strong>18 pairs</strong>.</p>
           <p>The real summer has <strong>158</strong>. Nine pairs in ten are more than coincidence: people riding together. The duo was hiding among other duos.</p>
+          <figure class="mchart" data-chart="effects">
+            <p class="mchart-title">Casual riders and public holidays ride together far beyond chance; baseball games change nothing.</p>
+            <div class="mchart-plot"></div>
+            <figcaption class="mchart-note"><span class="mchart-scope">All of Chicago</span> Odds ratio of a trip being part of a group (logistic regression, 2020–2026 sample of days), observed and in a simulated city where every departure is moved at random within 30 minutes. Above 1: more group rides. Lines: 95% intervals.</figcaption>
+          </figure>
         </div>
       </div>
 
@@ -129,6 +145,11 @@
         <div class="step-body">
           <p class="step-kicker">End of file B</p>
           <p>The duo did nothing unusual. They rode together and shared one photo. In a crowd of strangers, riding together is what made them stand out.</p>
+          <figure class="mchart" data-chart="pairs_by_year">
+            <p class="mchart-title">Chicago has always ridden together: from 140 pairs per 1,000 trips in 2013 to 70 in 2025, always far above chance.</p>
+            <div class="mchart-plot"></div>
+            <figcaption class="mchart-note"><span class="mchart-scope">All of Chicago</span> Pairs of trips leaving and arriving together (same stations, within 60 s) per 1,000 trips, each year. “By chance”: the same count between trips of days shifted by 7 to 28 days. 2013 and 2026 are partial years.</figcaption>
+          </figure>
           <p>Your last target is counting on the opposite: disappearing into a crowd far bigger than this one.</p>
         </div>
       </div>
