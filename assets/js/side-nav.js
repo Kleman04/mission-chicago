@@ -38,7 +38,6 @@
   });
 
   const sections = links.filter((l) => l.target && !l.sub);
-  const notes = links.filter((l) => l.target && l.sub);
 
   // The last element whose top is above the line is the one being read
   function lastAbove(list, line) {
@@ -58,7 +57,7 @@
     const current = lastAbove(sections, line);
 
     links.forEach((l) => {
-      const on = l === current || l === note;
+      const on = l === current;
       l.item.classList.toggle('is-current', on);
       if (on) l.link.setAttribute('aria-current', 'location');
       else l.link.removeAttribute('aria-current');
