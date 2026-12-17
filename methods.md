@@ -97,13 +97,13 @@ permalink: /methods/
   <section class="lab-card" id="limitations">
     <p class="lab-num">06</p>
     <h2>Limitations</h2>
-    <p>XXX What our results do not show.</p>
+    <p>Every result above has limits. These are the main ones, question by question.</p>
     <ul>
-      <li>XXX RQ1: a pair is not proof of friendship; bursts can imitate groups; station-to-station trips only</li>
-      <li>XXX RQ2: weather from one point; games not located; a sample of days</li>
-      <li>XXX RQ3: no rider identifier; the routine excess is an upper bound</li>
-      <li>XXX Across years: network and data changes, timestamp precision</li>
-      <li>XXX The story's own simplifications</li>
+      <li><strong>Riding together (RQ1).</strong> A pair is a candidate. Friends who split up on the way, or who leave an e-bike away from a station, are missed; strangers caught in a short burst of departures can be counted. Only trips between two stations are used: about two thirds of trips in 2025 (67.8&nbsp;%), because many e-bike trips end on the street.</li>
+      <li><strong>Across years.</strong> Comparisons between years mix real changes with changes in the network, in the stations recorded and in the precision of the timestamps (only to the minute until 2015, and partly in 2016–2017). The years 2013 and 2026 are incomplete.</li>
+      <li><strong>When and where (RQ2).</strong> The weather comes from a single point in the Loop, at the hour of departure. A home game is only known to be happening somewhere in the city, not near the trip. The regression uses 360 sampled days, so holidays are few and their effect uncertain. It measures associations, not causes. The "docked bike" effect mixes the type of rider, the year 2020 and the bike, and the crowding term reflects the kind of route (commuting or leisure) more than crowding itself. Real and simulated effects are compared through their confidence intervals, without a formal test, and the simulated city was only run with half-hour windows.</li>
+      <li><strong>Leaving traces (RQ3).</strong> There is no rider identifier: a traceable routine is a pattern in the data, not a proven single person, and its excess over chance is an upper bound on individual habits, since shared schedules count too. Routines are measured in October only; their level depends on the window and the threshold, but the conclusions do not. E-bike trips that end away from a station are left out.</li>
+      <li><strong>The story.</strong> The targets, their clues and the photo they posted are invented; each funnel shows the real crowd that matches the clues, not real people. A "typical day" is a median and hides the spread from one day to the next; the full spread is in the notebook.</li>
     </ul>
   </section>
 
