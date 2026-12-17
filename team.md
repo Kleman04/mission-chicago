@@ -36,7 +36,7 @@ permalink: /team/
       <div class="agent-top">Agent 04</div>
       <div class="agent-face" aria-hidden="true">S</div>
       <p class="agent-name">Sébastien</p>
-      <p class="agent-role">When Chicago rides together (RQ2): context data, regression and the simulated city. Leaving traces (RQ3): uniqueness and routines. The data behind Missions A, B and C.</p>
+      <p class="agent-role">When Chicago rides together (RQ2): context data, regression and the simulated city. Leaving traces (RQ3): uniqueness, routines, the chance baseline and the sensitivity checks. The data behind Missions A and C, and the charts of Missions A and B.</p>
     </li>
     <li class="agent">
       <div class="agent-top">Agent 05</div>
