@@ -7,6 +7,8 @@ pages:
     url: /
   - label: The lab
     url: /methods/
+  - label: The team
+    url: /team/
 
 # Vertical menu - LEFT: sections of one page
 story:
@@ -40,3 +42,30 @@ story:
   - marker: "▶"
     label: Play
     anchor: game
+
+# Sections of the lab page (methods.md has `nav: methods`). Same rules as `story` above.
+methods:
+  - marker: "01"
+    label: The data
+    anchor: data
+  - marker: "02"
+    label: Riding together (RQ1)
+    anchor: riding-together
+  - marker: "03"
+    label: When and where (RQ2)
+    anchor: when-where
+  - marker: "04"
+    label: Leaving traces (RQ3)
+    anchor: traces
+  - marker: "05"
+    label: Building the targets
+    anchor: targets-method
+  - marker: "06"
+    label: Limitations
+    anchor: limitations
+  - marker: "07"
+    label: Ethics
+    anchor: ethics
+  - marker: "08"
+    label: Sources & links
+    anchor: sources
