@@ -1,11 +1,16 @@
 <!--
-  MISSION A — THE DUO
-  - Numbers come from assets/data/target_b.json
-  - Numbers quoted in the text must match target_b.json
+  MISSION B — THE DUO
+  Scrollytelling, same mechanics as Mission A (assets/js/mission.js): each .step says which view
+  (data-view) and up to which clue (data-step, from 0) the funnel shows.
+  Numbers come from assets/data/target_b.json (notebook: export_target_b). Every number quoted in the text
+  must match that file; the numbers to use are written in a comment above each block.
+  Steps 6 and 7 are for a TYPICAL AFTERNOON (median over the 26 afternoons with at least one pair):
+  we never pick a date.
+  >>> Every place marked XXX is text still to write (search the file for XXX). <<<
 -->
 <section class="mission" id="mission-b" data-src="{{ '/assets/data/target_b.json' | relative_url }}">
   <div class="section-head">
-    <p class="section-kicker">Dossier 03 · Mission B</p>
+    <p class="section-kicker">Dossier 04 · Mission B</p>
     <h2>The Duo</h2>
     <p class="section-lede">The second target consists of two friends visiting Chicago. To make the most of their time, they got casual day passes to bike freely around the city. </p>
   </div>
@@ -19,124 +24,102 @@
           <span class="funnel-stamp" aria-live="polite"></span>
         </div>
         <ol class="funnel-live"></ol>
+        <!-- The afternoons grid (data-extra="per-afternoon"): one square per summer weekend afternoon -->
         <div class="mornings">
           <p class="mornings-title"></p>
           <div class="mornings-grid" aria-hidden="true"></div>
-          <p class="mornings-key"><span class="mk mk-one"></span> one matching trip <span class="mk mk-many"></span> two or more</p>
+          <p class="mornings-key"><span class="mk mk-one"></span> fewer than 10 pairs <span class="mk mk-many"></span> 10 or more <span class="mk mk-none"></span> no pair</p>
         </div>
-        <figcaption>Each bar is the number of trips still matching. Log scale: every ×10 fewer trips removes the same length. Below 10, the exact count is never shown.</figcaption>
+        <figcaption>Each bar is the number of trips still matching, then of pairs of trips. Log scale: every ×10 fewer removes the same length. "Typical afternoon": the middle afternoon of the summer, never a chosen date. Below 10, the exact count is never shown.</figcaption>
       </div>
     </figure>
 
     <!-- The story, one block per clue -->
     <div class="scrolly-steps">
 
-      <!-- ===== 2019 ===== -->
-      <div class="step" data-view="2019" data-step="0">
+      <!-- Step 0 · 2025 file: 5,399,975 trips -->
+      <div class="step" data-view="2025" data-step="0">
         <div class="step-body">
-          <p class="step-kicker">Chicago, 2019</p>
-          <p>Head office has pulled the 2019 dataset for you. It contains details of <strong>3,815,981 journeys</strong> – all Divvy journeys recorded that year, once the dataset had been cleaned of obvious errors. Each row in the dataset shows where a bike was picked up and returned, and the exact time of each action. Therefore, the information in the dataset does not reveal the identity of the person using the bike.</p>
-          <p>Our target's journeys are somewhere in this pile. Your investigation should start with the fact that she cycles twice a week. Your mission is to narrow down this pile of journeys in order to identify her.</p>
+          <p class="step-kicker">Chicago, summer 2025</p>
+          <p>XXX Headquarters hands you the 2025 file: <strong>5,399,975 trips</strong>. XXX The duo is somewhere in there. What do we know? (habits from their target card)</p>
         </div>
       </div>
 
-      <div class="step" data-view="2019" data-step="1">
+      <!-- Step 1 · Summer, June to August: 2,163,728 trips -->
+      <div class="step" data-view="2025" data-step="1">
         <div class="step-body">
-          <p>To begin our investigation, field agents analysed the target's movements and reported back to Headquarters that he gets off the train every morning at Ogilvie Transportation Centre station and picks up a bike from the station on the corner of <strong>Clinton Street and Madison Street</strong>.</p>
-          <p>Using this information to filter the dataset eliminated 98.7 per cent of the file. This still leaves a substantial number of <strong>49,894 journeys</strong>, representing a population equivalent to that of a small town.</p>
+          <p>XXX They visited in summer: June to August. <strong>2,163,728 trips</strong> left.</p>
         </div>
       </div>
 
-      <div class="step" data-view="2019" data-step="2">
+      <!-- Step 2 · Weekend afternoon (Sat–Sun, 12–6 pm): 315,855 trips -->
+      <div class="step" data-view="2025" data-step="2">
         <div class="step-body">
-          <p>As a field officer followed her around for a day, her schedule is no secret. Headquarters has informed us that she is in the office on Tuesdays and Thursdays and takes the 08:00 train to get there. Therefore, to narrow down the possibilities, we can focus solely on journeys departing from her station between 8 am and 9 am on Tuesdays and Thursdays.</p>
-          <p>Following this new information, we now have a total of <strong>3,931 journeys</strong>. While this figure may seem high, if we look at the accompanying graph in the 'When Chicago rides' section, we can see that cycling peaks between 8 and 9 am – which makes sense, as people are on their way to work. </p>
+          <p>XXX Weekend afternoons only (Saturday or Sunday, 12–6 pm). <strong>315,855 trips</strong>.</p>
         </div>
       </div>
 
-      <div class="step" data-view="2019" data-step="3">
+      <!-- Step 3 · Casual riders: 174,507 trips -->
+      <div class="step" data-view="2025" data-step="3">
         <div class="step-body">
-          <p>Now a habit. She hates the rain: on a wet morning, she takes the bus. No single record says that, but it still helps. You can drop every trip made on a rainy morning without any risk of losing her.</p>
-          <p>Across Chicago, rain cuts bike trips by 31%. Here it shaves off about a quarter of the crowd: <strong>3,001 trips</strong>. A habit helps a spy, but less than you would hope.</p>
+          <p>XXX Day passes, so casual riders. <strong>174,507 trips</strong>. XXX (on summer weekends, more than half of the riders are casual, so this clue barely helps)</p>
         </div>
       </div>
 
-      <div class="step" data-view="2019" data-step="4">
-        <div class="step-body">
-          <p>She has an <strong>annual membership</strong>. So does almost everyone who picks up a bike at a train station at 8 am on a weekday.</p>
-          <p><strong>2,953 trips</strong> remain. Some clues barely move the needle, because the whole crowd already shares them.</p>
-        </div>
-      </div>
-
-      <div class="step" data-view="2019" data-step="5">
-        <div class="step-body">
-          <p>This is where 2019 is different. Back then, Divvy's public files listed the <strong>gender</strong> of every annual member.</p>
-          <p>Only about one in ten of those morning trips was made by a woman. <strong>302 trips</strong> are left. The crowd that hid her now fits in a lecture hall.</p>
-        </div>
-      </div>
-
-      <div class="step" data-view="2019" data-step="6" data-stamp="located">
-        <div class="step-body">
-          <p>The files also listed each member's <strong>year of birth</strong>. She was born in 1970.</p>
-          <p>One more filter, and the counter drops below ten: a handful of trips, on a handful of mornings, from one station. Two columns, gender and year of birth, did what thousands of other riders could not. They made her stand out. <strong>Target located.</strong></p>
-        </div>
-      </div>
-
-      <div class="step" data-view="2019" data-step="8" data-stamp="located">
-        <div class="step-body">
-          <p>You did not even need the rest of your dossier. Her weekly routine and the tip about her office stayed in your pocket.</p>
-          <p>In 2019, six clues were enough.</p>
-        </div>
-      </div>
-
-      <!-- ===== 2025 ===== -->
-      <div class="step step-twist" data-view="2025" data-step="0">
-        <div class="step-body">
-          <p class="step-kicker">Fast-forward to 2025</p>
-          <p>Then the rules changed. In 2020, Divvy stopped publishing the gender and year of birth of its members.</p>
-          <p>Was that enough to protect people like her? Headquarters sends you back in with the 2025 file: <strong>5,399,975 trips</strong>, and the same dossier.</p>
-        </div>
-      </div>
-
+      <!-- Step 4 · Starts at Navy Pier: 7,192 trips.
+           Station chosen by a rule fixed before any result: the lakefront station with the most casual round trips
+           on summer weekend afternoons. It was called "Streeter Dr & Grand Ave" until 24 July 2025. -->
       <div class="step" data-view="2025" data-step="4">
         <div class="step-body">
-          <p>You replay the same moves. Her station, her Tuesday and Thursday mornings, no rain, annual member.</p>
-          <p><strong>967 trips.</strong> Her morning ritual still narrows the field fast. So far, nothing has changed.</p>
+          <p>XXX They love the lakefront: they start from <strong>Navy Pier</strong>, the busiest station in Chicago. <strong>7,192 trips</strong>.</p>
         </div>
       </div>
 
+      <!-- Step 5 · Round trip: 1,193 trips. Five clues, still hidden -->
+      <div class="step" data-view="2025" data-step="5">
+        <div class="step-body">
+          <p>XXX They always come back where they started: round trips only. <strong>1,193 trips</strong>. XXX Every habit on the card is used, and they are still lost in the crowd.</p>
+        </div>
+      </div>
+
+      <!-- Step 6 · NEW CLUE: a photo they posted gives the date of one ride.
+           Typical afternoon: 40 round trips left (40.5, the median over 26 afternoons); never fewer than 15.
+           The date alone never locates them. -->
       <div class="step" data-view="2025" data-step="6">
         <div class="step-body">
-          <p>Then you reach for the two clues that cracked the case in 2019, and they are gone. There is no gender column anymore, no year of birth.</p>
-          <p>The counter does not move. Without those two columns, she is one commuter among nearly a thousand.</p>
+          <p>XXX Then a break: one of them posted a photo online, Navy Pier, a summer Saturday. Now you know the date of one ride.</p>
+          <!-- XXX PHOTO (step 14): an illustration of the duo in a polaroid frame, date redacted. Never a real photo. -->
+          <p>XXX On a typical afternoon, <strong>40 round trips</strong> still leave Navy Pier, and never fewer than 15. A date alone does not find them.</p>
         </div>
       </div>
 
-      <div class="step" data-view="2025" data-step="7">
+      <!-- Step 7 · Leave and return within 60 s: < 10 pairs on a typical afternoon → LOCATED -->
+      <div class="step" data-view="2025" data-step="7" data-stamp="located">
         <div class="step-body">
-          <p>So you change tactics. Instead of reading single trips, you look for patterns: the same start, the same end, the same time to within ten minutes, <strong>at least five days in a month</strong>. Commuters leave tracks like that; tourists do not.</p>
-          <p><strong>309 trips</strong> fit the pattern.</p>
+          <p>XXX Their weakness from the file: they never ride apart. They leave and come back within a minute of each other. On a typical afternoon, <strong>fewer than 10 pairs</strong> match. <strong>Target located.</strong></p>
         </div>
       </div>
 
-      <div class="step" data-view="2025" data-step="8" data-stamp="lost">
+      <!-- Step 7 + grid · 158 pairs over 26 of 27 afternoons; on 22, fewer than 10 pairs -->
+      <div class="step" data-view="2025" data-step="7" data-stamp="located" data-extra="per-afternoon">
         <div class="step-body">
-          <p>Then Headquarters gets a break. A source says she works at the <strong>University of Illinois Chicago</strong>, a short ride from the station. Her trips must end at Racine Ave &amp; Congress Pkwy, on the edge of the campus.</p>
-          <p>You apply the last filter you have: <strong>89 trips</strong>. Every clue in the dossier has been used, and she still hides among dozens of others. <strong>Target lost.</strong></p>
+          <p>XXX Whatever date the photo shows: on <strong>22 of the 26 afternoons</strong> with pairs, fewer than 10 pairs are left. XXX (the 4 teal afternoons are the busiest ones)</p>
         </div>
       </div>
 
-      <div class="step" data-view="2025" data-step="8" data-stamp="lost" data-extra="per-morning">
+      <!-- Step 7 · Real duos or coincidences? Over the summer: 158 pairs observed,
+           18 expected by chance (± 4.4; at most 26 in 33 simulated summers, departures moved at random within 30 min) -->
+      <div class="step" data-view="2025" data-step="7" data-stamp="located">
         <div class="step-body">
-          <p>Or is she? Look closer at those 89 trips. They are spread over 64 mornings, and on <strong>39 of those mornings, only one trip matches</strong> everything you know.</p>
-          <p>Learn a single date she rode (a colleague who saw her arrive one Thursday in March, a photo with a timestamp) and the crowd collapses to one. Removing two columns protected her. But only just.</p>
+          <p>XXX Were these pairs just strangers leaving at the same moment? Over the summer, Navy Pier has <strong>158 pairs</strong>; chance alone gives about <strong>18</strong>. XXX Nine in ten are real groups: the duo was hiding among other duos.</p>
         </div>
       </div>
 
-      <div class="step" data-view="2025" data-step="8" data-stamp="lost" data-extra="per-morning">
+      <!-- End of file B: transition to Mission C (the Fan, who will NOT be found) -->
+      <div class="step" data-view="2025" data-step="7" data-stamp="located">
         <div class="step-body">
-          <p class="step-kicker">End of file A</p>
-          <p>Headquarters files the report and turns the page. Your next targets are harder to miss: they never ride alone.</p>
+          <p class="step-kicker">End of file B</p>
+          <p>XXX Riding together exposed them. XXX Transition to the next target, who hides in a much bigger crowd.</p>
         </div>
       </div>
 
