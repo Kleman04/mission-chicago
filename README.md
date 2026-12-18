@@ -42,4 +42,4 @@ jekyll serve          # then open http://localhost:4000
 
 ## References & Credits
 
-- Navy pier image in Dossier 4, Mission B: [travel.alot.com/themes/the-most-visited-tourist-destinations-in-the-us-copy--19845](https://travel.alot.com/themes/the-most-visited-tourist-destinations-in-the-us-copy--19845)
+- Navy pier image in Dossier 4, Mission B: [pixabay.com/fr/photos/navy-pier-skyline-de-chicago-2776319](https://pixabay.com/fr/photos/navy-pier-skyline-de-chicago-2776319/)
