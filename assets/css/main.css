@@ -596,6 +596,7 @@ a { color: var(--teal); }
 
 .fl-row.is-found .fl-bar span { background: var(--red); }
 .fl-row.is-found .fl-num { color: var(--red); }
+.fl-row.fl-lead.is-found .fl-bar span { background: var(--mustard); }   /* a lead that finds the target keeps its orange bar (Mission B) */
 .funnel-error { font-family: var(--font-type); color: var(--red); }
 
 /* The mornings grid (end of Mission A) */
@@ -634,7 +635,7 @@ a { color: var(--teal); }
 .polaroid-photo {
   width: 190px; aspect-ratio: 1 / 1; display: flex; align-items: flex-end; justify-content: center; overflow: hidden;
   border: 1px solid var(--ink);
-  background: url('../img/targets/navy-pier.png') center / cover no-repeat;
+  background: url('../img/targets/navy-pier.jpg') center / cover no-repeat;  /* Navy Pier, Pixabay (Pixabay Content License) */
 }
 .polaroid-photo img { width: 86%; height: auto; display: block; }
 .polaroid figcaption { font-family: var(--font-type); font-size: 14px; text-align: center; margin-top: .45rem; }

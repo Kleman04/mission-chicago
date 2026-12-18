@@ -39,12 +39,13 @@
           "clue": "A photo they posted: the date of one ride",
           "type": "filter",
           "scope": "afternoon",
+          "tag": "New evidence",
           "count": 40,
           "min": 15
         },
         {
           "clue": "Leave and return within 60 seconds of each other",
-          "type": "filter",
+          "type": "lead",
           "unit": "pairs",
           "scope": "afternoon",
           "count": "<10",

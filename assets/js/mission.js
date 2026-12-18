@@ -94,7 +94,7 @@
           : isBelow10(row.count) ? (row.unit ? `&lt; 10${unit}` : 'k &lt; 10')
           : fmt(row.count) + unit;
         const tag = (row.type === 'lead' ? '<span class="fl-tag">Lead</span>' : '')
-          + (row.scope ? `<span class="fl-tag fl-scope">${escapeHtml(SCOPE[row.scope] || row.scope)}</span>` : '');
+          + (row.type !== 'lead' && (row.tag || row.scope) ? `<span class="fl-tag fl-scope">${escapeHtml(row.tag || SCOPE[row.scope] || row.scope)}</span>` : '');   // "tag" replaces the scope label (Mission B: New evidence); a lead shows only its Lead tag
         return `<li class="${classes.join(' ')}">
           <span class="fl-label">${tag}${escapeHtml(row.clue)}</span>
           <span class="fl-num">${count}</span>
