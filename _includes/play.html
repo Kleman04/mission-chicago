@@ -5,11 +5,11 @@
   <header class="section-head">
     <p class="section-kicker">Field agent training</p>
     <h2 id="play-title">How anonymous are you?</h2>
-    <p class="section-lede">One last assignment, Agent. Invent a ride and make two predictions.</p>
+    <p class="section-lede">Choose a fictional profile. Change a clue. Watch the crowd shift.</p>
   </header>
 
   <noscript>
-    <p class="lab-check">The simulator needs JavaScript. In 2025, station, date and hour singled out 20.3% of trips with a recorded departure station. A unique record still cannot confirm a rider’s identity. <a href="{{ '/methods/' | relative_url }}#traces">Read the evidence in The Lab.</a></p>
+    <p class="lab-check">The simulator needs JavaScript. <a href="{{ '/methods/' | relative_url }}#traces">Read the evidence in The Lab.</a></p>
   </noscript>
   <div class="play-load" hidden>
     <p role="status">Opening the training files…</p>
@@ -19,15 +19,13 @@
   <div class="play-desk" hidden>
     <nav class="play-tabs" aria-label="Training progress">
       <button type="button" data-stage="0" aria-controls="play-profile"><b>01</b> Footprint</button>
-      <button type="button" data-stage="1" aria-controls="play-group"><b>02</b> Signal</button>
-      <button type="button" data-stage="2" aria-controls="play-report" disabled><b>03</b> Dossier</button>
-      <button type="button" data-stage="3" aria-controls="play-end" disabled><b>04</b> Sign-off</button>
+      <button type="button" data-stage="1" aria-controls="play-group"><b>02</b> Social Signal</button>
+      <button type="button" data-stage="2" aria-controls="play-report"><b>03</b> Agent Report</button>
     </nav>
     <p class="play-sr" id="play-update" role="status" aria-atomic="true"></p>
 
     <div class="play-panel" id="play-profile">
       <h3 tabindex="-1">Am I unique?</h3>
-      <p class="play-intro">Borrow a cover from a target or change the clues below. Keep it fictional.</p>
       <div class="play-covers" role="group" aria-label="Example rides inspired by the targets">
         <button type="button" data-cover="0"><img src="{{ '/assets/img/targets/target-a.svg' | relative_url }}" alt=""><span>Commuter<small>Morning train</small></span></button>
         <button type="button" data-cover="1"><img src="{{ '/assets/img/targets/target-b.svg' | relative_url }}" alt=""><span>Duo<small>Lakefront ride</small></span></button>
@@ -36,7 +34,7 @@
       <div class="play-split">
         <div>
           <div class="play-clues">
-            <label>Archive
+            <label>Year
               <select id="play-year"><option>2025</option><option>2019</option></select>
             </label>
             <div class="play-picker">
@@ -73,21 +71,12 @@
           <div class="play-tag" id="play-archive"></div>
           <div class="play-stat"><strong id="play-count"></strong><span id="play-unit"></span></div>
           <div class="play-crowd" aria-hidden="true"></div>
+          <p id="play-feedback"></p>
           <p class="play-note" id="play-scale"></p>
-          <div class="play-guess" id="play-guess-a" role="group" aria-labelledby="play-hunt">
-            <p id="play-hunt">Will your clues leave 10% or less of these trips?</p>
-            <button type="button" data-guess="low">10% or less</button>
-            <button type="button" data-guess="high">Over 10%</button>
-            <button type="button" class="play-skip" data-guess="skip">Skip &amp; explore freely →</button>
-          </div>
-          <div id="play-answer-a" class="play-response" hidden>
-            <p id="play-feedback"></p>
-            <button type="button" data-again="a">Predict again</button>
-          </div>
         </div>
       </div>
       <details class="play-notes">
-        <summary>Citywide evidence · What if someone knew the exact date?</summary>
+        <summary>Citywide · What if someone knew the date?</summary>
         <div class="play-strip">
           <label>What does the observer know?
             <select id="play-knowledge">
@@ -100,12 +89,7 @@
             <p class="play-note" id="play-sample"></p>
           </div>
         </div>
-        <p>For this separate test we count trips sharing an exact station ID, date and any extra clues (k). A unique record has k = 1. Only 2019 includes demographics. Using members with both fields gives 21.7% unique with station, date and hour, versus 21.6% for the broader member sample. Rider mix, volumes, habits, stations and timestamp precision also vary across years.</p>
-      </details>
-      <details class="play-notes">
-        <summary>What counts as a match?</summary>
-        <p>Choose clues in order. We count cleaned departures with a station name and ID, including trips that end off station. Winter covers January, February and December of the selected year. These scenarios borrow locations and times from the story. They don’t filter by game dates or companions.</p>
-        <p>Counts below ten and related categories are withheld together to prevent subtraction. The bicycles show the square root of the remaining share, rounded up to the next symbol. One rider can take many trips.</p>
+        <p>Unique means only one record fits (k = 1). The 2019 sample stays fixed as you add demographics. Coverage and rider mix differ by year. <a href="{{ '/methods/' | relative_url }}#traces">The Lab →</a></p>
       </details>
       <div class="play-actions">
         <button type="button" class="play-next" data-stage="1">Find your group ride →</button>
@@ -114,11 +98,11 @@
 
     <div class="play-panel" id="play-group" hidden>
       <h3 tabindex="-1">Find your group ride</h3>
-      <p class="play-intro">Two trips share both stations and leave and arrive within a minute of each other on the same day. How often does that happen beyond chance?</p>
+      <p class="play-intro">Pick a station. Compare matches with chance.</p>
       <div class="play-split">
         <div>
           <div class="play-picker">
-            <label for="play-station">Station · Ranked by eligible departures</label>
+            <label for="play-station">Search stations · Busiest first</label>
             <input type="search" id="play-station" role="combobox" aria-expanded="false" aria-autocomplete="list"
                    aria-controls="play-sites" autocomplete="off" spellcheck="false">
             <ul id="play-sites" role="listbox" aria-label="Map stations" hidden></ul>
@@ -129,22 +113,16 @@
             <button type="button" data-site="Shedd Aquarium">Shedd Aquarium</button>
           </div>
           <div id="play-map" class="mc-map" role="region" aria-label="Chicago stations. Select a point or use the station search above."></div>
-          <div class="play-legend" hidden>Excess in percentage points
+          <div class="play-legend">Excess in percentage points
             <span>&lt;5</span><span>5–&lt;10</span><span>10–&lt;20</span><span>20+</span>
           </div>
           <p class="play-note" id="play-map-note"></p>
         </div>
         <div class="play-evidence">
-          <div class="play-tag">Station file · Full year 2025</div>
+          <div class="play-tag">2025 · Trips with a match</div>
           <h4 id="play-site"></h4>
           <p class="play-note" id="play-base"></p>
-          <div class="play-guess" id="play-guess-b" role="group" aria-labelledby="play-scout">
-            <p id="play-scout"></p>
-            <button type="button" data-guess="low">At or below</button>
-            <button type="button" data-guess="high">Above</button>
-            <button type="button" class="play-skip" data-guess="skip">Skip &amp; explore freely →</button>
-          </div>
-          <div id="play-answer-b" hidden>
+          <div id="play-answer-b">
             <div class="play-chart"></div>
             <figure id="play-distribution">
               <figcaption id="play-position"></figcaption>
@@ -153,98 +131,50 @@
               <div class="play-axis" aria-hidden="true"></div>
               <p class="play-note" id="play-range"></p>
             </figure>
-            <div class="play-response">
-              <p id="play-contrast"></p>
-              <button type="button" data-again="b">Predict again</button>
-            </div>
+            <p class="play-definition">Same stations and day, departures and arrivals within 60 seconds. <a href="{{ '/methods/' | relative_url }}#when-where">How we estimate chance</a></p>
           </div>
         </div>
       </div>
       <details class="play-notes">
-        <summary>Citywide evidence · Weekends versus weekdays by hour</summary>
+        <summary>Citywide · Weekends versus weekdays</summary>
         <div class="play-strip">
-          <label>Departure hour in Chicago<select id="play-hour"></select></label>
+          <label>Chicago time<select id="play-hour"></select></label>
           <p id="play-odds" role="status" aria-atomic="true"></p>
         </div>
-        <p>Adjusted odds of a trip having a match across Chicago, based on 3,984,897 station-to-station trips over 360 sampled days in 2020–2025. The simulation redraws departures within each half hour, preserving routes and durations. These odds ratios describe associations, with no formal test of the gap between models.</p>
-      </details>
-      <details class="play-notes">
-        <summary>How do we measure chance?</summary>
-        <p>We count each trip with at least one match once. For chance we average matching shares on the same route and weekday one and two weeks earlier and later, keeping the same denominator. The excess is observed minus expected. Values round independently, so 0.0% can include rare matches.</p>
-        <p>The map groups station IDs by name. The profile uses names on trip records. Renames and trips ending off station can change the totals. Weekly shifts can miss sudden bursts of demand and preserve recurring schedules. Strangers can ride in sync.</p>
+        <p>360 sampled days in 2020–2025. The simulation shifts departures within half-hour windows. <a href="{{ '/methods/' | relative_url }}#when-where">The Lab →</a></p>
       </details>
       <div class="play-actions">
         <button type="button" data-stage="0">← Edit ride</button>
-        <button type="button" class="play-next" data-stage="2">Open your dossier →</button>
+        <button type="button" class="play-next" data-stage="2">Open agent report →</button>
       </div>
     </div>
 
     <div class="play-panel" id="play-report" hidden>
       <header class="play-file">
-        <div><span class="play-tag">Headquarters · Personal file</span><h3 tabindex="-1">Your cover story</h3></div>
-        <span class="stamp">Filed</span>
-      </header>
-      <article class="play-entry">
         <div>
+          <span class="play-tag">Headquarters · Chicago</span>
+          <h3 tabindex="-1">Your agent report</h3>
+        </div>
+        <span class="stamp">Confidential</span>
+      </header>
+      <p id="play-summary"></p>
+      <div class="play-findings">
+        <article>
           <h4><b>01</b> Your footprint</h4>
           <strong class="play-place" id="play-origin-name"></strong>
-          <p class="play-note" id="play-summary"></p>
-          <p id="play-reading"></p>
-        </div>
-        <div>
           <div class="play-stat"><strong id="play-records"></strong><span>Matching trips</span></div>
           <div class="play-crowd" aria-hidden="true"></div>
           <p class="play-note" id="play-report-scale"></p>
-        </div>
-      </article>
-      <article class="play-entry">
-        <div>
-          <h4><b>02</b> The social signal</h4>
+        </article>
+        <article>
+          <h4><b>02</b> Your social signal</h4>
           <strong class="play-place" id="play-signal-name"></strong>
+          <div class="play-chart"></div>
           <p class="play-note" id="play-denominator"></p>
-          <p id="play-comparison"></p>
-        </div>
-        <div class="play-chart"></div>
-      </article>
-      <article class="play-limit">
-        <h4><b>03</b> What the records leave out</h4>
-        <div class="play-traces">
-          <div>
-            <svg viewBox="0 0 100 60" aria-hidden="true">
-              <path fill="var(--paper)" d="M20 4H68V53H20Z"/><path d="M28 14H60M28 24H60M28 34H48M28 44H42"/>
-              <circle cx="62" cy="33" r="15" fill="var(--paper-light)"/><path d="M73 44L85 56" stroke-width="7"/><path d="M53 33H71" stroke="var(--teal)" stroke-width="5"/>
-            </svg>
-            <strong>Matching journeys</strong>A rider can leave many records.
-          </div>
-          <div>
-            <svg viewBox="0 0 100 60" aria-hidden="true">
-              <path d="M13 43C52 47 42 9 85 12M13 53C58 57 48 19 85 22" stroke="var(--teal)" stroke-width="4"/>
-              <circle cx="13" cy="48" r="8" fill="var(--mustard)"/><circle cx="85" cy="17" r="8" fill="var(--mustard)"/>
-            </svg>
-            <strong>Shared timing</strong>Two strangers can take the same route together.
-          </div>
-          <div>
-            <svg viewBox="0 0 100 60" aria-hidden="true">
-              <rect x="11" y="6" width="78" height="48" fill="var(--paper)"/>
-              <circle cx="33" cy="24" r="8" fill="var(--grey)"/><path d="M19 46Q33 20 47 46Z" fill="var(--grey)"/>
-              <path d="M54 19H80M54 29H80M54 39H74" stroke-width="5"/><path d="M16 54L84 5" stroke="var(--red)" stroke-width="5"/>
-            </svg>
-            <strong>Identity unknown</strong>Even a single match can’t confirm a name.
-          </div>
-        </div>
-      </article>
-      <details class="play-notes"><summary>Citywide evidence · Separate samples</summary>
-        <p id="play-report-test"></p><p id="play-temporal"></p>
-      </details>
-      <div class="play-actions">
-        <button type="button" data-stage="1">← Revisit station</button>
-        <button type="button" class="play-next" data-stage="3">Read final transmission →</button>
+        </article>
       </div>
-    </div>
-
-    <div class="play-panel" id="play-end" hidden>
+      <p class="play-assessment"><strong>HQ assessment</strong> <span id="play-assessment"></span></p>
       <div class="play-transmission">
-        <h3 tabindex="-1">Final transmission</h3>
         <div class="play-lineup" aria-hidden="true">
           <span><img src="{{ '/assets/img/targets/target-a.svg' | relative_url }}" alt="">A</span>
           <span><img src="{{ '/assets/img/targets/target-b.svg' | relative_url }}" alt="">B</span>
@@ -255,17 +185,18 @@
             <path stroke="var(--paper)" stroke-width="3" d="M25 25Q50 29 75 25M39 76L50 98 61 76"/>
           </svg>You</span>
         </div>
-        <p>Agent, you knew who to look for in the first three files. Here’s the opening line of the fourth.</p>
-        <p id="play-dispatch"></p>
-        <p>Recognise the ride? You chose it. Now imagine making it every week.</p>
-        <p class="play-last">Your name might never appear in the records. <em>Your habits might.</em></p>
+        <div>
+          <h4>Final transmission</h4>
+          <p>Three targets, Agent. The fourth file is yours.</p>
+          <p class="play-last">Your name might never appear in the records. <em>Your habits might.</em></p>
+        </div>
         <span class="stamp">Training complete</span>
       </div>
       <div class="play-actions">
-        <button type="button" id="play-restart" class="play-next">Try another profile ↻</button>
-        <button type="button" data-stage="0">Revisit challenges</button>
-        <a href="{{ '/methods/' | relative_url }}#riding-together">The Lab</a>
-        <a href="#debrief">The Debrief</a>
+        <button type="button" id="play-restart" class="play-next">Play again ↻</button>
+        <button type="button" data-stage="0">Edit ride</button>
+        <button type="button" data-stage="1">Revisit map</button>
+        <a href="{{ '/methods/' | relative_url }}#when-where">The Lab</a>
       </div>
     </div>
   </div>
