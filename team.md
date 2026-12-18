@@ -36,7 +36,7 @@ permalink: /team/
         <div class="agent-face"><img src="{{ '/assets/img/team/agent_arthur.svg' | relative_url }}" alt="Illustrated portrait of Arthur"></div>
         <p class="agent-name">Arthur</p>
       </div>
-      <p class="agent-role">XXX Arthur: what you did (the README's contributions table is empty for you).</p>
+      <p class="agent-role"> Arthur: RQ2: ideas and improvements to the analysis of where and when Chicago rides together. Data story & website: Target C (The Fan), its funnel and per-game-day analysis, notebook section 6.3, and Mission C of the site.</p>
     </li>
     <li class="agent">
       <div class="agent-top">Agent 04</div>
