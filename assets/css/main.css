@@ -619,6 +619,7 @@ a { color: var(--teal); }
 /* The text blocks */
 .step { min-height: 72vh; display: flex; align-items: center; }
 .step:last-child { min-height: 60vh; }
+.step.step-gap { margin-top: 45vh; }   /* longer pause before this step (Mission B: between the photo and the duo clue) */
 /* Room after the last block, so it can reach the middle of the screen even at the end of the page */
 .scrolly-steps::after { content: ""; display: block; height: 35vh; }
 .step > div, .step p { transition: opacity .3s ease; }
@@ -661,6 +662,7 @@ a { color: var(--teal); }
   .mornings-title { font-size: 12px; }
   .mornings-key { display: none; }
   .step { min-height: 75vh; justify-content: flex-start; padding: 0; }
+  .step.step-gap { margin-top: 35vh; }
   .step-body { background: var(--paper-light); border: 2px solid var(--ink); padding: .9rem 1rem .2rem; }
   .step p { font-size: 17px; }
   .step:not(.is-active) p { opacity: 1; }

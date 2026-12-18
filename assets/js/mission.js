@@ -134,7 +134,7 @@
       if (counts.some((c) => typeof c !== 'number')) return;
       mornings.querySelector('.mornings-title').innerHTML =
         `${fmt(a.pairs)} pairs over ${fmt(a.afternoons)} of ${fmt(a.weekend_afternoons)} weekend afternoons: ` +
-        `on <strong>${fmt(a.afternoons_below_10)}</strong>, fewer than 10 pairs match.`;
+        `on <strong>${fmt(a.afternoons_below_10)}</strong> afternoons, fewer than 10 pairs match.`;
       mornings.querySelector('.mornings-grid').innerHTML = Array.from({ length: a.weekend_afternoons }, (_, i) =>
         `<span class="${i < a.afternoons_below_10 ? 'mk-one' : i < a.afternoons ? 'mk-many' : 'mk-none'}"></span>`).join('');
     }
