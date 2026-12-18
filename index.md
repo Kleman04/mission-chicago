@@ -16,6 +16,8 @@ nav: story
 
 {% include debrief.html %}
 
+{% include play.html %}
+
 <main class="story" markdown="1">
 
 </main>

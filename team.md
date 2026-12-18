@@ -53,7 +53,7 @@ permalink: /team/
 
 <section class="team-section" id="ai-use">
     <h2>AI use</h2>
-    <p>We used an AI assistant throughout the project, and say so part by part in section 7 of the <a href="https://github.com/epfl-ada/ada2026-ada-2026-project-group-72/blob/main/results.ipynb">notebook</a>. For the analysis, it explained concepts and proposed method options among which we chose; it gave code skeletons and reviewed our code, which caught real bugs; it ran tests and long computations; and it drafted first versions of texts, in which we checked every number. For the website, it drafted code and text for parts of it, such as the menus, Mission B, and the lab and team pages, which we reviewed and edited. XXX Clément: how AI was used for the rest of the site.</p>
+    <p>We used an AI assistant throughout the project, and say so part by part in section 8 of the <a href="https://github.com/epfl-ada/ada2026-ada-2026-project-group-72/blob/main/results.ipynb">notebook</a>. For the analysis, it explained concepts and proposed method options among which we chose; it gave code skeletons and reviewed our code, which caught real bugs; it ran tests and long computations; and it drafted first versions of texts, in which we checked every number. For the website, it drafted code and text for parts of it, such as the menus, Mission B, and the lab and team pages, which we reviewed and edited. XXX Clément: how AI was used for the rest of the site.</p>
     <p>We reviewed every AI-assisted part and take full responsibility for the work.</p>
   </section>
 </main>

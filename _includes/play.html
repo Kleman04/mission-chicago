@@ -1,0 +1,216 @@
+<!-- Training uses public aggregates only. No form submission or saved profile. -->
+<section id="game" class="play" aria-labelledby="play-title"
+         data-profile="{{ '/assets/data/play.json' | relative_url }}"
+         data-stations="{{ '/assets/data/target_b_charts.json' | relative_url }}">
+  <header class="section-head">
+    <p class="section-kicker">Field agent training</p>
+    <h2 id="play-title">How anonymous are you?</h2>
+    <p class="section-lede">Choose a fictional profile. Change a clue. Watch the crowd shift.</p>
+  </header>
+
+  <noscript>
+    <p class="lab-check">The simulator needs JavaScript. <a href="{{ '/methods/' | relative_url }}#traces">Read the evidence in The Lab.</a></p>
+  </noscript>
+  <div class="play-load" hidden>
+    <p role="status">Opening the training files…</p>
+    <button type="button" class="play-retry" hidden>Try again</button>
+  </div>
+
+  <div class="play-desk" hidden>
+    <nav class="play-tabs" aria-label="Training progress">
+      <button type="button" data-stage="0" aria-controls="play-profile"><b>01</b> Footprint</button>
+      <button type="button" data-stage="1" aria-controls="play-group"><b>02</b> Social Signal</button>
+      <button type="button" data-stage="2" aria-controls="play-report"><b>03</b> Agent Report</button>
+    </nav>
+    <p class="play-sr" id="play-update" role="status" aria-atomic="true"></p>
+
+    <div class="play-panel" id="play-profile">
+      <h3 tabindex="-1">Am I unique?</h3>
+      <div class="play-covers" role="group" aria-label="Example rides inspired by the targets">
+        <button type="button" data-cover="0"><img src="{{ '/assets/img/targets/target-a.svg' | relative_url }}" alt=""><span>Commuter<small>Morning train</small></span></button>
+        <button type="button" data-cover="1"><img src="{{ '/assets/img/targets/target-b.svg' | relative_url }}" alt=""><span>Duo<small>Lakefront ride</small></span></button>
+        <button type="button" data-cover="2"><img src="{{ '/assets/img/targets/target-c.svg' | relative_url }}" alt=""><span>Fan<small>By Wrigley Field</small></span></button>
+      </div>
+      <div class="play-split">
+        <div>
+          <div class="play-clues">
+            <label>Year
+              <select id="play-year"><option>2025</option><option>2019</option></select>
+            </label>
+            <div class="play-picker">
+              <label for="play-origin">Departure station</label>
+              <input id="play-origin" type="search" role="combobox" aria-expanded="false" aria-autocomplete="list"
+                     aria-controls="play-origins" autocomplete="off" spellcheck="false">
+              <ul id="play-origins" role="listbox" aria-label="Departure stations" hidden></ul>
+            </div>
+          </div>
+          <p class="play-note" id="play-coverage"></p>
+          <div class="play-fields">
+            <label>1 · Season
+              <select id="play-season">
+                <option>All year</option><option>Spring</option><option>Summer</option>
+                <option>Autumn</option><option>Winter</option>
+              </select>
+            </label>
+            <label>2 · Day
+              <select id="play-day"><option>Any day</option><option>Mon–Fri</option><option>Sat–Sun</option></select>
+            </label>
+            <label>3 · Departure
+              <select id="play-time">
+                <option>Any time</option><option>00:00–05:59</option><option>06:00–11:59</option>
+                <option>12:00–17:59</option><option>18:00–23:59</option>
+              </select>
+            </label>
+            <label>4 · Rider
+              <select id="play-rider"><option>All riders</option><option>Member</option><option>Casual</option></select>
+            </label>
+          </div>
+          <div class="play-tools"><span id="play-months"></span><button type="button" id="play-clear">Clear clues</button></div>
+        </div>
+        <div class="play-evidence">
+          <div class="play-tag" id="play-archive"></div>
+          <div class="play-stat"><strong id="play-count"></strong><span id="play-unit"></span></div>
+          <div class="play-crowd" aria-hidden="true"></div>
+          <p id="play-feedback"></p>
+          <p class="play-note" id="play-scale"></p>
+        </div>
+      </div>
+      <details class="play-notes">
+        <summary>Citywide · What if someone knew the date?</summary>
+        <div class="play-strip">
+          <label>What does the observer know?
+            <select id="play-knowledge">
+              <option>Station + date</option><option>Station + date + hour</option>
+              <option>Also gender + birth year</option>
+            </select>
+          </label>
+          <div>
+            <p id="play-unique" role="status" aria-atomic="true"></p>
+            <p class="play-note" id="play-sample"></p>
+          </div>
+        </div>
+        <p>Unique means only one record fits (k = 1). The 2019 sample stays fixed as you add demographics. Coverage and rider mix differ by year. <a href="{{ '/methods/' | relative_url }}#traces">The Lab →</a></p>
+      </details>
+      <div class="play-actions">
+        <button type="button" class="play-next" data-stage="1">Find your group ride →</button>
+      </div>
+    </div>
+
+    <div class="play-panel" id="play-group" hidden>
+      <h3 tabindex="-1">Find your group ride</h3>
+      <p class="play-intro">Pick a station. Compare matches with chance.</p>
+      <div class="play-split">
+        <div>
+          <div class="play-picker">
+            <label for="play-station">Search stations · Busiest first</label>
+            <input type="search" id="play-station" role="combobox" aria-expanded="false" aria-autocomplete="list"
+                   aria-controls="play-sites" autocomplete="off" spellcheck="false">
+            <ul id="play-sites" role="listbox" aria-label="Map stations" hidden></ul>
+          </div>
+          <div class="play-presets">
+            <button type="button" data-site="Clinton St &amp; Madison St">Commuter hub</button>
+            <button type="button" data-site="Navy Pier">Navy Pier</button>
+            <button type="button" data-site="Shedd Aquarium">Shedd Aquarium</button>
+          </div>
+          <div id="play-map" class="mc-map" role="region" aria-label="Chicago stations. Select a point or use the station search above."></div>
+          <div class="play-legend">Excess in percentage points
+            <span>&lt;5</span><span>5–&lt;10</span><span>10–&lt;20</span><span>20+</span>
+          </div>
+          <p class="play-note" id="play-map-note"></p>
+        </div>
+        <div class="play-evidence">
+          <div class="play-tag">2025 · Trips with a match</div>
+          <h4 id="play-site"></h4>
+          <p class="play-note" id="play-base"></p>
+          <div id="play-answer-b">
+            <div class="play-chart"></div>
+            <figure id="play-distribution">
+              <figcaption id="play-position"></figcaption>
+              <div class="play-key"><span>Selected</span><span>Median</span>Stations per 2 pp</div>
+              <div class="play-histogram" aria-hidden="true"></div>
+              <div class="play-axis" aria-hidden="true"></div>
+              <p class="play-note" id="play-range"></p>
+            </figure>
+            <p class="play-definition">Same stations and day, departures and arrivals within 60 seconds. <a href="{{ '/methods/' | relative_url }}#when-where">How we estimate chance</a></p>
+          </div>
+        </div>
+      </div>
+      <details class="play-notes">
+        <summary>Citywide · Weekends versus weekdays</summary>
+        <div class="play-strip">
+          <label>Chicago time<select id="play-hour"></select></label>
+          <p id="play-odds" role="status" aria-atomic="true"></p>
+        </div>
+        <p>360 sampled days in 2020–2025. The simulation shifts departures within half-hour windows. <a href="{{ '/methods/' | relative_url }}#when-where">The Lab →</a></p>
+      </details>
+      <div class="play-actions">
+        <button type="button" data-stage="0">← Edit ride</button>
+        <button type="button" class="play-next" data-stage="2">Open agent report →</button>
+      </div>
+    </div>
+
+    <div class="play-panel" id="play-report" hidden>
+      <header class="play-file">
+        <div>
+          <span class="play-tag">Headquarters · Chicago</span>
+          <h3 tabindex="-1">Your agent report</h3>
+        </div>
+        <span class="stamp">Confidential</span>
+      </header>
+      <p id="play-summary"></p>
+      <div class="play-findings">
+        <article>
+          <h4><b>01</b> Your footprint</h4>
+          <strong class="play-place" id="play-origin-name"></strong>
+          <div class="play-stat"><strong id="play-records"></strong><span>Matching trips</span></div>
+          <div class="play-crowd" aria-hidden="true"></div>
+          <p class="play-note" id="play-report-scale"></p>
+        </article>
+        <article>
+          <h4><b>02</b> Your social signal</h4>
+          <strong class="play-place" id="play-signal-name"></strong>
+          <div class="play-chart"></div>
+          <p class="play-note" id="play-denominator"></p>
+        </article>
+      </div>
+      <p class="play-assessment"><strong>HQ assessment</strong> <span id="play-assessment"></span></p>
+      <div class="play-transmission">
+        <div class="play-lineup" aria-hidden="true">
+          <span><img src="{{ '/assets/img/targets/target-a.svg' | relative_url }}" alt="">A</span>
+          <span><img src="{{ '/assets/img/targets/target-b.svg' | relative_url }}" alt="">B</span>
+          <span><img src="{{ '/assets/img/targets/target-c.svg' | relative_url }}" alt="">C</span>
+          <span><svg viewBox="0 0 100 100">
+            <path fill="currentColor" d="M6 100Q9 77 33 73L28 61H39Q27 54 30 31H70Q73 54 61 61H72L67 73Q91 77 94 100Z"/>
+            <path fill="currentColor" d="M4 33L24 26 32 5 50 9 68 5 76 26 96 33 50 37Z"/>
+            <path stroke="var(--paper)" stroke-width="3" d="M25 25Q50 29 75 25M39 76L50 98 61 76"/>
+          </svg>You</span>
+        </div>
+        <div>
+          <h4>Final transmission</h4>
+          <p>Three targets, Agent. The fourth file is yours.</p>
+          <p class="play-last">Your name might never appear in the records. <em>Your habits might.</em></p>
+        </div>
+        <span class="stamp">Training complete</span>
+      </div>
+      <div class="play-actions">
+        <button type="button" id="play-restart" class="play-next">Play again ↻</button>
+        <button type="button" data-stage="0">Edit ride</button>
+        <button type="button" data-stage="1">Revisit map</button>
+        <a href="{{ '/methods/' | relative_url }}#when-where">The Lab</a>
+      </div>
+    </div>
+  </div>
+
+  <template id="play-bars">
+    <div class="play-bar">Observed <b></b><div><i></i></div></div>
+    <div class="play-bar play-null">Expected by chance <b></b><div><i></i></div></div>
+    <div class="play-stat play-excess"><strong></strong><span>Percentage points vs chance</span></div>
+  </template>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <symbol id="play-bike" viewBox="0 0 40 28" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="9" cy="19" r="7"/><circle cx="31" cy="19" r="7"/>
+      <path d="M9 19L16 8H27L19 19H9M19 19L14 4H10M13 4H17M31 19L25 2H30"/>
+    </symbol>
+  </svg>
+</section>
+<script defer src="{{ '/assets/js/play.js' | relative_url }}"></script>
