@@ -16,32 +16,42 @@ permalink: /team/
   <ul class="team-grid">
     <li class="agent">
       <div class="agent-top">Agent 01</div>
-      <div class="agent-face" aria-hidden="true">G</div>
-      <p class="agent-name">Guillaume</p>
+      <div class="agent-id">
+        <div class="agent-face" aria-hidden="true">G</div>
+        <p class="agent-name">Guillaume</p>
+      </div>
       <p class="agent-role">Riding together (RQ1): detecting pairs of trips and testing them against chance.</p>
     </li>
     <li class="agent">
       <div class="agent-top">Agent 02</div>
-      <div class="agent-face" aria-hidden="true">M</div>
-      <p class="agent-name">Mélusine</p>
+      <div class="agent-id">
+        <div class="agent-face"><img src="{{ '/assets/img/team/agent_melusine.svg' | relative_url }}" alt="Illustrated portrait of Mélusine"></div>
+        <p class="agent-name">Mélusine</p>
+      </div>
       <p class="agent-role">Where Chicago rides together (RQ2): points of interest and the map of group rides. Data behind mission B and the mission itself, the site's menus, and the full lab and team pages.</p>
     </li>
     <li class="agent">
       <div class="agent-top">Agent 03</div>
-      <div class="agent-face" aria-hidden="true">A</div>
-      <p class="agent-name">Arthur</p>
+      <div class="agent-id">
+        <div class="agent-face"><img src="{{ '/assets/img/team/agent_arthur.svg' | relative_url }}" alt="Illustrated portrait of Arthur"></div>
+        <p class="agent-name">Arthur</p>
+      </div>
       <p class="agent-role">XXX Arthur: what you did (the README's contributions table is empty for you).</p>
     </li>
     <li class="agent">
       <div class="agent-top">Agent 04</div>
-      <div class="agent-face" aria-hidden="true">S</div>
-      <p class="agent-name">Sébastien</p>
+      <div class="agent-id">
+        <div class="agent-face"><img src="{{ '/assets/img/team/agent_sebastien.svg' | relative_url }}" alt="Illustrated portrait of Sébastien"></div>
+        <p class="agent-name">Sébastien</p>
+      </div>
       <p class="agent-role">When Chicago rides together (RQ2): context data, regression and the simulated city. Leaving traces (RQ3): uniqueness, routines, the chance baseline and the sensitivity checks. The data behind Missions A and C, and the charts of Missions A and B.</p>
     </li>
     <li class="agent">
       <div class="agent-top">Agent 05</div>
-      <div class="agent-face" aria-hidden="true">C</div>
-      <p class="agent-name">Clément</p>
+      <div class="agent-id">
+        <div class="agent-face"><img src="{{ '/assets/img/team/agent_clement.svg' | relative_url }}" alt="Illustrated portrait of Clément"></div>
+        <p class="agent-name">Clément</p>
+      </div>
       <p class="agent-role">The data story and the website: the spy concept, the visual identity, the intro letter, the briefing, Mission A and its scrolling, and the charts of Missions A and B drawn on the site.</p>
     </li>
   </ul>

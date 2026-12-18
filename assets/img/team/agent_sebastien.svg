@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" role="img" aria-label="Agent portrait">
+  <g stroke="#1E1B18" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <!-- white button-down shirt -->
+    <path d="M36 222 C 38 176, 68 160, 110 158 C 152 160, 182 176, 184 222 Z" fill="#FAF7F0"/>
+    <!-- neck, small open collar -->
+    <path d="M98 132 L98 164 L122 164 L122 132 Z" fill="#E8C4A0"/>
+    <path d="M101 160 L110 176 L119 160 Z" fill="#E8C4A0"/>
+    <path d="M100 157 L87 174 L107 179 Z" fill="#FAF7F0"/>
+    <path d="M120 157 L133 174 L113 179 Z" fill="#FAF7F0"/>
+    <path d="M110 179 L110 222" fill="none" stroke-width="1.5"/>
+    <!-- ears -->
+    <ellipse cx="74" cy="112" rx="6" ry="9" fill="#E8C4A0"/>
+    <ellipse cx="146" cy="112" rx="6" ry="9" fill="#E8C4A0"/>
+    <!-- head -->
+    <ellipse cx="110" cy="104" rx="36" ry="42" fill="#E8C4A0"/>
+    <!-- hair: middle part, two curtains falling on each side of the forehead -->
+    <path d="M71 110
+             C 62 68, 84 48, 110 50
+             C 136 48, 158 68, 149 110
+             C 147 100, 144 94, 139 90
+             C 130 92, 120 84, 113 72
+             L 110 66
+             L 107 72
+             C 100 84, 90 92, 81 90
+             C 76 94, 73 101, 71 110 Z" fill="#4E3B2C"/>
+    <!-- the part -->
+    <path d="M110 52 L110 66" fill="none" stroke-width="2"/>
+    <!-- strands of the curtains -->
+    <path d="M104 58 C 96 68, 88 78, 80 86" fill="none" stroke-width="2"/>
+    <path d="M116 58 C 124 68, 132 78, 140 86" fill="none" stroke-width="2"/>
+    <path d="M100 54 C 90 62, 80 74, 75 92" fill="none" stroke="#7A6048" stroke-width="2.5"/>
+    <path d="M120 54 C 130 62, 140 74, 145 92" fill="none" stroke="#7A6048" stroke-width="2.5"/>
+    <!-- eyebrows -->
+    <path d="M88 102 Q96 99 103 102" fill="none" stroke="#3B2C20" stroke-width="3"/>
+    <path d="M117 102 Q124 99 132 102" fill="none" stroke="#3B2C20" stroke-width="3"/>
+    <!-- smile -->
+    <path d="M100 129 Q110 134 120 129" fill="none"/>
+  </g>
+  <!-- collar buttons -->
+  <circle cx="93" cy="171" r="1.8" fill="#1E1B18"/>
+  <circle cx="127" cy="171" r="1.8" fill="#1E1B18"/>
+  <circle cx="110" cy="194" r="2" fill="#1E1B18"/>
+  <circle cx="110" cy="210" r="2" fill="#1E1B18"/>
+  <!-- eyes -->
+  <circle cx="96" cy="110" r="2.6" fill="#1E1B18"/>
+  <circle cx="124" cy="110" r="2.6" fill="#1E1B18"/>
+</svg>

@@ -883,9 +883,13 @@ html:has(main.lab) body { background: #1F3D3F; }
 .team-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.4rem; list-style: none; margin: 0; padding: 0; }
 .agent { flex: 0 1 calc((100% - 2 * 1.4rem) / 3); background: var(--paper-light); border: 2px solid var(--ink); box-shadow: 5px 5px 0 var(--ink); }
 .agent-top { background: var(--mustard); border-bottom: 2px solid var(--ink); font-family: var(--font-title); font-weight: 700; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; padding: .3rem .7rem; }
-.agent-face { height: 92px; display: grid; place-items: center; border-bottom: 2px solid var(--ink); font-family: var(--font-title); font-weight: 700; font-size: 34px; color: var(--teal);
+.agent-id { display: flex; align-items: center; gap: .9rem; margin: .9rem .9rem .5rem; }
+/* ID-badge portrait (drawn like the target portraits); without one, the initial shows in the dotted box */
+.agent-face { flex: 0 0 84px; height: 84px; display: grid; place-items: center; overflow: hidden; border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink);
+  font-family: var(--font-title); font-weight: 700; font-size: 34px; color: var(--teal);
   background: radial-gradient(rgba(47,111,115,.28) 1.4px, transparent 1.6px) 0 0 / 9px 9px, var(--paper-dark); }
-.agent-name { font-family: var(--font-title); font-weight: 700; font-size: 22px; text-transform: uppercase; margin: .6rem .9rem .1rem; }
+.agent-face img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.25); transform-origin: 50% 100%; }   /* zoom on head and shoulders */
+.agent-name { font-family: var(--font-title); font-weight: 700; font-size: 22px; text-transform: uppercase; margin: 0; }
 .agent-role { font-family: var(--font-type); font-size: 14px; line-height: 1.45; color: var(--ink-soft); margin: 0 .9rem .9rem; }
 .team-section { margin-top: 3rem; }
 .team-section h2 { font-size: clamp(26px, 4vw, 34px); margin: 0 0 .8rem; }
@@ -897,6 +901,7 @@ html:has(main.lab) body { background: #1F3D3F; }
   .lab-figures b { font-size: 22px; }
   .lab-fig img { width: 640px; max-width: none; }
   .agent { flex-basis: calc((100% - 1.4rem) / 2); }
+  .agent-face { flex-basis: 68px; height: 68px; font-size: 28px; }
 }
 @media (max-width: 480px) {
   .agent { flex-basis: 100%; }
