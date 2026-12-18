@@ -52,7 +52,7 @@ permalink: /team/
         <div class="agent-face"><img src="{{ '/assets/img/team/agent_clement.svg' | relative_url }}" alt="Illustrated portrait of Clément"></div>
         <p class="agent-name">Clément</p>
       </div>
-      <p class="agent-role">The data story and the website: the spy concept, the visual identity, the intro letter, the briefing, Mission A and its scrolling, and the charts of Missions A and B drawn on the site.</p>
+      <p class="agent-role">The idea of the data story and the visual identity of the site. Built the intro letter and its animation, the briefing charts that present the dataset (when Chicago rides, the station map), the whole of Mission A with its scrolling funnel, and the charts of Missions A and B.</p>
     </li>
   </ul>
 
