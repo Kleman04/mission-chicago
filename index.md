@@ -12,6 +12,8 @@ nav: story
 
 {% include mission-b.html %}
 
+{% include mission-c.html %}
+
 {% include debrief.html %}
 
 <main class="story" markdown="1">
