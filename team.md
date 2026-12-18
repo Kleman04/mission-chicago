@@ -12,7 +12,7 @@ permalink: /team/
 <main class="team" id="team">
   <p class="team-kicker">Personnel files</p>
   <h1>The team</h1>
-  <p class="team-lede">Five students of the Applied Data Analysis course at EPFL, group 72, autumn 2026.</p>
+  <p class="team-lede">Five students of the Applied Data Analysis course at EPFL - group 72, Autumn 2026.</p>
   <ul class="team-grid">
     <li class="agent">
       <div class="agent-top">Agent 01</div>
@@ -58,12 +58,12 @@ permalink: /team/
 
 <section class="team-section" id="how-we-worked">
     <h2>How we worked</h2>
-    <p>We built the data pipeline, the cleaning and the notebook together. Every method lives in tested Python modules, and one notebook, <a href="https://github.com/epfl-ada/ada2026-ada-2026-project-group-72/blob/main/results.ipynb">results.ipynb</a>, is the scientific core: every number on this site comes from one of its cells. The website is built from small files of aggregates exported by the notebook, never from the trips themselves. We worked on separate branches and merged them on GitHub.</p>
+    <p>We built the data pipeline, the methods, the scripts, the notebook and the website together. Every method lives in Python modules, and a single  <a href="https://github.com/epfl-ada/ada2026-ada-2026-project-group-72/blob/main/results.ipynb">notebook</a>, holds the scientific core: every number on this site comes from one of its cells. The website is built from small files of aggregates exported by the notebook, never from the trips themselves. We worked on separate branches and merged them on GitHub.</p>
   </section>
 
 <section class="team-section" id="ai-use">
     <h2>AI use</h2>
-    <p>We used an AI assistant throughout the project, and say so part by part in section 8 of the <a href="https://github.com/epfl-ada/ada2026-ada-2026-project-group-72/blob/main/results.ipynb">notebook</a>. For the analysis, it explained concepts and proposed method options among which we chose; it gave code skeletons and reviewed our code, which caught real bugs; it ran tests and long computations; and it drafted first versions of texts, in which we checked every number. For the website, it drafted code and text for parts of it, such as the menus, Mission B, and the lab and team pages, which we reviewed and edited. For the rest of the site, it helped propose layout and design options, provided code skeletons, reviewed our code to catch bugs and responsiveness issues, ran checks, and drafted initial text, all of which we reviewed, tested, edited before publishing and it drew the target and team portraits.</p>
-    <p>We reviewed every AI-assisted part and take full responsibility for the work.</p>
+    <p>We used an AI assistant throughout the project, and detail this part by part in section 8 of the notebook. For the analysis, it explained concepts and proposed method options among which we chose; it gave code skeletons and helped debugging code; it ran tests and long computations; and it drafted first versions of texts. For the website, it helped propose layout and design options, provided code skeletons, reviewed our code to catch bugs and responsiveness issues, ran checks, and drafted initial text, all of which we reviewed, tested, edited before publishing and it drew the target and team portraits.</p>
+    <p>We reviewed every AI-assisted part and take full responsibility for the work provided.</p>
   </section>
 </main>
