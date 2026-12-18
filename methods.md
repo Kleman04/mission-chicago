@@ -50,7 +50,7 @@ permalink: /methods/
       <div class="lab-fig-scroll">
         <img src="{{ '/assets/img/lab/lab_chance_schematic.svg' | relative_url }}" alt="Illustration: on one route, the real departures of an afternoon include two pairs of bikes leaving seconds apart; when every departure is moved at random within its half hour, the pairs break up and one pair appears by chance.">
       </div>
-      <figcaption>How we measure chance (an illustration, not data). The same departures, each moved at random within its half hour: real pairs break up, and a few pairs appear by chance. Only the pairs above that chance level count as real.</figcaption>
+      <figcaption>How we measure chance (an illustration, not data). The same departures, each moved at random within its half hour: some pairs break up, and a few pairs appear by chance. The difference estimates how often trips coincide beyond chance.</figcaption>
     </figure>
     <p>The size of the excess depends on our assumptions: on eight days of 2025, widening the tolerance from 30 to 120 seconds raises it from about 5,000 to 8,800 pairs. Comparisons across years are also limited by changes in the network, the stations recorded and the precision of the timestamps. This is why we report shares of candidate pairs, never a "share of friends".</p>
     <a class="lab-link" href="https://github.com/epfl-ada/ada2026-ada-2026-project-group-72/blob/main/results.ipynb">→ Notebook §3: riding together (RQ1)</a>
@@ -101,13 +101,13 @@ permalink: /methods/
 <section class="lab-card" id="targets-method">
     <p class="lab-num">05</p>
     <h2>Building the targets</h2>
-    <p>The three targets are invented, but every clue is a real filter applied to the real trips, and every count on the site is the real count. When a count falls between 1 and 9, we only show "fewer than 10": a story about re-identification must never point at a real person. Each choice that could favour an outcome, such as a station or an office, was made by a rule fixed before looking at the result, and the rule is stated here.</p>
+    <p>The three targets are invented, but every clue is a real filter applied to the real trips, and every count on the site is the real count. When a count falls between 1 and 9, we only show "fewer than 10": a story about re-identification must never point at a real person. We explain how we chose each station below, including why we changed the Commuter’s destination.</p>
     <ul>
       <li><strong>A · The Commuter.</strong> In 2019, her station, Tuesday and Thursday mornings, dry weather and her membership leave 2,953 trips; being a woman leaves 302, and her year of birth fewer than 10. In 2025, without gender and year of birth, her routine and her office still leave 89 trips over 64 mornings, a single one on 39 of them. Her office is the most frequent destination of members leaving her station at those times. A first, hand-picked station gave no trip at all, which is why we switched to this rule.</li>
       <li><strong>B · The Duo.</strong> Their station is the lakefront station where casual riders make the most round trips on summer weekend afternoons: Navy Pier, matched by its station id because it was renamed in July 2025. Their 1,193 round trips contain 158 pairs, against about 18 by chance. With the date of one ride, fewer than 10 pairs remain on 22 of the 26 afternoons with pairs.</li>
       <li><strong>C · The Fan.</strong> His station is, among those within 450 m of Wrigley Field, the one with the most casual trips after games: Sheffield Ave & Waveland Ave. "After the game" means 2 h 30 to 5 h after the first pitch. Knowing the date of one of his games still leaves a median of 18 trips per game day (83 game days), and "never misses a game" links nothing, since trips carry no rider identifier.</li>
     </ul>
-    <p class="lab-check"><strong>Robustness.</strong> We ran Mission B's funnel at the five lakefront stations ranked with this rule: everywhere, the pairs are real (8 to 14 times the chance level), the duo stays hidden over the whole summer, and one date locates it on most afternoons. The date clues of B and C are reported for a typical day, the median over every possible day, never for a day we picked.</p>
+    <p class="lab-check"><strong>Robustness.</strong> We ran Mission B's funnel at the five lakefront stations ranked with this rule. At each station, we found 8 to 14 times as many pairs as expected by chance. The duo stays hidden over the whole summer, but knowing the date narrows the search to fewer than 10 pairs on most afternoons. The date clues of B and C are reported for a typical day, the median over every possible day, never for a day we picked.</p>
     <a class="lab-link" href="https://github.com/epfl-ada/ada2026-ada-2026-project-group-72/blob/main/results.ipynb">→ Notebook: the "Data story" sections for targets A, B and C</a>
   </section>
 

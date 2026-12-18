@@ -20,7 +20,7 @@ permalink: /team/
         <div class="agent-face"><img src="{{ '/assets/img/team/agent_guillaume.svg' | relative_url }}" alt="Illustrated portrait of Guillaume"></div>
         <p class="agent-name">Guillaume</p>
       </div>
-      <p class="agent-role">Riding together (RQ1): detecting pairs of trips and testing them against chance.</p>
+      <p class="agent-role">Riding together (RQ1): group ride detection, null models, historical analysis. Wrote the notebook’s general discussion and conclusion, designed and built the Debrief, and developed the interactive Play section.</p>
     </li>
     <li class="agent">
       <div class="agent-top">Agent 02</div>
@@ -58,12 +58,12 @@ permalink: /team/
 
 <section class="team-section" id="how-we-worked">
     <h2>How we worked</h2>
-    <p>We built the data pipeline, the methods, the scripts, the notebook and the website together. Every method lives in Python modules, and a single  <a href="https://github.com/epfl-ada/ada2026-ada-2026-project-group-72/blob/main/results.ipynb">notebook</a>, holds the scientific core: every number on this site comes from one of its cells. The website is built from small files of aggregates exported by the notebook, never from the trips themselves. We worked on separate branches and merged them on GitHub.</p>
+    <p>We built the data pipeline, the methods, the scripts, the notebook and the website together. Every method lives in Python modules, and a single <a href="https://github.com/epfl-ada/ada2026-ada-2026-project-group-72/blob/main/results.ipynb">notebook</a> brings together our main results. The website is built from small files of aggregates exported by the notebook, never from the trips themselves. We worked on separate branches and merged them on GitHub.</p>
   </section>
 
 <section class="team-section" id="ai-use">
     <h2>AI use</h2>
-    <p>We used an AI assistant throughout the project, and detail this part by part in section 8 of the notebook. For the analysis, it explained concepts and proposed method options among which we chose; it gave code skeletons and helped debugging code; it ran tests and long computations; and it drafted first versions of texts. For the website, it helped propose layout and design options, provided code skeletons, reviewed our code to catch bugs and responsiveness issues, ran checks, and drafted initial text, all of which we reviewed, tested, edited before publishing and it drew the target and team portraits.</p>
-    <p>We reviewed every AI-assisted part and take full responsibility for the work provided.</p>
+    <p>We used an AI assistant to explore methods, write and debug code, produce plots, run tests and long computations, and draft text for the notebook and website. It also suggested layouts, helped check the site on different screen sizes and drew the target and team portraits. Section 8 of the notebook gives more detail.</p>
+    <p>We chose the methods, checked the code and edited the drafts. We take responsibility for the submitted work.</p>
   </section>
 </main>
