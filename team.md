@@ -17,7 +17,7 @@ permalink: /team/
     <li class="agent">
       <div class="agent-top">Agent 01</div>
       <div class="agent-id">
-        <div class="agent-face" aria-hidden="true">G</div>
+        <div class="agent-face"><img src="{{ '/assets/img/team/agent_guillaume.svg' | relative_url }}" alt="Illustrated portrait of Guillaume"></div>
         <p class="agent-name">Guillaume</p>
       </div>
       <p class="agent-role">Riding together (RQ1): detecting pairs of trips and testing them against chance.</p>
