@@ -154,7 +154,7 @@ permalink: /methods/
       <li><strong>Public holidays.</strong> The US federal holiday calendar of pandas.</li>
       <li><strong>Places and map.</strong> Points of interest and map tiles © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL), queried through the Overpass API.</li>
       <li><strong>Tools.</strong> Analysis in Python with DuckDB, pandas, NumPy, statsmodels and matplotlib. Site built with Jekyll and GitHub Pages, maps with Leaflet, fonts from Google Fonts (Oswald, Special Elite, Courier Prime, Source Serif 4; open-source licences).</li>
-      <li><strong>Images.</strong> XXX who drew the target portraits, and under which licence (a comment in targets.html mentions Open Peeps, CC0). The Navy Pier photo in Mission B comes from <a href="https://pixabay.com/fr/photos/navy-pier-skyline-de-chicago-2776319/">Pixabay</a> (Pixabay Content License), cropped.</li>
+      <li><strong>Images.</strong> The target and team portraits were drawn for this site as simple SVG illustrations, with the help of an AI assistant, in a flat style inspired by Open Peeps (Pablo Stanley, CC0). The team portraits are based on photos of the team members, used with their consent. The Navy Pier photo in Mission B comes from <a href="https://pixabay.com/fr/photos/navy-pier-skyline-de-chicago-2776319/">Pixabay</a> (Pixabay Content License), cropped.</li>
       <li><strong>Our work.</strong> The analysis: <a href="https://github.com/epfl-ada/ada2026-ada-2026-project-group-72">repository</a> and <a href="https://github.com/epfl-ada/ada2026-ada-2026-project-group-72/blob/main/results.ipynb">notebook</a>. This website: <a href="https://github.com/Kleman04/mission-chicago">repository</a>.</li>
     </ul>
   </section>

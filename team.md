@@ -36,7 +36,7 @@ permalink: /team/
         <div class="agent-face"><img src="{{ '/assets/img/team/agent_arthur.svg' | relative_url }}" alt="Illustrated portrait of Arthur"></div>
         <p class="agent-name">Arthur</p>
       </div>
-      <p class="agent-role">XXX Arthur: what you did (the README's contributions table is empty for you).</p>
+      <p class="agent-role"> Arthur: RQ2: ideas and improvements to the analysis of where and when Chicago rides together. Data story & website: Target C (The Fan), its funnel and per-game-day analysis, notebook section 6.3, and Mission C of the site.</p>
     </li>
     <li class="agent">
       <div class="agent-top">Agent 04</div>
@@ -63,7 +63,7 @@ permalink: /team/
 
 <section class="team-section" id="ai-use">
     <h2>AI use</h2>
-    <p>We used an AI assistant throughout the project, and say so part by part in section 8 of the <a href="https://github.com/epfl-ada/ada2026-ada-2026-project-group-72/blob/main/results.ipynb">notebook</a>. For the analysis, it explained concepts and proposed method options among which we chose; it gave code skeletons and reviewed our code, which caught real bugs; it ran tests and long computations; and it drafted first versions of texts, in which we checked every number. For the website, it drafted code and text for parts of it, such as the menus, Mission B, and the lab and team pages, which we reviewed and edited. For the rest of the site, it helped propose layout and design options, provided code skeletons, reviewed our code to catch bugs and responsiveness issues, ran checks, and drafted initial text, all of which we reviewed, tested, and edited before publishing.</p>
+    <p>We used an AI assistant throughout the project, and say so part by part in section 8 of the <a href="https://github.com/epfl-ada/ada2026-ada-2026-project-group-72/blob/main/results.ipynb">notebook</a>. For the analysis, it explained concepts and proposed method options among which we chose; it gave code skeletons and reviewed our code, which caught real bugs; it ran tests and long computations; and it drafted first versions of texts, in which we checked every number. For the website, it drafted code and text for parts of it, such as the menus, Mission B, and the lab and team pages, which we reviewed and edited. For the rest of the site, it helped propose layout and design options, provided code skeletons, reviewed our code to catch bugs and responsiveness issues, ran checks, and drafted initial text, all of which we reviewed, tested, edited before publishing and it drew the target and team portraits.</p>
     <p>We reviewed every AI-assisted part and take full responsibility for the work.</p>
   </section>
 </main>
