@@ -1,0 +1,59 @@
+{
+  "target": "C",
+  "views": {
+    "2025": {
+      "station": "Sheffield Ave & Waveland Ave",
+      "steps": [
+        {
+          "clue": "All trips in 2025 (cleaned data)",
+          "type": "filter",
+          "count": 5399975
+        },
+        {
+          "clue": "Cubs home game day",
+          "type": "filter",
+          "count": 1743839
+        },
+        {
+          "clue": "Leaves after the game: 2 h 30 to 5 h after the first pitch",
+          "type": "filter",
+          "count": 289587
+        },
+        {
+          "clue": "Starts at the station next to Wrigley Field: Sheffield Ave & Waveland Ave",
+          "type": "filter",
+          "count": 2645
+        },
+        {
+          "clue": "Casual rider: no membership",
+          "type": "filter",
+          "count": 1561
+        },
+        {
+          "clue": "Never misses a game: you know the date of one of his games",
+          "type": "lead",
+          "scope": "game day",
+          "count": 18,
+          "min": 0
+        }
+      ],
+      "per_game": {
+        "game_days": 83,
+        "average": 18.8,
+        "median": 18.0,
+        "max": 42,
+        "min": 0,
+        "game_days_below_10": 14,
+        "no_end_station_share": 0.192
+      }
+    }
+  },
+  "cubs_effect": {
+    "observed": 1.05,
+    "observed_ci_low": 1.0,
+    "observed_ci_high": 1.1,
+    "null": 1.03,
+    "null_ci_low": 0.97,
+    "null_ci_high": 1.08
+  }
+}
