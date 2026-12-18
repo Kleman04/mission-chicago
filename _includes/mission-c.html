@@ -2,7 +2,7 @@
   <div class="section-head">
     <p class="section-kicker">Dossier 05 · Mission C</p>
     <h2>The Fan</h2>
-    <p class="section-lede">The third profile is a Cubs fan with no membership. He was seen only during the 2025 season, and he rides home from Wrigley Field after Cubs home games. You know nothing about his age, and you will not find it in the data anyway. All you know is how he moves: he never misses a home game. Your task is to find his trips in Divvy's open data. This profile is fictional.</p>
+    <p class="section-lede">The third target is a baseball fan who never misses a Cubs home game. After the last out, he grabs a Divvy bike without a membership and rides home from Wrigley Field.</p>
   </div>
 
   <div class="scrolly">
@@ -18,7 +18,7 @@
           <div class="mornings-grid" aria-hidden="true"></div>
           <p class="mornings-key"><span class="mk mk-one"></span> fewer than 10 matching trips <span class="mk mk-many"></span> 10 or more</p>
         </div>
-        <figcaption>Each bar is the number of trips still matching. Log scale: every ×10 fewer trips removes the same length. Below 10, the exact count is never shown.</figcaption>
+        <figcaption>Each bar is the number of trips still matching. Log scale: every ×10 fewer trips removes the same length. "Typical game day": the median of the 83 Cubs home game days, never a chosen date. Below 10, the exact count is never shown.</figcaption>
       </div>
     </figure>
 
@@ -27,61 +27,34 @@
       <div class="step" data-view="2025" data-step="0">
         <div class="step-body">
           <p class="step-kicker">Chicago, 2025</p>
-          <p>Headquarters hands you the 2025 file: <strong>5,399,975 trips</strong>, all with no name attached. Your target is a casual rider, so there is no membership to look for. And since 2020, there is no gender or year of birth either.</p>
-          <p>You have to work with where and when he rides.</p>
+          <p>Headquarters hands you one last file: every Divvy trip of 2025, <strong>5,399,975 trips</strong>, all with no name attached. Somewhere in this pile are the rides of a man who plans his whole summer around the Cubs.</p>
+          <p>His file tells you his habits, never his name. He rides as a casual rider, so there is no membership to look for. And since 2020, Divvy no longer publishes gender or year of birth. All you have is where he rides and when.</p>
+          <p>Your last target is counting on a crowd. Time to see whether it can hide him.</p>
         </div>
       </div>
 
       <div class="step" data-view="2025" data-step="1">
         <div class="step-body">
-          <p>The dossier says one thing about him: he never misses a Cubs home game. So you keep only the days when the Cubs played at home.</p>
-          <p><strong>1,743,839 trips</strong> remain. Game days are busy summer days, so the file barely shrinks: almost a third of the year's trips are still there.</p>
+          <p>Start with the one thing you are sure of: he is at every home game. So you keep only the days when the Cubs played at Wrigley Field.</p>
+          <p><strong>1,743,839 trips</strong> remain. Game days fall in the busy months, so the file barely shrinks: almost a third of the year's rides are still there.</p>
         </div>
       </div>
 
       <div class="step" data-view="2025" data-step="2">
         <div class="step-body">
-          <p>He rides home after the game. A game lasts about three hours, so you keep only trips that start between <strong>2 h 30 and 5 h after the first pitch</strong>.</p>
-          <p><strong>289,587 trips</strong> are left. The whole city is in there: anyone who rode in those hours, anywhere.</p>
+          <p>The game ends, the crowd pours out, and he heads home. A game lasts about three hours, so you keep only the trips that start between <strong>2 h 30 and 5 h after the first pitch</strong>.</p>
+          <p><strong>289,587 trips</strong> are left. It is still the whole city: anyone who unlocked a bike in those hours, anywhere.</p>
         </div>
       </div>
 
       <div class="step" data-view="2025" data-step="3">
         <div class="step-body">
-          <p>Now the place: the station next to the ballpark, <strong>Sheffield Ave &amp; Waveland Ave</strong>.</p>
-          <p><strong>2,645 trips</strong>. That is a crowd, and it all leaves at the same time, in the same direction.</p>
+          <p>Now the place. Of all the stations in Chicago, one sits right next to the ballpark: <strong>Sheffield Ave &amp; Waveland Ave</strong>.</p>
+          <p><strong>2,645 trips</strong>. The file shrinks fast, but what is left is a crowd, and it leaves all at once.</p>
         </div>
       </div>
 
       <div class="step" data-view="2025" data-step="4">
         <div class="step-body">
-          <p>He is a <strong>casual rider</strong>: no membership. Most fans who grab a bike after a game are in the same situation.</p>
-          <p><strong>1,561 trips</strong> remain. Still a crowd, spread over every game of the season.</p>
-        </div>
-      </div>
-
-      <div class="step" data-view="2025" data-step="5" data-stamp="lost">
-        <div class="step-body">
-          <p>Last clue: a friend tells you the date of one of his games. You look at that one night.</p>
-          <p>On a typical game day, <strong>18 trips</strong> match everything you know (median over the 83 game days of 2025; the busiest night has 42). Eighteen strangers, leaving the same ballpark at the same time. Nothing tells you which one is him. <strong>Target lost.</strong></p>
-        </div>
-      </div>
-
-      <div class="step" data-view="2025" data-step="5" data-stamp="lost" data-extra="per-game">
-        <div class="step-body">
-          <p>But the crowd is not the same every night. On <strong>14 of the 83 game days</strong>, fewer than 10 trips match, and on some nights nobody does. Pick a quiet game and the crowd thins out.</p>
-          <p>A crowd protects him only as long as it is big.</p>
-        </div>
-      </div>
-
-      <div class="step" data-view="2025" data-step="5" data-stamp="lost">
-        <div class="step-body">
-          <p class="step-kicker">End of file C</p>
-          <p>Does a game even make people ride together? Hardly. On game days, the odds that a trip is a group ride are about 1.05 times higher, against 1.03 by chance alone.</p>
-          <p>A routine gave away the commuter. A crowd hides the fan.</p>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
+          <p>He is a <strong>casual rider</strong>. So are most fans who grab a bike after a game.</p>
+          <p><strong>1,561 trips</strong> remain, spread
