@@ -1,45 +1,38 @@
-# Mission: Chicago — data story website
+# Mission: Chicago
 
-Jekyll site, hosted on GitHub Pages. This README is for the team; it is not published.
+The data story website of ADA 2026 group 72: how anonymous is Divvy's open bike-share data?
 
-## Where to edit what
+Live site: https://kleman04.github.io/mission-chicago/
 
-| I want to change…                       | File                                     |
-| ---------------------------------------- | ---------------------------------------- |
-| The text of the mission letter           | `_includes/intro-envelope.html`        |
-| The title, subtitle, "Meet your targets" | `_includes/intro-envelope.html` (hero) |
-| A target's facts, name, link             | `_includes/targets.html`               |
-| A target's portrait                      | `assets/img/targets/target-a.svg` etc. |
-| The story sections (Markdown)            | `index.md`                             |
-| Colours, fonts, spacing                  | `assets/css/main.css` (top: `:root`) |
-| Intro timings (countdown, explosion)     | `assets/js/intro.js` (`const T`)     |
-| Site title, base URL                     | `_config.yml`                          |
+## The concept
 
-## Visual identity (keep it consistent)
+You play a spy. With Divvy's public trip data (58 million trips, no names), you track down three "targets" and see how much anonymous data can reveal.
 
-- Paper `#F3EBDD`, ink `#1E1B18`, mustard `#D9A21B` (accent).
-- **Teal `#2F6F73` = riders and real data. Red `#D7472E` = the spy, targets, "found". Grey `#8C8273` = chance / null model / the crowd.** Use the same meaning in every chart.
-- Fonts: Oswald (titles), Special Elite (stamps, labels), Courier Prime (letters, dossiers), Source Serif 4 (body text).
+## How to navigate
 
-## Run it locally
+- **Right menu** switches page: **The mission** (the story), **The lab** (methods) and **The team**.
+- **Left menu** jumps between the sections of the page you are on.
+
+**The mission**: open the envelope, then scroll.
+
+- **Your targets / Agent briefing**: the three people to find and the tools a spy uses.
+- **Mission A, The Commuter**: a daily routine that singles out one rider.
+- **Mission B, The Duo**: two people who ride together.
+- **Mission C, The Fan**: a game-day trip to the stadium.
+- **Debrief**: what each mission revealed.
+- **Play**: test how unique and traceable your own rides would be.
+
+**The lab**: for each result, what we measured, how we checked it against chance, and a link to the notebook (data, RQ1–RQ3, limitations, ethics, sources).
+
+**The team**: who did what, and how we used AI.
+
+## Run locally
 
 ```bash
-gem install bundler jekyll
-jekyll serve          # then open http://localhost:4000
+bundle install
+bundle exec jekyll serve   # open http://localhost:4000/mission-chicago/
 ```
 
-## Publish on GitHub Pages
+## Credits
 
-1. Push these files to the repository (root of the repo, or a `docs/` folder).
-2. Settings → Pages → Source: the branch (and folder) you pushed to.
-3. If the URL is `https://<user>.github.io/<repo>/`, set `baseurl: "/<repo>"` in `_config.yml`.
-
-## Accessibility built in
-
-- "Skip intro" link; the intro never blocks the page.
-- Readers with "reduce motion" turned on get a fade instead of the explosion.
-- Without JavaScript, the letter and title are simply shown.
-
-## References & Credits
-
-- Navy pier image in Dossier 4, Mission B: [pixabay.com/fr/photos/navy-pier-skyline-de-chicago-2776319](https://pixabay.com/fr/photos/navy-pier-skyline-de-chicago-2776319/)
+Navy Pier photo (Mission B): [Pixabay](https://pixabay.com/fr/photos/navy-pier-skyline-de-chicago-2776319/)
